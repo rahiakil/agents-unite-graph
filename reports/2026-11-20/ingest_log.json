@@ -1,0 +1,477 @@
+{
+  "generated_at": "2026-11-21T19:37:53.661725+00:00",
+  "ladybug": "0.22.3",
+  "repo": "rahiakil/agents-unite",
+  "auth_mode": "unauthenticated",
+  "private": false,
+  "refs": [
+    {
+      "name": "main",
+      "kind": "main",
+      "provisional": false,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "aea771cd9a58075fc531e60f9aa7902b537e814e"
+    },
+    {
+      "name": "batch/2026-11-20-5cd8be5d",
+      "kind": "open_pr",
+      "provisional": true,
+      "pr_number": 36,
+      "pr_url": "https://github.com/rahiakil/agents-unite/pull/36",
+      "commit": "aac7852156b68feec1f07f834ae8932f2f3b422b"
+    }
+  ],
+  "reports": 135,
+  "provisional_reports": 100,
+  "synthetic_reports": 6,
+  "bars": 29580,
+  "window": "60d_ending_2026-11-20",
+  "median_rho": 0.21274297365552933,
+  "notes": [],
+  "market": {
+    "start": "2025-11-17",
+    "end": "2026-11-22",
+    "yahoo_ok": [
+      "AAPL",
+      "ABBV",
+      "ADBE",
+      "ADSK",
+      "AMAT",
+      "AMD",
+      "AMT",
+      "AMZN",
+      "ANET",
+      "AVGO",
+      "AXP",
+      "BA",
+      "BAC",
+      "BKNG",
+      "BLK",
+      "BMY",
+      "BRK.B",
+      "C",
+      "CAT",
+      "CEG",
+      "CMCSA",
+      "COIN",
+      "COP",
+      "COST",
+      "CRM",
+      "CSCO",
+      "CVX",
+      "DE",
+      "DHR",
+      "DIS",
+      "DUK",
+      "DXCM",
+      "EFA",
+      "ENPH",
+      "EOG",
+      "EQIX",
+      "ETN",
+      "FCX",
+      "GE",
+      "GILD",
+      "GM",
+      "GOOGL",
+      "GS",
+      "HD",
+      "HON",
+      "IBM",
+      "INTC",
+      "INTU",
+      "ISRG",
+      "JNJ",
+      "JPM",
+      "KMB",
+      "KO",
+      "LIN",
+      "LLY",
+      "LMT",
+      "LOW",
+      "LRCX",
+      "MA",
+      "MAR",
+      "MCD",
+      "META",
+      "MO",
+      "MRK",
+      "MS",
+      "MSFT",
+      "MU",
+      "NEE",
+      "NEM",
+      "NFLX",
+      "NKE",
+      "NOW",
+      "NVDA",
+      "ON",
+      "ORCL",
+      "OXY",
+      "PANW",
+      "PEP",
+      "PFE",
+      "PG",
+      "PLD",
+      "PLTR",
+      "PM",
+      "PNC",
+      "PYPL",
+      "QCOM",
+      "QQQ",
+      "RBLX",
+      "RTX",
+      "SBUX",
+      "SCHW",
+      "SLB",
+      "SO",
+      "SPG",
+      "SPGI",
+      "SPOT",
+      "SPY",
+      "T",
+      "TGT",
+      "TJX",
+      "TMO",
+      "TSLA",
+      "TTWO",
+      "TXN",
+      "UBER",
+      "UNH",
+      "UNP",
+      "UPS",
+      "V",
+      "VOO",
+      "VRTX",
+      "VZ",
+      "WFC",
+      "WMT",
+      "XLV",
+      "XOM"
+    ],
+    "yahoo_failed": [],
+    "stooq": "Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq.",
+    "sector_url": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+  },
+  "issues": [
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-13/LIN/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-14/KMB/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-15/DUK/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-16/DE/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-18/DXCM/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-19/PG/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-20/VOO/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-21/EFA/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-22/C/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-23/PNC/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-25/SPG/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-26/LIN/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-27/RBLX/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-28/SPOT/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-29/QQQ/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-30/ON/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-02/ADSK/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-03/ANET/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-04/TGT/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-05/XLV/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-06/RBLX/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-07/PLD/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_score",
+      "target": "data/2026-07-09/ENPH/report.rahiakil.md",
+      "message": "No sentiment_score was found.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-09/ENPH/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-10/TTWO/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-11/ISRG/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-20-5cd8be5d",
+      "message": "35 file(s) on batch/2026-11-20-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-20-5cd8be5d"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "EFA",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "ENPH",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "QQQ",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "RBLX",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "SPOT",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "SPY",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "sector_mismatch",
+      "target": "TGT",
+      "message": "GICS sector is Consumer Staples and the ledger universe says Consumer Discretionary. GICS is kept.",
+      "source": "ledger:tickers/universe.json"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "VOO",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "XLV",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "market_source",
+      "target": "stooq",
+      "message": "Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq.",
+      "source": "https://stooq.com/q/d/l/?s=spy.us&i=d"
+    },
+    {
+      "kind": "username_mismatch",
+      "target": "100 reports",
+      "message": "Filename contributor is rahiakil-grokbot and frontmatter github_username is rahiakil. The filename is kept. This pattern appears on 100 report(s).",
+      "source": "ledger"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "CSCO 2026-06-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "LIN 2026-06-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "KMB 2026-06-14",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "PG 2026-06-19",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "VOO 2026-06-20",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "EFA 2026-06-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "RBLX 2026-06-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "SPOT 2026-06-28",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "ANET 2026-07-03",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TGT 2026-07-04",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "XLV 2026-07-05",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AMD 2026-07-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "GOOGL 2026-07-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "ISRG 2026-07-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "NVDA 2026-07-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    }
+  ]
+}
