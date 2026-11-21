@@ -1,0 +1,378 @@
+"""Read the Agents Unite ledger from git, including open batch branches.
+
+main is the merged ledger. Refs whose names start with batch/ are ingested too
+and flagged provisional. An open pull request on that ref is recorded when the
+GitHub API returns it.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import shutil
+import subprocess
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from augraph.models import Issue, LedgerBundle, LedgerRef, ReportDoc
+from augraph.parse import dedupe_reports, local_sources_path, parse_report
+from augraph.textutil import redact
+
+log = logging.getLogger("augraph.ledger")
+
+API = "https://api.github.com"
+USER_AGENT = "agents-unite-graph/0.1"
+
+
+class LedgerAccessError(Exception):
+    def __init__(self, message: str):
+        super().__init__(message)
+        self.message = message
+
+
+def token_candidates() -> list[tuple[str, str | None]]:
+    found: list[tuple[str, str | None]] = []
+    seen: set[str] = set()
+    for name in ("AGENTS_UNITE_TOKEN", "GITHUB_TOKEN"):
+        value = os.environ.get(name, "").strip()
+        if value and value not in seen:
+            found.append((name, value))
+            seen.add(value)
+    found.append(("unauthenticated", None))
+    return found
+
+
+def skip_message(repo: str, attempts: list[tuple[str, str]]) -> str:
+    lines = [
+        "Agents Unite ledger was not read.",
+        "",
+        f"This run needs read access to {repo}: the main branch and open batch/ branches.",
+        "No graph was built and no market report was invented.",
+        "",
+        "What was tried:",
+    ]
+    if not attempts:
+        lines.append("- No attempt was recorded.")
+    for name, detail in attempts:
+        lines.append(f"- {name}: {detail}")
+    lines.extend(
+        [
+            "",
+            "What to configure on this repository (rahiakil/agents-unite-graph):",
+            "Create a fine-grained personal access token and store it as an Actions secret",
+            "named AGENTS_UNITE_TOKEN.",
+            "",
+            "Token settings:",
+            "- Resource owner: rahiakil",
+            "- Repository access: only rahiakil/agents-unite",
+            "- Permissions: Contents (Read-only) and Pull requests (Read-only)",
+            "",
+            "The workflow uses AGENTS_UNITE_TOKEN when that secret is set, then the",
+            "default GITHUB_TOKEN, then an unauthenticated request. A private ledger",
+            "rejects the default token, because that token is limited to this repository.",
+            "While the ledger is public, the default token or an unauthenticated clone is enough.",
+        ]
+    )
+    return "\n".join(lines) + "\n"
+
+
+def load_ledger(repo: str, cache: Path, issues: list[Issue]) -> LedgerBundle:
+    cache = cache.resolve()
+    cache.mkdir(parents=True, exist_ok=True)
+    dest = cache / "ledger"
+    attempts: list[tuple[str, str]] = []
+    secrets = [value for _name, value in token_candidates() if value]
+    last_error: str | None = None
+    chosen: tuple[str, str | None] | None = None
+    for name, token in token_candidates():
+        try:
+            _clone(dest, repo, token)
+        except LedgerAccessError as exc:
+            detail = redact(exc.message, secrets).strip().splitlines()
+            attempts.append((name, detail[0] if detail else "failed"))
+            last_error = exc.message
+            if dest.exists():
+                shutil.rmtree(dest, ignore_errors=True)
+            continue
+        chosen = (name, token)
+        break
+    if chosen is None:
+        raise LedgerAccessError(skip_message(repo, attempts))
+
+    auth_mode, token = chosen
+    private = _visibility(repo, token)
+    prs = _open_batch_prs(repo, token, issues)
+    refs = _fetch_refs(dest, token, prs, issues)
+    reports = _read_reports(dest, refs, issues)
+    universe = _read_universe(dest, issues)
+    log.info("ledger %s via %s: %s reports across %s refs", repo, auth_mode, len(reports), len(refs))
+    return LedgerBundle(
+        repo=repo,
+        auth_mode=auth_mode,
+        private=private,
+        refs=refs,
+        reports=reports,
+        universe=universe,
+        issues=issues,
+    )
+
+
+def load_local(path: Path, issues: list[Issue]) -> LedgerBundle:
+    """Read a checkout that already contains data/ and optional tickers/."""
+    reports: list[ReportDoc] = []
+    root = path.resolve()
+    data = root / "data"
+    if not data.is_dir():
+        raise LedgerAccessError(f"No data/ directory under {root}.")
+    for report_path in sorted(data.glob("*/*/report*.md")):
+        rel = report_path.relative_to(root).as_posix()
+        if report_path.name == "consensus.md":
+            continue
+        sources_rel = local_sources_path(rel)
+        sources_text = None
+        if sources_rel:
+            source_file = root / sources_rel
+            if source_file.is_file():
+                sources_text = source_file.read_text(encoding="utf-8", errors="replace")
+        text = report_path.read_text(encoding="utf-8", errors="replace")
+        parsed = parse_report(
+            rel,
+            text,
+            source_ref="local",
+            source_kind="main",
+            provisional=False,
+            pr_number=None,
+            pr_url=None,
+            sources_text=sources_text,
+            issues=issues,
+        )
+        if parsed:
+            reports.append(parsed)
+    universe: list[dict] = []
+    universe_path = root / "tickers" / "universe.json"
+    if universe_path.is_file():
+        try:
+            payload = json.loads(universe_path.read_text(encoding="utf-8"))
+            universe = list(payload.get("tickers") or [])
+        except json.JSONDecodeError as exc:
+            issues.append(Issue("universe", "tickers/universe.json", f"Invalid JSON ({exc}).", "local"))
+    return LedgerBundle(
+        repo=str(root),
+        auth_mode="local",
+        private=None,
+        refs=[LedgerRef("local", "main", False, None, None, None)],
+        reports=dedupe_reports(reports, issues),
+        universe=universe,
+        issues=issues,
+    )
+
+
+def _clone(dest: Path, repo: str, token: str | None) -> None:
+    dest = dest.resolve()
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    url = f"https://github.com/{repo}.git"
+    proc = _git(["clone", "--depth", "1", "--origin", "origin", url, str(dest)], cwd=dest.parent, token=token)
+    if proc.returncode != 0:
+        message = _git_failure(proc)
+        raise LedgerAccessError(message or f"git clone failed with status {proc.returncode}")
+
+
+def _fetch_refs(dest: Path, token: str | None, prs: dict[str, tuple[int, str]], issues: list[Issue]) -> list[LedgerRef]:
+    refs: list[LedgerRef] = [LedgerRef("main", "main", False, None, None, _rev(dest, "main"))]
+    remote = _git(["ls-remote", "--heads", "origin", "refs/heads/batch/*"], cwd=dest, token=token)
+    if remote.returncode != 0:
+        issues.append(Issue("ledger_refs", "batch/", _git_failure(remote) or "Could not list batch branches.", "git"))
+        return refs
+    branches: list[str] = []
+    for line in remote.stdout.splitlines():
+        if "\t" not in line:
+            continue
+        _sha, refname = line.split("\t", 1)
+        prefix = "refs/heads/"
+        if refname.startswith(prefix):
+            branches.append(refname[len(prefix) :])
+    for branch in sorted(set(branches)):
+        spec = f"+refs/heads/{branch}:refs/remotes/origin/{branch}"
+        fetched = _git(["fetch", "--depth", "1", "origin", spec], cwd=dest, token=token)
+        if fetched.returncode != 0:
+            issues.append(
+                Issue("ledger_refs", branch, _git_failure(fetched) or "git fetch failed.", "git")
+            )
+            continue
+        local = f"refs/remotes/origin/{branch}"
+        pr = prs.get(branch)
+        if pr:
+            kind = "open_pr"
+            number, url = pr
+        else:
+            kind = "open_branch"
+            number, url = None, None
+        refs.append(LedgerRef(branch, kind, True, number, url, _rev(dest, local)))
+    return refs
+
+
+def _read_reports(dest: Path, refs: list[LedgerRef], issues: list[Issue]) -> list[ReportDoc]:
+    found: list[ReportDoc] = []
+    for ref in refs:
+        git_ref = "main" if ref.name == "main" else f"refs/remotes/origin/{ref.name}"
+        listing = _git(["ls-tree", "-r", "--name-only", git_ref], cwd=dest, token=None)
+        if listing.returncode != 0:
+            issues.append(Issue("ledger_tree", ref.name, _git_failure(listing) or "ls-tree failed.", "git"))
+            continue
+        paths = [
+            line.strip()
+            for line in listing.stdout.splitlines()
+            if line.startswith("data/") and "/report" in line and line.endswith(".md") and not line.endswith("/consensus.md")
+        ]
+        for path in paths:
+            if path.endswith("/consensus.md"):
+                continue
+            text = _show(dest, git_ref, path)
+            if text is None:
+                issues.append(Issue("ledger_blob", path, f"Could not read {path} from {ref.name}.", ref.name))
+                continue
+            sources_path = local_sources_path(path)
+            sources_text = _show(dest, git_ref, sources_path) if sources_path else None
+            parsed = parse_report(
+                path,
+                text,
+                source_ref=ref.name,
+                source_kind=ref.kind,
+                provisional=ref.provisional,
+                pr_number=ref.pr_number,
+                pr_url=ref.pr_url,
+                sources_text=sources_text,
+                issues=issues,
+            )
+            if parsed:
+                found.append(parsed)
+    return dedupe_reports(found, issues)
+
+
+def _read_universe(dest: Path, issues: list[Issue]) -> list[dict]:
+    text = _show(dest, "main", "tickers/universe.json")
+    if text is None:
+        issues.append(Issue("universe", "tickers/universe.json", "The universe file was not on main.", "main"))
+        return []
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError as exc:
+        issues.append(Issue("universe", "tickers/universe.json", f"Invalid JSON ({exc}).", "main"))
+        return []
+    rows = payload.get("tickers")
+    if not isinstance(rows, list):
+        issues.append(Issue("universe", "tickers/universe.json", "No tickers array.", "main"))
+        return []
+    return [row for row in rows if isinstance(row, dict)]
+
+
+def _show(dest: Path, ref: str, path: str) -> str | None:
+    proc = _git(["show", f"{ref}:{path}"], cwd=dest, token=None)
+    if proc.returncode != 0:
+        return None
+    return proc.stdout
+
+
+def _rev(dest: Path, ref: str) -> str | None:
+    proc = _git(["rev-parse", ref], cwd=dest, token=None)
+    if proc.returncode != 0:
+        return None
+    return proc.stdout.strip() or None
+
+
+def _open_batch_prs(repo: str, token: str | None, issues: list[Issue]) -> dict[str, tuple[int, str]]:
+    found: dict[str, tuple[int, str]] = {}
+    for page in range(1, 6):
+        url = f"{API}/repos/{repo}/pulls?state=open&per_page=100&page={page}"
+        status, body = _api(url, token)
+        if status != 200:
+            issues.append(
+                Issue(
+                    "pull_requests",
+                    repo,
+                    f"Open pull requests were not listed (HTTP {status}). Batch branches are still ingested and flagged open_branch when no PR number is known.",
+                    "github",
+                )
+            )
+            return found
+        try:
+            payload = json.loads(body.decode("utf-8"))
+        except json.JSONDecodeError as exc:
+            issues.append(Issue("pull_requests", repo, f"Pull request JSON could not be parsed ({exc}).", "github"))
+            return found
+        if not isinstance(payload, list):
+            issues.append(Issue("pull_requests", repo, "Pull request response was not a list.", "github"))
+            return found
+        for pr in payload:
+            head = (pr.get("head") or {}).get("ref") or ""
+            if not head.startswith("batch/"):
+                continue
+            number = pr.get("number")
+            html = pr.get("html_url")
+            if isinstance(number, int):
+                found[head] = (number, html or "")
+        if len(payload) < 100:
+            break
+    return found
+
+
+def _visibility(repo: str, token: str | None) -> bool | None:
+    status, body = _api(f"{API}/repos/{repo}", token)
+    if status != 200:
+        return None
+    try:
+        payload = json.loads(body.decode("utf-8"))
+    except json.JSONDecodeError:
+        return None
+    private = payload.get("private")
+    return private if isinstance(private, bool) else None
+
+
+def _api(url: str, token: str | None) -> tuple[int, bytes]:
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": USER_AGENT,
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.status, response.read()
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read() if exc.fp else b""
+    except Exception:
+        return 0, b""
+
+
+def _git(args: list[str], cwd: Path, token: str | None) -> subprocess.CompletedProcess[str]:
+    env = os.environ.copy()
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    env["GIT_ASKPASS"] = "echo"
+    if token:
+        env["GIT_CONFIG_COUNT"] = "1"
+        env["GIT_CONFIG_KEY_0"] = "http.extraheader"
+        env["GIT_CONFIG_VALUE_0"] = f"AUTHORIZATION: bearer {token}"
+    return subprocess.run(
+        ["git", *args],
+        cwd=str(cwd),
+        env=env,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        capture_output=True,
+        check=False,
+    )
+
+
+def _git_failure(proc: subprocess.CompletedProcess[str]) -> str:
+    text = (proc.stderr or proc.stdout or "").strip()
+    line = text.splitlines()[0] if text else ""
+    if "not found" in line.lower() or "authentication" in line.lower() or "403" in line or "401" in line:
+        return line
+    return line[:300]

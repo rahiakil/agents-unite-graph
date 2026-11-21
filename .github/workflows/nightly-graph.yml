@@ -1,0 +1,63 @@
+name: Nightly graph
+
+on:
+  schedule:
+    # 07:00 UTC Tuesday through Saturday, after the US close and the overnight batch.
+    - cron: "0 7 * * 2-6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-graph
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -e .
+
+      - name: Rebuild the graph and write the report
+        env:
+          AGENTS_UNITE_TOKEN: ${{ secrets.AGENTS_UNITE_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m augraph run --out reports/nightly
+
+      - name: Show the skip notice
+        if: hashFiles('reports/nightly/SKIPPED.txt') != ''
+        run: |
+          echo "::notice title=Ledger read skipped::Set the AGENTS_UNITE_TOKEN secret when the default token cannot read rahiakil/agents-unite. See reports/nightly/SKIPPED.txt."
+          cat reports/nightly/SKIPPED.txt
+
+      - name: Upload the report
+        if: always() && hashFiles('reports/nightly/**') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: agents-unite-graph-report
+          path: reports/nightly
+          if-no-files-found: warn
+
+      - name: Commit the report
+        if: hashFiles('reports/nightly/report.md') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- reports/nightly/report.md reports/nightly/ingest_log.json
+          if [ -d reports/nightly/charts ]; then
+            git add -- reports/nightly/charts
+          fi
+          if git diff --staged --quiet; then
+            echo "Report unchanged."
+          else
+            git commit -m "Update nightly graph report"
+            git push
+          fi
