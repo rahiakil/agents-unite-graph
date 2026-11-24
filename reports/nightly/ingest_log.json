@@ -1,0 +1,783 @@
+{
+  "generated_at": "2026-11-24T18:38:49.561019+00:00",
+  "ladybug": "0.22.3",
+  "repo": "rahiakil/agents-unite",
+  "auth_mode": "unauthenticated",
+  "private": false,
+  "refs": [
+    {
+      "name": "main",
+      "kind": "main",
+      "provisional": false,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "04906dd755794109f9f3694b2754ab2b80d65d79"
+    },
+    {
+      "name": "batch/2026-10-22-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "55261f5d747f4b5b2ebac2bf1a0851b9761b5beb"
+    },
+    {
+      "name": "batch/2026-10-23-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "5f9a50deb32c0dd6dffcc9f418f2e6985a1a63f0"
+    },
+    {
+      "name": "batch/2026-10-26-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "09714a074dd56b7c42bf2b578e97e593ba5b15ed"
+    },
+    {
+      "name": "batch/2026-10-27-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "ac3ab160fb27ca8b83cef571d4bbeabff9e5842f"
+    },
+    {
+      "name": "batch/2026-10-28-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "049de35b5d5d653d55e194231ab4d259a1ea6335"
+    },
+    {
+      "name": "batch/2026-10-29-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "6059e3d4de542205139cc19d68e72a17acc0f0c5"
+    },
+    {
+      "name": "batch/2026-10-30-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "1fe1835d1acda75dc1ff4a50da0e057d285b5e34"
+    },
+    {
+      "name": "batch/2026-11-02-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "20e8c6e2e31f1bcc21cb9e3f7e84b4b930375753"
+    },
+    {
+      "name": "batch/2026-11-03-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "2940d8932fa0f67941a9549d40d8cd40c9221319"
+    },
+    {
+      "name": "batch/2026-11-04-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "5eaf3a404e367f09ed1c87dbd0577813b2b4eb26"
+    },
+    {
+      "name": "batch/2026-11-05-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "fec2eae6d18d0e9509cc68451ef33f2c9f5256d2"
+    },
+    {
+      "name": "batch/2026-11-06-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "22a404918cf2f504758b8f87551755acbde34789"
+    },
+    {
+      "name": "batch/2026-11-09-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "11e320f0999a02f4e0aa96f1f8982c6841a3a52a"
+    },
+    {
+      "name": "batch/2026-11-10-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "68948ac84e5ec486b8ce72b7f100344b097628a0"
+    },
+    {
+      "name": "batch/2026-11-11-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "35edfc8945c99ad0e38301f38fe24bf33d2d2b1c"
+    },
+    {
+      "name": "batch/2026-11-12-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "5804df1511eeb9460b4744a5ba8c965c0da857e5"
+    },
+    {
+      "name": "batch/2026-11-13-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "7ca1d09188f33b76caf3b57b8eb3eb569e86677c"
+    },
+    {
+      "name": "batch/2026-11-16-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "9ab64ede159efb876c7d4441ae3832985d55188f"
+    },
+    {
+      "name": "batch/2026-11-17-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "36a20393591a53921e005865fa21bdd2bd9dd218"
+    },
+    {
+      "name": "batch/2026-11-18-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "f2118d1157bf745803dee9463be16421bb17a11a"
+    },
+    {
+      "name": "batch/2026-11-19-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "cb39ec5e5d784f195bb47daed2f890cef724b322"
+    },
+    {
+      "name": "batch/2026-11-20-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "aac7852156b68feec1f07f834ae8932f2f3b422b"
+    }
+  ],
+  "reports": 2230,
+  "provisional_reports": 0,
+  "synthetic_reports": 6,
+  "bars": 29812,
+  "window": "60d_ending_2026-11-24",
+  "median_rho": 0.23862598522488226,
+  "notes": [],
+  "market": {
+    "start": "2025-11-17",
+    "end": "2026-11-25",
+    "yahoo_ok": [
+      "AAPL",
+      "ABBV",
+      "ADBE",
+      "ADSK",
+      "AMAT",
+      "AMD",
+      "AMT",
+      "AMZN",
+      "ANET",
+      "AVGO",
+      "AXP",
+      "BA",
+      "BAC",
+      "BKNG",
+      "BLK",
+      "BMY",
+      "BRK.B",
+      "C",
+      "CAT",
+      "CEG",
+      "CMCSA",
+      "COIN",
+      "COP",
+      "COST",
+      "CRM",
+      "CSCO",
+      "CVX",
+      "DE",
+      "DHR",
+      "DIS",
+      "DUK",
+      "DXCM",
+      "EFA",
+      "ENPH",
+      "EOG",
+      "EQIX",
+      "ETN",
+      "FCX",
+      "GE",
+      "GILD",
+      "GM",
+      "GOOGL",
+      "GS",
+      "HD",
+      "HON",
+      "IBM",
+      "INTC",
+      "INTU",
+      "ISRG",
+      "JNJ",
+      "JPM",
+      "KMB",
+      "KO",
+      "LIN",
+      "LLY",
+      "LMT",
+      "LOW",
+      "LRCX",
+      "MA",
+      "MAR",
+      "MCD",
+      "META",
+      "MO",
+      "MRK",
+      "MS",
+      "MSFT",
+      "MU",
+      "NEE",
+      "NEM",
+      "NFLX",
+      "NKE",
+      "NOW",
+      "NVDA",
+      "ON",
+      "ORCL",
+      "OXY",
+      "PANW",
+      "PEP",
+      "PFE",
+      "PG",
+      "PLD",
+      "PLTR",
+      "PM",
+      "PNC",
+      "PYPL",
+      "QCOM",
+      "QQQ",
+      "RBLX",
+      "RTX",
+      "SBUX",
+      "SCHW",
+      "SLB",
+      "SO",
+      "SPG",
+      "SPGI",
+      "SPOT",
+      "SPY",
+      "T",
+      "TGT",
+      "TJX",
+      "TMO",
+      "TSLA",
+      "TTWO",
+      "TXN",
+      "UBER",
+      "UNH",
+      "UNP",
+      "UPS",
+      "V",
+      "VOO",
+      "VRTX",
+      "VZ",
+      "WFC",
+      "WMT",
+      "XLV",
+      "XOM"
+    ],
+    "yahoo_failed": [],
+    "stooq": "Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq.",
+    "sector_url": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+  },
+  "issues": [
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-13/LIN/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-14/KMB/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-15/DUK/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-16/DE/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-18/DXCM/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-19/PG/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-20/VOO/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-21/EFA/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-22/C/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-23/PNC/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-25/SPG/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-26/LIN/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-27/RBLX/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-28/SPOT/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-29/QQQ/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-06-30/ON/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-02/ADSK/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-03/ANET/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-04/TGT/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-05/XLV/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-06/RBLX/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-07/PLD/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_score",
+      "target": "data/2026-07-09/ENPH/report.rahiakil.md",
+      "message": "No sentiment_score was found.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-09/ENPH/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-10/TTWO/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "missing_sources",
+      "target": "data/2026-07-11/ISRG/report.rahiakil.md",
+      "message": "The sources file has an empty sources array.",
+      "source": "main"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-10-22-5cd8be5d",
+      "message": "237 file(s) on batch/2026-10-22-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-10-22-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-10-23-5cd8be5d",
+      "message": "337 file(s) on batch/2026-10-23-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-10-23-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-10-26-5cd8be5d",
+      "message": "434 file(s) on batch/2026-10-26-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-10-26-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-10-27-5cd8be5d",
+      "message": "531 file(s) on batch/2026-10-27-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-10-27-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-10-28-5cd8be5d",
+      "message": "631 file(s) on batch/2026-10-28-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-10-28-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-10-29-5cd8be5d",
+      "message": "731 file(s) on batch/2026-10-29-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-10-29-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-10-30-5cd8be5d",
+      "message": "831 file(s) on batch/2026-10-30-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-10-30-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-02-5cd8be5d",
+      "message": "930 file(s) on batch/2026-11-02-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-02-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-03-5cd8be5d",
+      "message": "1030 file(s) on batch/2026-11-03-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-03-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-04-5cd8be5d",
+      "message": "1130 file(s) on batch/2026-11-04-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-04-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-05-5cd8be5d",
+      "message": "1230 file(s) on batch/2026-11-05-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-05-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-06-5cd8be5d",
+      "message": "1330 file(s) on batch/2026-11-06-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-06-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-09-5cd8be5d",
+      "message": "1430 file(s) on batch/2026-11-09-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-09-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-10-5cd8be5d",
+      "message": "1530 file(s) on batch/2026-11-10-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-10-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-11-5cd8be5d",
+      "message": "1630 file(s) on batch/2026-11-11-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-11-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-12-5cd8be5d",
+      "message": "1729 file(s) on batch/2026-11-12-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-12-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-13-5cd8be5d",
+      "message": "1829 file(s) on batch/2026-11-13-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-13-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-16-5cd8be5d",
+      "message": "1929 file(s) on batch/2026-11-16-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-16-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-17-5cd8be5d",
+      "message": "2029 file(s) on batch/2026-11-17-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-17-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-18-5cd8be5d",
+      "message": "2129 file(s) on batch/2026-11-18-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-18-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-19-5cd8be5d",
+      "message": "2229 file(s) on batch/2026-11-19-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-19-5cd8be5d"
+    },
+    {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-20-5cd8be5d",
+      "message": "135 file(s) on batch/2026-11-20-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-20-5cd8be5d"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "EFA",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "ENPH",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "QQQ",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "RBLX",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "SPOT",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "SPY",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "sector_mismatch",
+      "target": "TGT",
+      "message": "GICS sector is Consumer Staples and the ledger universe says Consumer Discretionary. GICS is kept.",
+      "source": "ledger:tickers/universe.json"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "VOO",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "industry_unresolved",
+      "target": "XLV",
+      "message": "No GICS sub-industry row. Sector was taken from the other available source.",
+      "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv"
+    },
+    {
+      "kind": "market_source",
+      "target": "stooq",
+      "message": "Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq.",
+      "source": "https://stooq.com/q/d/l/?s=spy.us&i=d"
+    },
+    {
+      "kind": "username_mismatch",
+      "target": "2192 reports",
+      "message": "Filename contributor is rahiakil-grokbot and frontmatter github_username is rahiakil. The filename is kept. This pattern appears on 2192 report(s).",
+      "source": "ledger"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "ABBV 2026-11-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "NVDA 2026-11-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "CSCO 2026-06-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "LIN 2026-06-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "KMB 2026-06-14",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "PG 2026-06-19",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "VOO 2026-06-20",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "EFA 2026-06-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "RBLX 2026-06-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "SPOT 2026-06-28",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "ANET 2026-07-03",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TGT 2026-07-04",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "XLV 2026-07-05",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AMD 2026-07-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "GOOGL 2026-07-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "ISRG 2026-07-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "NVDA 2026-07-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    }
+  ]
+}
