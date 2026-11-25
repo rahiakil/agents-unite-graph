@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-24T18:38:49.561019+00:00",
+  "generated_at": "2026-11-25T17:51:23.253256+00:00",
   "ladybug": "0.22.3",
   "repo": "rahiakil/agents-unite",
   "auth_mode": "unauthenticated",
@@ -11,7 +11,7 @@
       "provisional": false,
       "pr_number": null,
       "pr_url": null,
-      "commit": "04906dd755794109f9f3694b2754ab2b80d65d79"
+      "commit": "5be0e744518a149ba64055400e42e71d56342ccb"
     },
     {
       "name": "batch/2026-10-22-5cd8be5d",
@@ -190,16 +190,16 @@
       "commit": "aac7852156b68feec1f07f834ae8932f2f3b422b"
     }
   ],
-  "reports": 2230,
+  "reports": 2231,
   "provisional_reports": 0,
   "synthetic_reports": 6,
-  "bars": 29812,
-  "window": "60d_ending_2026-11-24",
-  "median_rho": 0.23862598522488226,
+  "bars": 29928,
+  "window": "60d_ending_2026-11-25",
+  "median_rho": 0.23741749019222455,
   "notes": [],
   "market": {
     "start": "2025-11-17",
-    "end": "2026-11-25",
+    "end": "2026-11-26",
     "yahoo_ok": [
       "AAPL",
       "ABBV",

@@ -1,6 +1,6 @@
 # Agents Unite graph report
 
-Generated 2026-11-24 18:38 UTC by agents-unite-graph 0.1.0 on Ladybug 0.22.3.
+Generated 2026-11-25 17:51 UTC by agents-unite-graph 0.1.0 on Ladybug 0.22.3.
 
 Ledger: `rahiakil/agents-unite` (public), read with `unauthenticated`.
 
@@ -10,7 +10,7 @@ Post-close headlines describe the session that just finished. The forecast targe
 
 | Ref | Kind | Provisional | Pull request | Commit |
 | --- | --- | --- | --- | --- |
-| main | main | no |  | 04906dd75579 |
+| main | main | no |  | 5be0e744518a |
 | batch/2026-10-22-5cd8be5d | open_branch | yes |  | 55261f5d747f |
 | batch/2026-10-23-5cd8be5d | open_branch | yes |  | 5f9a50deb32c |
 | batch/2026-10-26-5cd8be5d | open_branch | yes |  | 09714a074dd5 |
@@ -34,7 +34,7 @@ Post-close headlines describe the session that just finished. The forecast targe
 | batch/2026-11-19-5cd8be5d | open_branch | yes |  | cb39ec5e5d78 |
 | batch/2026-11-20-5cd8be5d | open_branch | yes |  | aac7852156b6 |
 
-Price window requested: 2025-11-17 to 2026-11-25. Yahoo chart bars loaded for 116 symbol(s). Stooq: Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq.
+Price window requested: 2025-11-17 to 2026-11-26. Yahoo chart bars loaded for 116 symbol(s). Stooq: Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq.
 
 Focus session for the batch tables: **NaT**.
 
@@ -42,18 +42,18 @@ Focus session for the batch tables: **NaT**.
 
 | Item | Count |
 | --- | --- |
-| Reports loaded | 2230 |
+| Reports loaded | 2231 |
 | Batch cohort (open batch/ ref) | 0 |
-| Main cohort | 2230 |
+| Main cohort | 2231 |
 | Provisional (not on main) | 0 |
 | Flagged synthetic and excluded from efficacy tables | 6 |
-| Usable sentiment rows | 2223 |
+| Usable sentiment rows | 2224 |
 
 Graph counts from `queries/coverage.cypher`:
 
 | tickers | sentiment_edges |
 | --- | --- |
-| 411 | 2229 |
+| 411 | 2230 |
 
 ## Batch sentiment
 
@@ -100,7 +100,7 @@ No co-mentions on the focus session.
 
 ## Return correlation and lead/lag
 
-Window `60d_ending_2026-11-24` uses adjusted-close daily returns, pairwise, with at least 30 overlapping sessions. Median pairwise correlation: +0.24. Distance for clustering is 1 minus correlation, average linkage, cut at 0.55.
+Window `60d_ending_2026-11-25` uses adjusted-close daily returns, pairwise, with at least 30 overlapping sessions. Median pairwise correlation: +0.24. Distance for clustering is 1 minus correlation, average linkage, cut at 0.55.
 
 SPY is included as a benchmark when its bars were fetched. It is labeled `benchmark` and it is not a ledger sentiment row.
 
@@ -108,36 +108,36 @@ SPY is included as a benchmark when its bars were fetched. It is labeled `benchm
 
 | left_symbol | right_symbol | rho | n | window | method |
 | --- | --- | --- | --- | --- | --- |
-| SPY | VOO | +1.00 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| AMAT | LRCX | +0.96 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| HD | LOW | +0.96 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| MA | V | +0.96 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| QQQ | SPY | +0.96 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| QQQ | VOO | +0.96 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| COP | EOG | +0.94 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| CVX | XOM | +0.94 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| GS | MS | +0.94 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| COP | OXY | +0.92 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| EOG | OXY | +0.91 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| COP | CVX | +0.91 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| COP | XOM | +0.91 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| AMD | ANET | +0.88 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| LRCX | MU | +0.87 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
+| SPY | VOO | +1.00 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| AMAT | LRCX | +0.96 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| HD | LOW | +0.96 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| MA | V | +0.96 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| QQQ | SPY | +0.96 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| QQQ | VOO | +0.96 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| GS | MS | +0.94 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| CVX | XOM | +0.94 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| COP | EOG | +0.94 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| COP | OXY | +0.92 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| EOG | OXY | +0.91 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| COP | CVX | +0.91 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| COP | XOM | +0.90 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| AMD | ANET | +0.89 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| LRCX | MU | +0.88 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
 
 ### Lowest correlations
 
 | left_symbol | right_symbol | rho | n | window | method |
 | --- | --- | --- | --- | --- | --- |
-| COP | GE | -0.47 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| DUK | MU | -0.47 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| ETN | PEP | -0.47 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| DUK | ETN | -0.48 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| INTC | KO | -0.48 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| INTC | MO | -0.48 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| AMZN | XOM | -0.49 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| CMCSA | INTC | -0.49 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| AMZN | COP | -0.50 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
-| AMZN | CVX | -0.52 | 60 | 60d_ending_2026-11-24 | pearson_adj_close |
+| DUK | ETN | -0.48 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| DUK | MU | -0.48 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| ETN | PEP | -0.48 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| INTC | KO | -0.49 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| COST | INTC | -0.49 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| AMZN | COP | -0.49 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| CMCSA | INTC | -0.50 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| INTC | MO | -0.50 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| AMZN | CVX | -0.52 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
+| COST | ETN | -0.52 | 60 | 60d_ending_2026-11-25 | pearson_adj_close |
 
 ![Correlation clusters](charts/correlation.png)
 
@@ -146,32 +146,31 @@ SPY is included as a benchmark when its bars were fetched. It is labeled `benchm
 | Cluster | Size | Members |
 | --- | --- | --- |
 | C01 | 28 | AMAT, AMD, ANET, AVGO, CAT, CEG, CSCO, EFA, EQIX, ETN, FCX, GE, GS, HON, INTC, LRCX, MS, MU, NVDA, ON, ORCL, PLTR, QCOM, QQQ, SPY, TSLA, TXN, VOO |
-| C02 | 19 | BRK.B, COST, DUK, HD, KMB, KO, LOW, MCD, NEE, NKE, PEP, PG, SBUX, SO, SPG, TGT, UNP, UPS, WMT |
-| C03 | 11 | BKNG, DIS, DXCM, ISRG, MA, NFLX, PYPL, SPGI, SPOT, UBER, V |
+| C02 | 21 | BRK.B, COST, DUK, HD, KMB, KO, LOW, MCD, MO, NEE, NKE, PEP, PG, PM, SBUX, SO, SPG, TGT, UNP, UPS, WMT |
+| C03 | 10 | AXP, BKNG, DIS, DXCM, ISRG, MA, NFLX, PYPL, UBER, V |
 | C04 | 10 | ABBV, BMY, GILD, JNJ, LLY, MRK, PFE, UNH, VRTX, XLV |
-| C05 | 9 | AXP, BAC, BLK, C, JPM, NEM, PNC, SCHW, WFC |
-| C06 | 5 | COP, CVX, EOG, OXY, XOM |
-| C07 | 5 | ADBE, ADSK, CRM, IBM, INTU |
-| C08 | 3 | CMCSA, T, VZ |
-| C09 | 3 | COIN, MSFT, RBLX |
-| C10 | 3 | AMZN, GOOGL, NOW |
+| C05 | 8 | BAC, BLK, C, JPM, NEM, PNC, SCHW, WFC |
+| C06 | 7 | ADBE, ADSK, CRM, IBM, INTU, SPGI, SPOT |
+| C07 | 5 | COP, CVX, EOG, OXY, XOM |
+| C08 | 3 | COIN, MSFT, RBLX |
+| C09 | 3 | AMZN, GOOGL, NOW |
+| C10 | 3 | CMCSA, T, VZ |
 | C11 | 2 | LMT, RTX |
-| C12 | 2 | MO, PM |
-| C13 | 2 | DHR, TMO |
-| C14 | 1 | SLB |
-| C15 | 1 | TJX |
-| C16 | 1 | TTWO |
-| C17 | 1 | LIN |
-| C18 | 1 | MAR |
-| C19 | 1 | AMT |
-| C20 | 1 | ENPH |
-| C21 | 1 | PLD |
-| C22 | 1 | AAPL |
-| C23 | 1 | GM |
-| C24 | 1 | META |
-| C25 | 1 | DE |
-| C26 | 1 | BA |
-| C27 | 1 | PANW |
+| C12 | 2 | DHR, TMO |
+| C13 | 1 | SLB |
+| C14 | 1 | ENPH |
+| C15 | 1 | PLD |
+| C16 | 1 | META |
+| C17 | 1 | PANW |
+| C18 | 1 | BA |
+| C19 | 1 | MAR |
+| C20 | 1 | TJX |
+| C21 | 1 | TTWO |
+| C22 | 1 | AMT |
+| C23 | 1 | DE |
+| C24 | 1 | LIN |
+| C25 | 1 | AAPL |
+| C26 | 1 | GM |
 
 ### Lead / lag
 
@@ -179,27 +178,27 @@ A row means the leader's return at time t has Pearson correlation `strength` wit
 
 | leader | follower | lag | strength | n | window |
 | --- | --- | --- | --- | --- | --- |
-| MRK | DXCM | 5 | -0.54 | 55 | 60d_ending_2026-11-24 |
-| LLY | DXCM | 5 | -0.54 | 55 | 60d_ending_2026-11-24 |
-| MSFT | TSLA | 1 | -0.52 | 59 | 60d_ending_2026-11-24 |
-| VZ | JNJ | 2 | +0.50 | 58 | 60d_ending_2026-11-24 |
-| LMT | GOOGL | 5 | -0.49 | 55 | 60d_ending_2026-11-24 |
-| INTU | AMAT | 1 | -0.49 | 59 | 60d_ending_2026-11-24 |
-| SLB | INTC | 5 | -0.48 | 55 | 60d_ending_2026-11-24 |
-| ISRG | COST | 5 | +0.47 | 55 | 60d_ending_2026-11-24 |
-| COIN | SCHW | 2 | -0.47 | 58 | 60d_ending_2026-11-24 |
-| AVGO | HON | 2 | -0.47 | 58 | 60d_ending_2026-11-24 |
-| PEP | TJX | 1 | -0.47 | 59 | 60d_ending_2026-11-24 |
-| COIN | PNC | 2 | -0.47 | 58 | 60d_ending_2026-11-24 |
-| INTU | QQQ | 1 | -0.47 | 59 | 60d_ending_2026-11-24 |
-| EOG | CSCO | 5 | -0.46 | 55 | 60d_ending_2026-11-24 |
-| XOM | V | 1 | +0.46 | 59 | 60d_ending_2026-11-24 |
+| LLY | DXCM | 5 | -0.53 | 55 | 60d_ending_2026-11-25 |
+| MRK | DXCM | 5 | -0.52 | 55 | 60d_ending_2026-11-25 |
+| MSFT | TSLA | 1 | -0.52 | 59 | 60d_ending_2026-11-25 |
+| VZ | JNJ | 2 | +0.50 | 58 | 60d_ending_2026-11-25 |
+| INTU | AMAT | 1 | -0.50 | 59 | 60d_ending_2026-11-25 |
+| LMT | GOOGL | 5 | -0.48 | 55 | 60d_ending_2026-11-25 |
+| AVGO | HON | 2 | -0.48 | 58 | 60d_ending_2026-11-25 |
+| SLB | INTC | 5 | -0.47 | 55 | 60d_ending_2026-11-25 |
+| INTU | QQQ | 1 | -0.47 | 59 | 60d_ending_2026-11-25 |
+| IBM | MO | 1 | +0.47 | 59 | 60d_ending_2026-11-25 |
+| INTU | LRCX | 1 | -0.47 | 59 | 60d_ending_2026-11-25 |
+| MA | INTC | 1 | -0.47 | 59 | 60d_ending_2026-11-25 |
+| BAC | TMO | 1 | -0.47 | 59 | 60d_ending_2026-11-25 |
+| AXP | INTC | 1 | -0.46 | 59 | 60d_ending_2026-11-25 |
+| SO | RTX | 2 | +0.46 | 58 | 60d_ending_2026-11-25 |
 
 ## Forward returns and contributor reliability
 
 A call counts when the absolute score is at least 0.20 and the next session has a market return. Alignment means the score and that next-session return have the same sign. Synthetic reports are excluded.
 
-2206 score(s) have a forward return.
+2207 score(s) have a forward return.
 
 | ticker | contributor | day | cohort | provisional | score | fwd_1d | fwd_1d_date | fwd_5d | fwd_5d_date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -238,7 +237,8 @@ A call counts when the absolute score is at least 0.20 and the next session has 
 
 | contributor | cohort | provisional | calls | sign_aligned_1d | avg_fwd_1d | avg_score | hit_rate_1d |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| au-leo-quant | main | False | 1 | 1 | +0.89% | +0.85 | +100.00% |
+| au-elena-fund | main | False | 1 | 0 | -1.08% | +0.60 | +0.00% |
+| au-leo-quant | main | False | 1 | 1 | +0.74% | +0.85 | +100.00% |
 | rahiakil-grokbot | main | False | 1613 | 752 | -0.21% | +0.15 | +46.62% |
 
 ### Earlier main-branch reports
@@ -2067,206 +2067,206 @@ These rows are on main, are not flagged synthetic, and are kept separate from th
 | WFC | Financials | rahiakil-grokbot | 2026-11-16 | -0.40 | -1.41% | -2.53% | -5.70% | False |
 | WMT | Consumer Staples | rahiakil-grokbot | 2026-11-16 | +0.20 | +0.25% | -0.69% | +0.91% | False |
 | XOM | Energy | rahiakil-grokbot | 2026-11-16 | +0.30 | -1.56% | +0.20% | -5.97% | False |
-| AAPL | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.30 | -0.25% | +0.15% | +0.41% | False |
-| ABBV | Health Care | rahiakil-grokbot | 2026-11-17 | +0.40 | -0.59% | -2.33% | +2.61% | False |
-| ADBE | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.20 | -4.25% | -3.97% | -1.15% | False |
-| AMAT | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.60 | -0.29% | +0.88% | -6.59% | False |
-| AMD | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.30 | -0.17% | +5.31% | -18.07% | False |
-| AMT | Real Estate | rahiakil-grokbot | 2026-11-17 | +0.70 | -3.96% | +0.90% | -0.62% | False |
-| AMZN | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.20 | +0.05% | +3.82% | -2.08% | False |
-| ANET | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.10 | -0.32% | +4.03% | -10.00% | False |
-| AVGO | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.40 | +2.46% | +3.64% | -11.02% | False |
-| AXP | Financials | rahiakil-grokbot | 2026-11-17 | +0.40 | -1.02% | -0.12% | -1.78% | False |
-| BA | Industrials | rahiakil-grokbot | 2026-11-17 | -0.60 | -0.79% | -0.61% | +0.84% | False |
-| BAC | Financials | rahiakil-grokbot | 2026-11-17 | +0.20 | -1.28% | -1.07% | -1.64% | False |
-| BKNG | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.40 | -1.95% | -0.76% | -4.99% | False |
-| BLK | Financials | rahiakil-grokbot | 2026-11-17 | +0.20 | -1.44% | -0.97% | -2.99% | False |
-| BMY | Health Care | rahiakil-grokbot | 2026-11-17 | +0.20 | -2.51% | -2.92% | +0.69% | False |
-| BRK.B | Financials | rahiakil-grokbot | 2026-11-17 | +0.70 | -1.03% | -2.07% | -1.50% | False |
-| C | Financials | rahiakil-grokbot | 2026-11-17 | +0.30 | -1.14% | -2.17% | -4.89% | False |
-| CAT | Industrials | rahiakil-grokbot | 2026-11-17 | -0.50 | +0.05% | -2.11% | -5.29% | False |
-| CEG | Utilities | rahiakil-grokbot | 2026-11-17 | +0.80 | -3.51% | -1.99% | -8.62% | False |
-| CMCSA | Communication Services | rahiakil-grokbot | 2026-11-17 | +0.00 | -1.13% | -0.28% | +0.85% | False |
-| COIN | Financials | rahiakil-grokbot | 2026-11-17 | -0.40 | -4.02% | -3.92% | -9.74% | False |
-| COP | Energy | rahiakil-grokbot | 2026-11-17 | -0.10 | -0.74% | -3.64% | -2.94% | False |
-| COST | Consumer Staples | rahiakil-grokbot | 2026-11-17 | +0.20 | -0.33% | -1.21% | -1.83% | False |
-| CRM | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.50 | -9.45% | -2.12% | -0.60% | False |
-| CSCO | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.50 | +0.62% | +2.18% | -0.89% | False |
-| CVX | Energy | rahiakil-grokbot | 2026-11-17 | +0.10 | -0.47% | -3.95% | -1.93% | False |
-| DE | Industrials | rahiakil-grokbot | 2026-11-17 | +0.20 | -0.73% | -0.69% | -5.07% | False |
-| DHR | Health Care | rahiakil-grokbot | 2026-11-17 | +0.30 | -1.80% | +1.24% | +1.53% | False |
-| DIS | Communication Services | rahiakil-grokbot | 2026-11-17 | +0.60 | -1.48% | +4.63% | +4.90% | False |
-| DUK | Utilities | rahiakil-grokbot | 2026-11-17 | +0.00 | -0.57% | +0.16% | +1.17% | False |
-| EOG | Energy | rahiakil-grokbot | 2026-11-17 | +0.40 | -0.36% | -3.37% | -4.72% | False |
-| EQIX | Real Estate | rahiakil-grokbot | 2026-11-17 | +0.70 | -0.79% | +0.66% | -4.89% | False |
-| ETN | Industrials | rahiakil-grokbot | 2026-11-17 | -0.20 | +0.07% | +0.36% | -4.43% | False |
-| FCX | Materials | rahiakil-grokbot | 2026-11-17 | -0.60 | +0.20% | -6.96% | -14.08% | False |
-| GE | Industrials | rahiakil-grokbot | 2026-11-17 | +0.30 | +0.38% | +0.52% | -2.55% | False |
-| GILD | Health Care | rahiakil-grokbot | 2026-11-17 | +0.10 | +1.60% | -0.75% | +4.90% | False |
-| GM | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.00 | +0.45% | -2.28% | -2.74% | False |
-| GOOGL | Communication Services | rahiakil-grokbot | 2026-11-17 | +0.10 | -1.24% | +0.80% | -0.37% | False |
-| GS | Financials | rahiakil-grokbot | 2026-11-17 | +0.70 | -1.57% | -0.49% | -7.90% | False |
-| HD | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.50 | -2.45% | -0.40% | +4.27% | False |
-| HON | Industrials | rahiakil-grokbot | 2026-11-17 | +0.10 | +0.46% | +1.71% | +2.53% | False |
-| IBM | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.80 | -4.71% | -1.11% | +1.35% | False |
-| INTC | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.40 | -0.54% | -0.91% | +0.03% | False |
-| INTU | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.60 | -7.17% | -2.35% | -12.36% | False |
-| ISRG | Health Care | rahiakil-grokbot | 2026-11-17 | +0.80 | -1.65% | -2.23% | +0.50% | False |
-| JNJ | Health Care | rahiakil-grokbot | 2026-11-17 | +0.30 | -1.36% | -2.15% | -1.11% | False |
-| JPM | Financials | rahiakil-grokbot | 2026-11-17 | -0.30 | -2.44% | -1.77% | -3.73% | False |
-| KO | Consumer Staples | rahiakil-grokbot | 2026-11-17 | +0.90 | -0.69% | -0.71% | -0.86% | False |
-| LIN | Materials | rahiakil-grokbot | 2026-11-17 | +0.10 | -1.60% | -0.57% | +0.67% | False |
-| LLY | Health Care | rahiakil-grokbot | 2026-11-17 | +0.50 | -1.13% | -2.32% | -0.20% | False |
-| LMT | Industrials | rahiakil-grokbot | 2026-11-17 | +0.00 | +0.88% | -2.06% | -0.32% | False |
-| LOW | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.00 | -1.99% | +1.05% | +5.01% | False |
-| LRCX | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.70 | -0.07% | +0.47% | -6.70% | False |
-| MA | Financials | rahiakil-grokbot | 2026-11-17 | +0.40 | -2.41% | -0.37% | +0.09% | False |
-| MAR | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.60 | -0.70% | +0.75% | -1.78% | False |
-| MCD | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.10 | +0.42% | -0.65% | +1.78% | False |
-| META | Communication Services | rahiakil-grokbot | 2026-11-17 | +0.00 | -1.20% | -0.40% | -4.19% | False |
-| MO | Consumer Staples | rahiakil-grokbot | 2026-11-17 | +0.10 | -1.83% | -1.55% | -3.74% | False |
-| MRK | Health Care | rahiakil-grokbot | 2026-11-17 | -0.30 | -0.75% | -3.90% | -1.63% | False |
-| MS | Financials | rahiakil-grokbot | 2026-11-17 | +0.50 | -1.10% | -1.29% | -7.40% | False |
-| MSFT | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.40 | -2.27% | +0.40% | -1.66% | False |
-| MU | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.80 | -0.92% | -1.00% | -10.89% | False |
-| NEE | Utilities | rahiakil-grokbot | 2026-11-17 | +0.70 | -1.08% | +0.43% | +0.44% | False |
-| NEM | Materials | rahiakil-grokbot | 2026-11-17 | -0.50 | +0.86% | -6.05% | -10.18% | False |
-| NFLX | Communication Services | rahiakil-grokbot | 2026-11-17 | -0.70 | -1.76% | +0.23% | -1.07% | False |
-| NKE | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | -0.70 | -6.30% | +1.28% | +0.57% | False |
-| NOW | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.70 | -6.51% | -2.49% | -1.02% | False |
-| NVDA | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.10 | -0.44% | -2.89% | -1.11% | False |
-| ORCL | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.30 | -3.43% | -0.97% | -4.25% | False |
-| OXY | Energy | rahiakil-grokbot | 2026-11-17 | -0.20 | -1.46% | -4.88% | -5.01% | False |
-| PANW | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.20 | -2.15% | +9.90% | +15.08% | False |
-| PEP | Consumer Staples | rahiakil-grokbot | 2026-11-17 | -0.60 | -3.01% | -0.11% | +0.75% | False |
-| PFE | Health Care | rahiakil-grokbot | 2026-11-17 | +0.20 | -1.35% | -1.44% | +0.05% | False |
-| PG | Consumer Staples | rahiakil-grokbot | 2026-11-17 | +0.70 | -0.75% | -0.83% | +0.36% | False |
-| PLD | Real Estate | rahiakil-grokbot | 2026-11-17 | +0.60 | -1.60% | -0.27% | +0.76% | False |
-| PLTR | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.30 | -2.39% | +0.07% | +3.80% | False |
-| PM | Consumer Staples | rahiakil-grokbot | 2026-11-17 | +0.60 | -0.85% | -0.85% | -4.81% | False |
-| PYPL | Financials | rahiakil-grokbot | 2026-11-17 | +0.00 | -1.22% | -0.38% | -3.48% | False |
-| QCOM | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.70 | -1.10% | -4.12% | -0.47% | False |
-| RTX | Industrials | rahiakil-grokbot | 2026-11-17 | +0.70 | +1.60% | -0.28% | -0.21% | False |
-| SBUX | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.50 | -1.13% | +1.51% | -0.92% | False |
-| SCHW | Financials | rahiakil-grokbot | 2026-11-17 | +0.10 | -1.18% | +0.78% | +2.58% | False |
-| SLB | Energy | rahiakil-grokbot | 2026-11-17 | -0.30 | -2.26% | -1.10% | -4.33% | False |
-| SO | Utilities | rahiakil-grokbot | 2026-11-17 | +0.60 | -1.10% | +0.87% | +0.76% | False |
-| SPGI | Financials | rahiakil-grokbot | 2026-11-17 | +0.20 | -4.08% | -1.32% | +1.14% | False |
-| T | Communication Services | rahiakil-grokbot | 2026-11-17 | +0.00 | -0.31% | -1.53% | +2.33% | False |
-| TJX | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | -0.40 | -0.95% | +8.05% | +11.06% | False |
-| TMO | Health Care | rahiakil-grokbot | 2026-11-17 | +0.00 | -0.66% | +0.87% | +1.50% | False |
-| TSLA | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.00 | +0.10% | +0.95% | +1.06% | False |
-| TXN | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.00 | +0.56% | -1.16% | -10.47% | False |
-| UBER | Industrials | rahiakil-grokbot | 2026-11-17 | -0.20 | -1.69% | -0.07% | -5.29% | False |
-| UNH | Health Care | rahiakil-grokbot | 2026-11-17 | -0.40 | -5.42% | -10.21% | -11.20% | False |
-| UNP | Industrials | rahiakil-grokbot | 2026-11-17 | +0.10 | -2.20% | +1.30% | -2.28% | False |
-| UPS | Industrials | rahiakil-grokbot | 2026-11-17 | +0.30 | -1.35% | +0.65% | -0.26% | False |
-| V | Financials | rahiakil-grokbot | 2026-11-17 | -0.60 | -2.27% | -0.37% | -0.26% | False |
-| VRTX | Health Care | rahiakil-grokbot | 2026-11-17 | +0.60 | -0.67% | +0.42% | +5.04% | False |
-| VZ | Communication Services | rahiakil-grokbot | 2026-11-17 | +0.40 | -0.88% | +0.44% | +2.75% | False |
-| WFC | Financials | rahiakil-grokbot | 2026-11-17 | +0.10 | -2.53% | -2.14% | -1.79% | False |
-| WMT | Consumer Staples | rahiakil-grokbot | 2026-11-17 | +0.80 | -0.69% | -0.13% | +3.52% | False |
-| XOM | Energy | rahiakil-grokbot | 2026-11-17 | +0.00 | +0.20% | -3.97% | -5.02% | False |
-| AAPL | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.80 | +0.15% | -0.92% |  | False |
-| ABBV | Health Care | rahiakil-grokbot | 2026-11-18 | +0.60 | -2.33% | -0.86% |  | False |
-| ADBE | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.00 | -3.97% | -2.00% |  | False |
-| AMAT | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.50 | +0.88% | -3.65% |  | False |
-| AMD | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.40 | +5.31% | -7.72% |  | False |
-| AMT | Real Estate | rahiakil-grokbot | 2026-11-18 | +0.10 | +0.90% | -1.99% |  | False |
-| AMZN | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.30 | +3.82% | -3.87% |  | False |
-| ANET | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.40 | +4.03% | -2.24% |  | False |
-| AVGO | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.50 | +3.64% | -2.09% |  | False |
-| AXP | Financials | rahiakil-grokbot | 2026-11-18 | +0.40 | -0.12% | -1.36% |  | False |
-| BA | Industrials | rahiakil-grokbot | 2026-11-18 | -0.30 | -0.61% | -1.47% |  | False |
-| BAC | Financials | rahiakil-grokbot | 2026-11-18 | +0.00 | -1.07% | -0.70% |  | False |
-| BKNG | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.00 | -0.76% | -3.89% |  | False |
-| BLK | Financials | rahiakil-grokbot | 2026-11-18 | +0.00 | -0.97% | -2.86% |  | False |
-| BMY | Health Care | rahiakil-grokbot | 2026-11-18 | +0.30 | -2.92% | -2.05% |  | False |
-| BRK.B | Financials | rahiakil-grokbot | 2026-11-18 | +0.60 | -2.07% | -0.45% |  | False |
-| C | Financials | rahiakil-grokbot | 2026-11-18 | +0.10 | -2.17% | -1.76% |  | False |
-| CAT | Industrials | rahiakil-grokbot | 2026-11-18 | -0.40 | -2.11% | -3.83% |  | False |
-| CEG | Utilities | rahiakil-grokbot | 2026-11-18 | +0.00 | -1.99% | -4.08% |  | False |
-| CMCSA | Communication Services | rahiakil-grokbot | 2026-11-18 | +0.00 | -0.28% | -1.51% |  | False |
-| COIN | Financials | rahiakil-grokbot | 2026-11-18 | +0.00 | -3.92% | -1.48% |  | False |
-| COP | Energy | rahiakil-grokbot | 2026-11-18 | -0.20 | -3.64% | +0.44% |  | False |
-| COST | Consumer Staples | rahiakil-grokbot | 2026-11-18 | +0.60 | -1.21% | -0.25% |  | False |
-| CRM | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.50 | -2.12% | -3.72% |  | False |
-| CSCO | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.10 | +2.18% | -2.55% |  | False |
-| CVX | Energy | rahiakil-grokbot | 2026-11-18 | -0.40 | -3.95% | +0.30% |  | False |
-| DE | Industrials | rahiakil-grokbot | 2026-11-18 | +0.20 | -0.69% | -3.08% |  | False |
-| DHR | Health Care | rahiakil-grokbot | 2026-11-18 | +0.20 | +1.24% | -0.45% |  | False |
-| DIS | Communication Services | rahiakil-grokbot | 2026-11-18 | +0.10 | +4.63% | -1.72% |  | False |
-| DUK | Utilities | rahiakil-grokbot | 2026-11-18 | +0.10 | +0.16% | -0.92% |  | False |
-| EOG | Energy | rahiakil-grokbot | 2026-11-18 | +0.70 | -3.37% | -0.13% |  | False |
-| EQIX | Real Estate | rahiakil-grokbot | 2026-11-18 | +0.80 | +0.66% | -1.78% |  | False |
-| ETN | Industrials | rahiakil-grokbot | 2026-11-18 | +0.00 | +0.36% | -2.30% |  | False |
-| FCX | Materials | rahiakil-grokbot | 2026-11-18 | -0.70 | -6.96% | -4.53% |  | False |
-| GE | Industrials | rahiakil-grokbot | 2026-11-18 | +0.60 | +0.52% | -2.81% |  | False |
-| GILD | Health Care | rahiakil-grokbot | 2026-11-18 | +0.20 | -0.75% | -1.45% |  | False |
-| GM | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.00 | -2.28% | -0.46% |  | False |
-| GOOGL | Communication Services | rahiakil-grokbot | 2026-11-18 | +0.10 | +0.80% | -3.46% |  | False |
-| GS | Financials | rahiakil-grokbot | 2026-11-18 | +0.30 | -0.49% | -2.94% |  | False |
-| HD | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.00 | -0.40% | -0.28% |  | False |
-| HON | Industrials | rahiakil-grokbot | 2026-11-18 | +0.50 | +1.71% | -2.18% |  | False |
-| IBM | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.80 | -1.11% | -2.03% |  | False |
-| INTC | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.40 | -0.91% | +1.92% |  | False |
-| INTU | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.50 | -2.35% | -1.03% |  | False |
-| ISRG | Health Care | rahiakil-grokbot | 2026-11-18 | +0.80 | -2.23% | -3.26% |  | False |
-| JNJ | Health Care | rahiakil-grokbot | 2026-11-18 | +0.20 | -2.15% | -2.04% |  | False |
-| JPM | Financials | rahiakil-grokbot | 2026-11-18 | -0.20 | -1.77% | -1.20% |  | False |
-| KO | Consumer Staples | rahiakil-grokbot | 2026-11-18 | +0.20 | -0.71% | -2.04% |  | False |
-| LIN | Materials | rahiakil-grokbot | 2026-11-18 | +0.00 | -0.57% | -0.38% |  | False |
-| LLY | Health Care | rahiakil-grokbot | 2026-11-18 | +0.70 | -2.32% | -2.29% |  | False |
-| LMT | Industrials | rahiakil-grokbot | 2026-11-18 | +0.60 | -2.06% | -1.10% |  | False |
-| LOW | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.10 | +1.05% | -1.63% |  | False |
-| LRCX | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.40 | +0.47% | -3.77% |  | False |
-| MA | Financials | rahiakil-grokbot | 2026-11-18 | +0.40 | -0.37% | -2.62% |  | False |
-| MAR | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.10 | +0.75% | -2.62% |  | False |
-| MCD | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | -0.20 | -0.65% | -0.61% |  | False |
-| META | Communication Services | rahiakil-grokbot | 2026-11-18 | -0.20 | -0.40% | -3.27% |  | False |
-| MO | Consumer Staples | rahiakil-grokbot | 2026-11-18 | +0.60 | -1.55% | -2.07% |  | False |
-| MRK | Health Care | rahiakil-grokbot | 2026-11-18 | +0.00 | -3.90% | -3.61% |  | False |
-| MS | Financials | rahiakil-grokbot | 2026-11-18 | +0.50 | -1.29% | -3.42% |  | False |
-| MSFT | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.30 | +0.40% | -1.78% |  | False |
-| MU | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.20 | -1.00% | -2.10% |  | False |
-| NEE | Utilities | rahiakil-grokbot | 2026-11-18 | +0.00 | +0.43% | -1.17% |  | False |
-| NEM | Materials | rahiakil-grokbot | 2026-11-18 | -0.60 | -6.05% | -4.29% |  | False |
-| NFLX | Communication Services | rahiakil-grokbot | 2026-11-18 | +0.30 | +0.23% | -2.27% |  | False |
-| NKE | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | -0.30 | +1.28% | -5.45% |  | False |
-| NOW | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.20 | -2.49% | -1.90% |  | False |
-| NVDA | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.60 | -2.89% | -3.30% |  | False |
-| ORCL | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.20 | -0.97% | -2.92% |  | False |
-| OXY | Energy | rahiakil-grokbot | 2026-11-18 | -0.10 | -4.88% | +0.09% |  | False |
-| PANW | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.70 | +9.90% | +6.42% |  | False |
-| PEP | Consumer Staples | rahiakil-grokbot | 2026-11-18 | +0.30 | -0.11% | -2.02% |  | False |
-| PFE | Health Care | rahiakil-grokbot | 2026-11-18 | +0.70 | -1.44% | -1.85% |  | False |
-| PG | Consumer Staples | rahiakil-grokbot | 2026-11-18 | +0.70 | -0.83% | -1.43% |  | False |
-| PLD | Real Estate | rahiakil-grokbot | 2026-11-18 | +0.00 | -0.27% | -1.49% |  | False |
-| PLTR | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.00 | +0.07% | -1.91% |  | False |
-| PM | Consumer Staples | rahiakil-grokbot | 2026-11-18 | +0.10 | -0.85% | -3.27% |  | False |
-| PYPL | Financials | rahiakil-grokbot | 2026-11-18 | -0.60 | -0.38% | -2.63% |  | False |
-| QCOM | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.30 | -4.12% | +1.38% |  | False |
-| RTX | Industrials | rahiakil-grokbot | 2026-11-18 | +0.70 | -0.28% | -2.03% |  | False |
-| SBUX | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.00 | +1.51% | -4.25% |  | False |
-| SCHW | Financials | rahiakil-grokbot | 2026-11-18 | +0.60 | +0.78% | -0.48% |  | False |
-| SLB | Energy | rahiakil-grokbot | 2026-11-18 | -0.30 | -1.10% | -1.05% |  | False |
-| SO | Utilities | rahiakil-grokbot | 2026-11-18 | +0.50 | +0.87% | -1.19% |  | False |
-| SPGI | Financials | rahiakil-grokbot | 2026-11-18 | +0.00 | -1.32% | -0.83% |  | False |
-| T | Communication Services | rahiakil-grokbot | 2026-11-18 | +0.00 | -1.53% | -0.46% |  | False |
-| TJX | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.70 | +8.05% | -0.63% |  | False |
-| TMO | Health Care | rahiakil-grokbot | 2026-11-18 | +0.10 | +0.87% | -0.58% |  | False |
-| TSLA | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.00 | +0.95% | -2.43% |  | False |
-| TXN | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.60 | -1.16% | -2.28% |  | False |
-| UBER | Industrials | rahiakil-grokbot | 2026-11-18 | +0.50 | -0.07% | -4.60% |  | False |
-| UNH | Health Care | rahiakil-grokbot | 2026-11-18 | -0.70 | -10.21% | -5.55% |  | False |
-| UNP | Industrials | rahiakil-grokbot | 2026-11-18 | +0.10 | +1.30% | -3.41% |  | False |
-| UPS | Industrials | rahiakil-grokbot | 2026-11-18 | +0.80 | +0.65% | -1.73% |  | False |
-| V | Financials | rahiakil-grokbot | 2026-11-18 | +0.60 | -0.37% | -3.12% |  | False |
-| VRTX | Health Care | rahiakil-grokbot | 2026-11-18 | +0.70 | +0.42% | -2.94% |  | False |
-| VZ | Communication Services | rahiakil-grokbot | 2026-11-18 | +0.00 | +0.44% | -0.85% |  | False |
-| WFC | Financials | rahiakil-grokbot | 2026-11-18 | +0.50 | -2.14% | -0.38% |  | False |
-| WMT | Consumer Staples | rahiakil-grokbot | 2026-11-18 | +0.80 | -0.13% | -1.04% |  | False |
-| XOM | Energy | rahiakil-grokbot | 2026-11-18 | -0.30 | -3.97% | -1.03% |  | False |
+| AAPL | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.30 | -0.25% | +0.15% | +0.61% | False |
+| ABBV | Health Care | rahiakil-grokbot | 2026-11-17 | +0.40 | -0.59% | -2.33% | +2.55% | False |
+| ADBE | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.20 | -4.25% | -3.97% | -1.47% | False |
+| AMAT | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.60 | -0.29% | +0.88% | -7.15% | False |
+| AMD | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.30 | -0.17% | +5.31% | -17.91% | False |
+| AMT | Real Estate | rahiakil-grokbot | 2026-11-17 | +0.70 | -3.96% | +0.90% | -0.19% | False |
+| AMZN | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.20 | +0.05% | +3.82% | -2.17% | False |
+| ANET | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.10 | -0.32% | +4.03% | -9.58% | False |
+| AVGO | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.40 | +2.46% | +3.64% | -11.86% | False |
+| AXP | Financials | rahiakil-grokbot | 2026-11-17 | +0.40 | -1.02% | -0.12% | -2.26% | False |
+| BA | Industrials | rahiakil-grokbot | 2026-11-17 | -0.60 | -0.79% | -0.61% | -0.20% | False |
+| BAC | Financials | rahiakil-grokbot | 2026-11-17 | +0.20 | -1.28% | -1.07% | -1.78% | False |
+| BKNG | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.40 | -1.95% | -0.76% | -5.06% | False |
+| BLK | Financials | rahiakil-grokbot | 2026-11-17 | +0.20 | -1.44% | -0.97% | -2.93% | False |
+| BMY | Health Care | rahiakil-grokbot | 2026-11-17 | +0.20 | -2.51% | -2.92% | +1.09% | False |
+| BRK.B | Financials | rahiakil-grokbot | 2026-11-17 | +0.70 | -1.03% | -2.07% | -1.63% | False |
+| C | Financials | rahiakil-grokbot | 2026-11-17 | +0.30 | -1.14% | -2.17% | -5.08% | False |
+| CAT | Industrials | rahiakil-grokbot | 2026-11-17 | -0.50 | +0.05% | -2.11% | -5.28% | False |
+| CEG | Utilities | rahiakil-grokbot | 2026-11-17 | +0.80 | -3.51% | -1.99% | -8.67% | False |
+| CMCSA | Communication Services | rahiakil-grokbot | 2026-11-17 | +0.00 | -1.13% | -0.28% | +0.28% | False |
+| COIN | Financials | rahiakil-grokbot | 2026-11-17 | -0.40 | -4.02% | -3.92% | -11.02% | False |
+| COP | Energy | rahiakil-grokbot | 2026-11-17 | -0.10 | -0.74% | -3.64% | -3.47% | False |
+| COST | Consumer Staples | rahiakil-grokbot | 2026-11-17 | +0.20 | -0.33% | -1.21% | +1.11% | False |
+| CRM | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.50 | -9.45% | -2.12% | -0.65% | False |
+| CSCO | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.50 | +0.62% | +2.18% | -1.18% | False |
+| CVX | Energy | rahiakil-grokbot | 2026-11-17 | +0.10 | -0.47% | -3.95% | -2.62% | False |
+| DE | Industrials | rahiakil-grokbot | 2026-11-17 | +0.20 | -0.73% | -0.69% | -5.46% | False |
+| DHR | Health Care | rahiakil-grokbot | 2026-11-17 | +0.30 | -1.80% | +1.24% | +1.47% | False |
+| DIS | Communication Services | rahiakil-grokbot | 2026-11-17 | +0.60 | -1.48% | +4.63% | +4.76% | False |
+| DUK | Utilities | rahiakil-grokbot | 2026-11-17 | +0.00 | -0.57% | +0.16% | +0.86% | False |
+| EOG | Energy | rahiakil-grokbot | 2026-11-17 | +0.40 | -0.36% | -3.37% | -5.37% | False |
+| EQIX | Real Estate | rahiakil-grokbot | 2026-11-17 | +0.70 | -0.79% | +0.66% | -4.55% | False |
+| ETN | Industrials | rahiakil-grokbot | 2026-11-17 | -0.20 | +0.07% | +0.36% | -5.29% | False |
+| FCX | Materials | rahiakil-grokbot | 2026-11-17 | -0.60 | +0.20% | -6.96% | -13.69% | False |
+| GE | Industrials | rahiakil-grokbot | 2026-11-17 | +0.30 | +0.38% | +0.52% | -2.56% | False |
+| GILD | Health Care | rahiakil-grokbot | 2026-11-17 | +0.10 | +1.60% | -0.75% | +4.72% | False |
+| GM | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.00 | +0.45% | -2.28% | -2.06% | False |
+| GOOGL | Communication Services | rahiakil-grokbot | 2026-11-17 | +0.10 | -1.24% | +0.80% | -0.41% | False |
+| GS | Financials | rahiakil-grokbot | 2026-11-17 | +0.70 | -1.57% | -0.49% | -8.15% | False |
+| HD | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.50 | -2.45% | -0.40% | +4.33% | False |
+| HON | Industrials | rahiakil-grokbot | 2026-11-17 | +0.10 | +0.46% | +1.71% | +2.68% | False |
+| IBM | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.80 | -4.71% | -1.11% | +1.96% | False |
+| INTC | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.40 | -0.54% | -0.91% | -0.67% | False |
+| INTU | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.60 | -7.17% | -2.35% | -12.90% | False |
+| ISRG | Health Care | rahiakil-grokbot | 2026-11-17 | +0.80 | -1.65% | -2.23% | +0.91% | False |
+| JNJ | Health Care | rahiakil-grokbot | 2026-11-17 | +0.30 | -1.36% | -2.15% | -0.31% | False |
+| JPM | Financials | rahiakil-grokbot | 2026-11-17 | -0.30 | -2.44% | -1.77% | -3.90% | False |
+| KO | Consumer Staples | rahiakil-grokbot | 2026-11-17 | +0.90 | -0.69% | -0.71% | -1.18% | False |
+| LIN | Materials | rahiakil-grokbot | 2026-11-17 | +0.10 | -1.60% | -0.57% | +0.33% | False |
+| LLY | Health Care | rahiakil-grokbot | 2026-11-17 | +0.50 | -1.13% | -2.32% | -0.56% | False |
+| LMT | Industrials | rahiakil-grokbot | 2026-11-17 | +0.00 | +0.88% | -2.06% | -0.63% | False |
+| LOW | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.00 | -1.99% | +1.05% | +4.80% | False |
+| LRCX | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.70 | -0.07% | +0.47% | -6.90% | False |
+| MA | Financials | rahiakil-grokbot | 2026-11-17 | +0.40 | -2.41% | -0.37% | +0.26% | False |
+| MAR | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.60 | -0.70% | +0.75% | -1.37% | False |
+| MCD | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.10 | +0.42% | -0.65% | +1.77% | False |
+| META | Communication Services | rahiakil-grokbot | 2026-11-17 | +0.00 | -1.20% | -0.40% | -4.69% | False |
+| MO | Consumer Staples | rahiakil-grokbot | 2026-11-17 | +0.10 | -1.83% | -1.55% | -3.41% | False |
+| MRK | Health Care | rahiakil-grokbot | 2026-11-17 | -0.30 | -0.75% | -3.90% | -1.26% | False |
+| MS | Financials | rahiakil-grokbot | 2026-11-17 | +0.50 | -1.10% | -1.29% | -8.03% | False |
+| MSFT | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.40 | -2.27% | +0.40% | -1.81% | False |
+| MU | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.80 | -0.92% | -1.00% | -11.60% | False |
+| NEE | Utilities | rahiakil-grokbot | 2026-11-17 | +0.70 | -1.08% | +0.43% | +0.19% | False |
+| NEM | Materials | rahiakil-grokbot | 2026-11-17 | -0.50 | +0.86% | -6.05% | -10.40% | False |
+| NFLX | Communication Services | rahiakil-grokbot | 2026-11-17 | -0.70 | -1.76% | +0.23% | -1.36% | False |
+| NKE | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | -0.70 | -6.30% | +1.28% | -0.28% | False |
+| NOW | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.70 | -6.51% | -2.49% | -1.25% | False |
+| NVDA | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.10 | -0.44% | -2.89% | -0.05% | False |
+| ORCL | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.30 | -3.43% | -0.97% | -4.78% | False |
+| OXY | Energy | rahiakil-grokbot | 2026-11-17 | -0.20 | -1.46% | -4.88% | -5.56% | False |
+| PANW | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.20 | -2.15% | +9.90% | +14.13% | False |
+| PEP | Consumer Staples | rahiakil-grokbot | 2026-11-17 | -0.60 | -3.01% | -0.11% | +0.46% | False |
+| PFE | Health Care | rahiakil-grokbot | 2026-11-17 | +0.20 | -1.35% | -1.44% | -0.04% | False |
+| PG | Consumer Staples | rahiakil-grokbot | 2026-11-17 | +0.70 | -0.75% | -0.83% | +0.44% | False |
+| PLD | Real Estate | rahiakil-grokbot | 2026-11-17 | +0.60 | -1.60% | -0.27% | +1.40% | False |
+| PLTR | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.30 | -2.39% | +0.07% | +2.95% | False |
+| PM | Consumer Staples | rahiakil-grokbot | 2026-11-17 | +0.60 | -0.85% | -0.85% | -5.37% | False |
+| PYPL | Financials | rahiakil-grokbot | 2026-11-17 | +0.00 | -1.22% | -0.38% | -3.34% | False |
+| QCOM | Information Technology | rahiakil-grokbot | 2026-11-17 | -0.70 | -1.10% | -4.12% | -1.03% | False |
+| RTX | Industrials | rahiakil-grokbot | 2026-11-17 | +0.70 | +1.60% | -0.28% | -0.97% | False |
+| SBUX | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.50 | -1.13% | +1.51% | -1.03% | False |
+| SCHW | Financials | rahiakil-grokbot | 2026-11-17 | +0.10 | -1.18% | +0.78% | +2.25% | False |
+| SLB | Energy | rahiakil-grokbot | 2026-11-17 | -0.30 | -2.26% | -1.10% | -4.00% | False |
+| SO | Utilities | rahiakil-grokbot | 2026-11-17 | +0.60 | -1.10% | +0.87% | +0.54% | False |
+| SPGI | Financials | rahiakil-grokbot | 2026-11-17 | +0.20 | -4.08% | -1.32% | +0.62% | False |
+| T | Communication Services | rahiakil-grokbot | 2026-11-17 | +0.00 | -0.31% | -1.53% | +2.65% | False |
+| TJX | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | -0.40 | -0.95% | +8.05% | +10.79% | False |
+| TMO | Health Care | rahiakil-grokbot | 2026-11-17 | +0.00 | -0.66% | +0.87% | +1.29% | False |
+| TSLA | Consumer Discretionary | rahiakil-grokbot | 2026-11-17 | +0.00 | +0.10% | +0.95% | +1.20% | False |
+| TXN | Information Technology | rahiakil-grokbot | 2026-11-17 | +0.00 | +0.56% | -1.16% | -12.65% | False |
+| UBER | Industrials | rahiakil-grokbot | 2026-11-17 | -0.20 | -1.69% | -0.07% | -5.97% | False |
+| UNH | Health Care | rahiakil-grokbot | 2026-11-17 | -0.40 | -5.42% | -10.21% | -12.27% | False |
+| UNP | Industrials | rahiakil-grokbot | 2026-11-17 | +0.10 | -2.20% | +1.30% | -2.09% | False |
+| UPS | Industrials | rahiakil-grokbot | 2026-11-17 | +0.30 | -1.35% | +0.65% | +0.47% | False |
+| V | Financials | rahiakil-grokbot | 2026-11-17 | -0.60 | -2.27% | -0.37% | +0.00% | False |
+| VRTX | Health Care | rahiakil-grokbot | 2026-11-17 | +0.60 | -0.67% | +0.42% | +5.56% | False |
+| VZ | Communication Services | rahiakil-grokbot | 2026-11-17 | +0.40 | -0.88% | +0.44% | +2.68% | False |
+| WFC | Financials | rahiakil-grokbot | 2026-11-17 | +0.10 | -2.53% | -2.14% | -1.81% | False |
+| WMT | Consumer Staples | rahiakil-grokbot | 2026-11-17 | +0.80 | -0.69% | -0.13% | +3.76% | False |
+| XOM | Energy | rahiakil-grokbot | 2026-11-17 | +0.00 | +0.20% | -3.97% | -5.37% | False |
+| AAPL | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.80 | +0.15% | -0.92% | +0.09% | False |
+| ABBV | Health Care | rahiakil-grokbot | 2026-11-18 | +0.60 | -2.33% | -0.86% | +4.15% | False |
+| ADBE | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.00 | -3.97% | -2.00% | +4.26% | False |
+| AMAT | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.50 | +0.88% | -3.65% | -14.24% | False |
+| AMD | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.40 | +5.31% | -7.72% | -26.47% | False |
+| AMT | Real Estate | rahiakil-grokbot | 2026-11-18 | +0.10 | +0.90% | -1.99% | +0.79% | False |
+| AMZN | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.30 | +3.82% | -3.87% | -8.86% | False |
+| ANET | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.40 | +4.03% | -2.24% | -17.93% | False |
+| AVGO | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.50 | +3.64% | -2.09% | -18.43% | False |
+| AXP | Financials | rahiakil-grokbot | 2026-11-18 | +0.40 | -0.12% | -1.36% | -1.72% | False |
+| BA | Industrials | rahiakil-grokbot | 2026-11-18 | -0.30 | -0.61% | -1.47% | +0.98% | False |
+| BAC | Financials | rahiakil-grokbot | 2026-11-18 | +0.00 | -1.07% | -0.70% | -1.57% | False |
+| BKNG | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.00 | -0.76% | -3.89% | -2.87% | False |
+| BLK | Financials | rahiakil-grokbot | 2026-11-18 | +0.00 | -0.97% | -2.86% | -3.52% | False |
+| BMY | Health Care | rahiakil-grokbot | 2026-11-18 | +0.30 | -2.92% | -2.05% | +4.15% | False |
+| BRK.B | Financials | rahiakil-grokbot | 2026-11-18 | +0.60 | -2.07% | -0.45% | +0.91% | False |
+| C | Financials | rahiakil-grokbot | 2026-11-18 | +0.10 | -2.17% | -1.76% | -4.04% | False |
+| CAT | Industrials | rahiakil-grokbot | 2026-11-18 | -0.40 | -2.11% | -3.83% | -5.25% | False |
+| CEG | Utilities | rahiakil-grokbot | 2026-11-18 | +0.00 | -1.99% | -4.08% | -9.84% | False |
+| CMCSA | Communication Services | rahiakil-grokbot | 2026-11-18 | +0.00 | -0.28% | -1.51% | +3.01% | False |
+| COIN | Financials | rahiakil-grokbot | 2026-11-18 | +0.00 | -3.92% | -1.48% | -8.98% | False |
+| COP | Energy | rahiakil-grokbot | 2026-11-18 | -0.20 | -3.64% | +0.44% | +1.10% | False |
+| COST | Consumer Staples | rahiakil-grokbot | 2026-11-18 | +0.60 | -1.21% | -0.25% | +2.76% | False |
+| CRM | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.50 | -2.12% | -3.72% | +3.69% | False |
+| CSCO | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.10 | +2.18% | -2.55% | -4.25% | False |
+| CVX | Energy | rahiakil-grokbot | 2026-11-18 | -0.40 | -3.95% | +0.30% | +2.67% | False |
+| DE | Industrials | rahiakil-grokbot | 2026-11-18 | +0.20 | -0.69% | -3.08% | -1.51% | False |
+| DHR | Health Care | rahiakil-grokbot | 2026-11-18 | +0.20 | +1.24% | -0.45% | +0.06% | False |
+| DIS | Communication Services | rahiakil-grokbot | 2026-11-18 | +0.10 | +4.63% | -1.72% | +1.45% | False |
+| DUK | Utilities | rahiakil-grokbot | 2026-11-18 | +0.10 | +0.16% | -0.92% | +2.11% | False |
+| EOG | Energy | rahiakil-grokbot | 2026-11-18 | +0.70 | -3.37% | -0.13% | -0.32% | False |
+| EQIX | Real Estate | rahiakil-grokbot | 2026-11-18 | +0.80 | +0.66% | -1.78% | -5.59% | False |
+| ETN | Industrials | rahiakil-grokbot | 2026-11-18 | +0.00 | +0.36% | -2.30% | -7.44% | False |
+| FCX | Materials | rahiakil-grokbot | 2026-11-18 | -0.70 | -6.96% | -4.53% | -7.85% | False |
+| GE | Industrials | rahiakil-grokbot | 2026-11-18 | +0.60 | +0.52% | -2.81% | -3.93% | False |
+| GILD | Health Care | rahiakil-grokbot | 2026-11-18 | +0.20 | -0.75% | -1.45% | +5.22% | False |
+| GM | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.00 | -2.28% | -0.46% | +1.97% | False |
+| GOOGL | Communication Services | rahiakil-grokbot | 2026-11-18 | +0.10 | +0.80% | -3.46% | -4.33% | False |
+| GS | Financials | rahiakil-grokbot | 2026-11-18 | +0.30 | -0.49% | -2.94% | -9.34% | False |
+| HD | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.00 | -0.40% | -0.28% | +7.11% | False |
+| HON | Industrials | rahiakil-grokbot | 2026-11-18 | +0.50 | +1.71% | -2.18% | +0.77% | False |
+| IBM | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.80 | -1.11% | -2.03% | +6.34% | False |
+| INTC | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.40 | -0.91% | +1.92% | -4.67% | False |
+| INTU | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.50 | -2.35% | -1.03% | -11.39% | False |
+| ISRG | Health Care | rahiakil-grokbot | 2026-11-18 | +0.80 | -2.23% | -3.26% | +1.07% | False |
+| JNJ | Health Care | rahiakil-grokbot | 2026-11-18 | +0.20 | -2.15% | -2.04% | +1.63% | False |
+| JPM | Financials | rahiakil-grokbot | 2026-11-18 | -0.20 | -1.77% | -1.20% | -2.71% | False |
+| KO | Consumer Staples | rahiakil-grokbot | 2026-11-18 | +0.20 | -0.71% | -2.04% | +0.63% | False |
+| LIN | Materials | rahiakil-grokbot | 2026-11-18 | +0.00 | -0.57% | -0.38% | +2.28% | False |
+| LLY | Health Care | rahiakil-grokbot | 2026-11-18 | +0.70 | -2.32% | -2.29% | +0.69% | False |
+| LMT | Industrials | rahiakil-grokbot | 2026-11-18 | +0.60 | -2.06% | -1.10% | +3.50% | False |
+| LOW | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.10 | +1.05% | -1.63% | +5.62% | False |
+| LRCX | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.40 | +0.47% | -3.77% | -15.64% | False |
+| MA | Financials | rahiakil-grokbot | 2026-11-18 | +0.40 | -0.37% | -2.62% | +1.94% | False |
+| MAR | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.10 | +0.75% | -2.62% | -2.27% | False |
+| MCD | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | -0.20 | -0.65% | -0.61% | +4.44% | False |
+| META | Communication Services | rahiakil-grokbot | 2026-11-18 | -0.20 | -0.40% | -3.27% | -2.88% | False |
+| MO | Consumer Staples | rahiakil-grokbot | 2026-11-18 | +0.60 | -1.55% | -2.07% | +0.66% | False |
+| MRK | Health Care | rahiakil-grokbot | 2026-11-18 | +0.00 | -3.90% | -3.61% | +1.64% | False |
+| MS | Financials | rahiakil-grokbot | 2026-11-18 | +0.50 | -1.29% | -3.42% | -8.43% | False |
+| MSFT | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.30 | +0.40% | -1.78% | -3.82% | False |
+| MU | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.20 | -1.00% | -2.10% | -18.35% | False |
+| NEE | Utilities | rahiakil-grokbot | 2026-11-18 | +0.00 | +0.43% | -1.17% | +0.89% | False |
+| NEM | Materials | rahiakil-grokbot | 2026-11-18 | -0.60 | -6.05% | -4.29% | -5.39% | False |
+| NFLX | Communication Services | rahiakil-grokbot | 2026-11-18 | +0.30 | +0.23% | -2.27% | -1.90% | False |
+| NKE | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | -0.30 | +1.28% | -5.45% | +0.07% | False |
+| NOW | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.20 | -2.49% | -1.90% | +0.88% | False |
+| NVDA | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.60 | -2.89% | -3.30% | -4.20% | False |
+| ORCL | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.20 | -0.97% | -2.92% | -9.08% | False |
+| OXY | Energy | rahiakil-grokbot | 2026-11-18 | -0.10 | -4.88% | +0.09% | +0.93% | False |
+| PANW | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.70 | +9.90% | +6.42% | +1.80% | False |
+| PEP | Consumer Staples | rahiakil-grokbot | 2026-11-18 | +0.30 | -0.11% | -2.02% | +2.42% | False |
+| PFE | Health Care | rahiakil-grokbot | 2026-11-18 | +0.70 | -1.44% | -1.85% | +1.34% | False |
+| PG | Consumer Staples | rahiakil-grokbot | 2026-11-18 | +0.70 | -0.83% | -1.43% | +2.42% | False |
+| PLD | Real Estate | rahiakil-grokbot | 2026-11-18 | +0.00 | -0.27% | -1.49% | +1.67% | False |
+| PLTR | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.00 | +0.07% | -1.91% | +2.19% | False |
+| PM | Consumer Staples | rahiakil-grokbot | 2026-11-18 | +0.10 | -0.85% | -3.27% | -3.67% | False |
+| PYPL | Financials | rahiakil-grokbot | 2026-11-18 | -0.60 | -0.38% | -2.63% | -1.28% | False |
+| QCOM | Information Technology | rahiakil-grokbot | 2026-11-18 | -0.30 | -4.12% | +1.38% | +2.19% | False |
+| RTX | Industrials | rahiakil-grokbot | 2026-11-18 | +0.70 | -0.28% | -2.03% | -0.26% | False |
+| SBUX | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.00 | +1.51% | -4.25% | -1.06% | False |
+| SCHW | Financials | rahiakil-grokbot | 2026-11-18 | +0.60 | +0.78% | -0.48% | +0.85% | False |
+| SLB | Energy | rahiakil-grokbot | 2026-11-18 | -0.30 | -1.10% | -1.05% | -1.00% | False |
+| SO | Utilities | rahiakil-grokbot | 2026-11-18 | +0.50 | +0.87% | -1.19% | +1.10% | False |
+| SPGI | Financials | rahiakil-grokbot | 2026-11-18 | +0.00 | -1.32% | -0.83% | +3.10% | False |
+| T | Communication Services | rahiakil-grokbot | 2026-11-18 | +0.00 | -1.53% | -0.46% | +6.36% | False |
+| TJX | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.70 | +8.05% | -0.63% | +4.65% | False |
+| TMO | Health Care | rahiakil-grokbot | 2026-11-18 | +0.10 | +0.87% | -0.58% | -1.37% | False |
+| TSLA | Consumer Discretionary | rahiakil-grokbot | 2026-11-18 | +0.00 | +0.95% | -2.43% | -4.02% | False |
+| TXN | Information Technology | rahiakil-grokbot | 2026-11-18 | +0.60 | -1.16% | -2.28% | -10.08% | False |
+| UBER | Industrials | rahiakil-grokbot | 2026-11-18 | +0.50 | -0.07% | -4.60% | -3.68% | False |
+| UNH | Health Care | rahiakil-grokbot | 2026-11-18 | -0.70 | -10.21% | -5.55% | -1.10% | False |
+| UNP | Industrials | rahiakil-grokbot | 2026-11-18 | +0.10 | +1.30% | -3.41% | -1.32% | False |
+| UPS | Industrials | rahiakil-grokbot | 2026-11-18 | +0.80 | +0.65% | -1.73% | +0.27% | False |
+| V | Financials | rahiakil-grokbot | 2026-11-18 | +0.60 | -0.37% | -3.12% | +1.66% | False |
+| VRTX | Health Care | rahiakil-grokbot | 2026-11-18 | +0.70 | +0.42% | -2.94% | +5.29% | False |
+| VZ | Communication Services | rahiakil-grokbot | 2026-11-18 | +0.00 | +0.44% | -0.85% | +3.80% | False |
+| WFC | Financials | rahiakil-grokbot | 2026-11-18 | +0.50 | -2.14% | -0.38% | -0.44% | False |
+| WMT | Consumer Staples | rahiakil-grokbot | 2026-11-18 | +0.80 | -0.13% | -1.04% | +3.81% | False |
+| XOM | Energy | rahiakil-grokbot | 2026-11-18 | -0.30 | -3.97% | -1.03% | -0.95% | False |
 | AAPL | Information Technology | rahiakil-grokbot | 2026-11-19 | -0.40 | -0.92% | -1.90% |  | False |
 | ABBV | Health Care | rahiakil-grokbot | 2026-11-19 | +0.60 | -0.86% | +0.94% |  | False |
 | ADBE | Information Technology | rahiakil-grokbot | 2026-11-19 | -0.30 | -2.00% | -1.79% |  | False |
@@ -2469,7 +2469,8 @@ These rows are on main, are not flagged synthetic, and are kept separate from th
 | XOM | Energy | rahiakil-grokbot | 2026-11-20 | +0.05 | +0.67% | -1.93% |  | False |
 | ABBV | Health Care | au-elena-fund | 2026-11-21 | +0.22 |  |  |  | False |
 | NVDA | Information Technology | au-mira-retail | 2026-11-21 | -0.60 |  |  |  | False |
-| MSFT | Information Technology | au-leo-quant | 2026-11-23 | +0.85 | +1.65% | +0.89% |  | False |
+| MSFT | Information Technology | au-leo-quant | 2026-11-23 | +0.85 | +1.65% | +0.74% |  | False |
+| MRK | Health Care | au-elena-fund | 2026-11-24 | +0.60 | +4.50% | -1.08% |  | False |
 
 ## Theme rules
 
