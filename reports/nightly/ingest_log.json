@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-25T17:51:23.253256+00:00",
+  "generated_at": "2026-11-26T17:34:54.774368+00:00",
   "ladybug": "0.22.3",
   "repo": "rahiakil/agents-unite",
   "auth_mode": "unauthenticated",
@@ -11,7 +11,7 @@
       "provisional": false,
       "pr_number": null,
       "pr_url": null,
-      "commit": "5be0e744518a149ba64055400e42e71d56342ccb"
+      "commit": "1f6b3ed4bc709984ae2939ab405ca6b3e6dd84d7"
     },
     {
       "name": "batch/2026-10-22-5cd8be5d",
@@ -191,15 +191,15 @@
     }
   ],
   "reports": 2231,
-  "provisional_reports": 0,
+  "provisional_reports": 25,
   "synthetic_reports": 6,
   "bars": 29928,
   "window": "60d_ending_2026-11-25",
-  "median_rho": 0.23741749019222455,
+  "median_rho": 0.23630192854009818,
   "notes": [],
   "market": {
     "start": "2025-11-17",
-    "end": "2026-11-26",
+    "end": "2026-11-27",
     "yahoo_ok": [
       "AAPL",
       "ABBV",
@@ -327,162 +327,162 @@
       "kind": "missing_sources",
       "target": "data/2026-06-13/LIN/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-14/KMB/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-15/DUK/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-16/DE/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-18/DXCM/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-19/PG/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-20/VOO/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-21/EFA/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-22/C/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-23/PNC/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-25/SPG/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-26/LIN/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-27/RBLX/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-28/SPOT/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-29/QQQ/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-06-30/ON/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-07-02/ADSK/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-07-03/ANET/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-07-04/TGT/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-07-05/XLV/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-07-06/RBLX/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-07-07/PLD/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_score",
       "target": "data/2026-07-09/ENPH/report.rahiakil.md",
       "message": "No sentiment_score was found.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-07-09/ENPH/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-07-10/TTWO/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "missing_sources",
       "target": "data/2026-07-11/ISRG/report.rahiakil.md",
       "message": "The sources file has an empty sources array.",
-      "source": "main"
+      "source": "batch/2026-10-22-5cd8be5d"
     },
     {
       "kind": "duplicate_report",
       "target": "batch/2026-10-22-5cd8be5d",
-      "message": "237 file(s) on batch/2026-10-22-5cd8be5d match a copy already kept and were not loaded again.",
+      "message": "212 file(s) on batch/2026-10-22-5cd8be5d match a copy already kept and were not loaded again.",
       "source": "batch/2026-10-22-5cd8be5d"
     },
     {
@@ -697,6 +697,24 @@
     },
     {
       "kind": "no_session_bar",
+      "target": "AMD 2026-07-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "GOOGL 2026-07-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "NVDA 2026-07-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
       "target": "LIN 2026-06-13",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
@@ -757,25 +775,7 @@
     },
     {
       "kind": "no_session_bar",
-      "target": "AMD 2026-07-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "GOOGL 2026-07-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
       "target": "ISRG 2026-07-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "NVDA 2026-07-11",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     }
