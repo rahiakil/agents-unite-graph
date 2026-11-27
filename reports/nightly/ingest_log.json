@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-26T17:34:54.774368+00:00",
+  "generated_at": "2026-11-27T17:11:37.306364+00:00",
   "ladybug": "0.22.3",
   "repo": "rahiakil/agents-unite",
   "auth_mode": "unauthenticated",
@@ -11,7 +11,7 @@
       "provisional": false,
       "pr_number": null,
       "pr_url": null,
-      "commit": "1f6b3ed4bc709984ae2939ab405ca6b3e6dd84d7"
+      "commit": "689c5feb49b0e602c1e7d34ddf5d3d02473fb2a7"
     },
     {
       "name": "batch/2026-10-22-5cd8be5d",
@@ -188,18 +188,26 @@
       "pr_number": null,
       "pr_url": null,
       "commit": "aac7852156b68feec1f07f834ae8932f2f3b422b"
+    },
+    {
+      "name": "batch/2026-11-25-5cd8be5d",
+      "kind": "open_branch",
+      "provisional": true,
+      "pr_number": null,
+      "pr_url": null,
+      "commit": "b4998a58696e227083a3c100552d9ecd5c8bfc8c"
     }
   ],
-  "reports": 2231,
+  "reports": 2331,
   "provisional_reports": 25,
   "synthetic_reports": 6,
-  "bars": 29928,
-  "window": "60d_ending_2026-11-25",
-  "median_rho": 0.23630192854009818,
+  "bars": 30044,
+  "window": "60d_ending_2026-11-27",
+  "median_rho": 0.2409597925566099,
   "notes": [],
   "market": {
     "start": "2025-11-17",
-    "end": "2026-11-27",
+    "end": "2026-11-28",
     "yahoo_ok": [
       "AAPL",
       "ABBV",
@@ -612,6 +620,12 @@
       "source": "batch/2026-11-20-5cd8be5d"
     },
     {
+      "kind": "duplicate_report",
+      "target": "batch/2026-11-25-5cd8be5d",
+      "message": "2306 file(s) on batch/2026-11-25-5cd8be5d match a copy already kept and were not loaded again.",
+      "source": "batch/2026-11-25-5cd8be5d"
+    },
+    {
       "kind": "industry_unresolved",
       "target": "EFA",
       "message": "No GICS sub-industry row. Sector was taken from the other available source.",
@@ -673,8 +687,8 @@
     },
     {
       "kind": "username_mismatch",
-      "target": "2192 reports",
-      "message": "Filename contributor is rahiakil-grokbot and frontmatter github_username is rahiakil. The filename is kept. This pattern appears on 2192 report(s).",
+      "target": "2292 reports",
+      "message": "Filename contributor is rahiakil-grokbot and frontmatter github_username is rahiakil. The filename is kept. This pattern appears on 2292 report(s).",
       "source": "ledger"
     },
     {
