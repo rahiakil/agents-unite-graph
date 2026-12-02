@@ -9,8 +9,12 @@ import pandas as pd
 
 log = logging.getLogger("augraph.bulk")
 
+# Ladybug COPY buffers the whole open transaction. 50k Report rows still
+# segfaulted at 300k ledger size, so each chunk is committed before the next.
+_COPY_CHUNK = 10_000
 
-def copy_frame(conn, table: str, frame: pd.DataFrame | None, chunk: int = 25_000) -> None:
+
+def copy_frame(conn, table: str, frame: pd.DataFrame | None, chunk: int = _COPY_CHUNK) -> None:
     if frame is None or len(frame) == 0:
         return
     if len(frame) <= chunk:
@@ -19,8 +23,12 @@ def copy_frame(conn, table: str, frame: pd.DataFrame | None, chunk: int = 25_000
     total = len(frame)
     for start in range(0, total, chunk):
         end = min(start + chunk, total)
-        log.info("copy %s %s chunk %s-%s/%s", len(frame.iloc[start:end]), table, start, end, total)
-        conn.execute(f"COPY {table} FROM $df", {"df": frame.iloc[start:end]})
+        piece = frame.iloc[start:end].copy()
+        log.info("copy %s %s chunk %s-%s/%s", len(piece), table, start, end, total)
+        conn.execute(f"COPY {table} FROM $df", {"df": piece})
+        del piece
+        conn.execute("COMMIT")
+        conn.execute("BEGIN TRANSACTION")
         gc.collect()
 
 
@@ -39,4 +47,7 @@ def load_frame(conn, query: str, frame: pd.DataFrame | None, chunk: int = 100_00
         conn.execute(query, {"df": frame})
         return
     for start in range(0, len(frame), chunk):
-        conn.execute(query, {"df": frame.iloc[start : start + chunk]})
+        piece = frame.iloc[start : start + chunk].copy()
+        conn.execute(query, {"df": piece})
+        del piece
+        gc.collect()
