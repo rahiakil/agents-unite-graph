@@ -13,7 +13,9 @@ import os
 import shutil
 import subprocess
 import tempfile
+import time
 import urllib.error
+from concurrent.futures import ProcessPoolExecutor
 import urllib.request
 from pathlib import Path
 
@@ -177,7 +179,13 @@ def _clone(dest: Path, repo: str, token: str | None) -> None:
         shutil.rmtree(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     url = f"https://github.com/{repo}.git"
-    proc = _git(["clone", "--depth", "1", "--origin", "origin", url, str(dest)], cwd=dest.parent, token=token)
+    # No checkout: writing about 700k files to disk took about 4 minutes on the
+    # runner. Reports are read from git objects with cat-file instead.
+    proc = _git(
+        ["clone", "--depth", "1", "--no-checkout", "--origin", "origin", url, str(dest)],
+        cwd=dest.parent,
+        token=token,
+    )
     if proc.returncode != 0:
         message = _git_failure(proc)
         raise LedgerAccessError(message or f"git clone failed with status {proc.returncode}")
@@ -234,11 +242,9 @@ def _read_reports(dest: Path, refs: list[LedgerRef], issues: list[Issue]) -> lis
         if paths is None:
             continue
         log.info("reading %s report files from %s", len(paths), ref.name)
-        if _is_checked_out(dest, git_ref):
-            batch = _read_worktree(dest, paths, ref, issues)
-        else:
-            batch = _read_blobs(dest, git_ref, paths, ref, issues)
-        log.info("parsed %s reports from %s", len(batch), ref.name)
+        started = time.perf_counter()
+        batch = _read_blobs(dest, git_ref, paths, ref, issues)
+        log.info("parsed %s reports from %s in %.1fs", len(batch), ref.name, time.perf_counter() - started)
         found.extend(batch)
     return dedupe_reports(found, issues)
 
@@ -264,51 +270,51 @@ def _list_tree(dest: Path, git_ref: str) -> list[str] | None:
     return [line.strip() for line in listing.stdout.splitlines() if _is_report_path(line.strip())]
 
 
-def _is_checked_out(dest: Path, git_ref: str) -> bool:
-    head = _rev(dest, "HEAD")
-    other = _rev(dest, git_ref)
-    return bool(head and other and head == other)
+# Parsing 340k reports in one process took about 4.5 minutes on the runner.
+_PARALLEL_MIN = 20_000
 
 
-def _read_worktree(dest: Path, paths: list[str], ref: LedgerRef, issues: list[Issue]) -> list[ReportDoc]:
-    found: list[ReportDoc] = []
-    total = len(paths)
-    for index, path in enumerate(paths, start=1):
-        file = dest / path
-        if not file.is_file():
-            issues.append(Issue("ledger_blob", path, f"Could not read {path} from {ref.name}.", ref.name))
-            continue
-        text = file.read_text(encoding="utf-8", errors="replace")
-        sources_text = _read_optional(dest / local_sources_path(path)) if local_sources_path(path) else None
-        parsed = _parsed(path, text, sources_text, ref, issues)
-        if parsed:
-            found.append(parsed)
-        if index % 25000 == 0:
-            log.info("parsed %s/%s report files from %s", index, total, ref.name)
-    return found
-
-
-def _read_optional(path: Path | None) -> str | None:
-    if path is None or not path.is_file():
-        return None
-    return path.read_text(encoding="utf-8", errors="replace")
+def _workers(n_paths: int) -> int:
+    if n_paths < _PARALLEL_MIN:
+        return 1
+    return max(1, min(os.cpu_count() or 1, 8))
 
 
 def _read_blobs(dest: Path, git_ref: str, paths: list[str], ref: LedgerRef, issues: list[Issue]) -> list[ReportDoc]:
     if not paths:
         return []
+    workers = _workers(len(paths))
+    if workers == 1:
+        found, slice_issues = _read_blob_slice(str(dest), git_ref, paths, ref)
+        issues.extend(slice_issues)
+        return found
+    size = (len(paths) + workers * 4 - 1) // (workers * 4)
+    slices = [paths[start : start + size] for start in range(0, len(paths), size)]
+    log.info("parsing %s report files from %s with %s processes", len(paths), ref.name, workers)
+    found: list[ReportDoc] = []
+    done = 0
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        for part, part_issues in pool.map(_read_blob_slice, [str(dest)] * len(slices), [git_ref] * len(slices), slices, [ref] * len(slices)):
+            found.extend(part)
+            issues.extend(part_issues)
+            done += 1
+            log.info("parsed slice %s/%s from %s (%s reports so far)", done, len(slices), ref.name, len(found))
+    return found
+
+
+def _read_blob_slice(dest: str, git_ref: str, paths: list[str], ref: LedgerRef) -> tuple[list[ReportDoc], list[Issue]]:
+    issues: list[Issue] = []
     plan = [(path, local_sources_path(path)) for path in paths]
     proc = subprocess.Popen(
         ["git", "cat-file", "--batch"],
-        cwd=str(dest),
+        cwd=dest,
         env=_git_env(None),
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
     )
     assert proc.stdin is not None and proc.stdout is not None
     found: list[ReportDoc] = []
-    total = len(plan)
-    for index, (path, sources_path) in enumerate(plan, start=1):
+    for path, sources_path in plan:
         # Ask for one object at a time. Writing the whole list first fills the
         # pipe and the process waits on itself.
         proc.stdin.write(f"{git_ref}:{path}\n".encode())
@@ -326,11 +332,9 @@ def _read_blobs(dest: Path, git_ref: str, paths: list[str], ref: LedgerRef, issu
         parsed = _parsed(path, raw.decode("utf-8", errors="replace"), sources_text, ref, issues)
         if parsed:
             found.append(parsed)
-        if index % 25000 == 0:
-            log.info("parsed %s/%s report files from %s", index, total, ref.name)
     proc.stdin.close()
     proc.wait()
-    return found
+    return found, issues
 
 
 def _read_batch_object(stdout) -> bytes | None:

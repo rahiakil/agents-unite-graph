@@ -35,3 +35,18 @@ def test_copy_text_after_1000_missing(tmp_path):
     assert got == [["hello"]]
     nulls = conn.execute("MATCH (t:T) WHERE t.s IS NULL RETURN count(*)").get_all()
     assert nulls == [[2499]]
+
+
+class _CountingConn:
+    def __init__(self):
+        self.statements: list[str] = []
+
+    def execute(self, query, params=None):
+        self.statements.append(query.split()[0])
+
+
+def test_copy_frame_uses_one_copy_by_default():
+    """Chunked COPY into a growing rel table took 28.6 min for MENTIONED_IN."""
+    conn = _CountingConn()
+    copy_frame(conn, "T", _rows(25_000), primary_key="id")
+    assert conn.statements == ["COPY"]
