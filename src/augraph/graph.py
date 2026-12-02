@@ -283,7 +283,9 @@ def _write(conn, prepared: dict) -> None:
     report_symbols: set[str] = prepared["report_symbols"]
     symbols = sorted(report_symbols | prepared["extra_symbols"])
     _copy_nodes(conn, "Day", _frame({"session_date": prepared["days"]}))
+    prepared.pop("days", None)
     _copy_nodes(conn, "Contributor", _frame({"username": prepared["contributors"]}))
+    prepared.pop("contributors", None)
 
     sectors: dict[str, str | None] = {}
     industries: dict[str, str | None] = {}
@@ -326,20 +328,35 @@ def _write(conn, prepared: dict) -> None:
                 part_to.append(row.sector)
 
     _copy_nodes(conn, "Sector", _frame({"name": sorted(sectors)}))
+    del sectors
     _copy_nodes(conn, "Industry", _frame({"name": sorted(industries)}))
+    del industries
     _copy_nodes(conn, "Ticker", _frame(ticker_rows))
+    del ticker_rows
     _copy_rels(conn, "IN_SECTOR", _frame({"from": sector_from, "to": sector_to, "source": sector_source}))
+    del sector_from, sector_to, sector_source
     _copy_rels(conn, "IN_INDUSTRY", _frame({"from": industry_from, "to": industry_to, "source": industry_source}))
+    del industry_from, industry_to, industry_source
     _copy_rels(conn, "PART_OF", _frame({"from": part_from, "to": part_to}))
+    del part_from, part_to
     _copy_nodes(conn, "Report", prepared["reports"])
+    prepared.pop("reports", None)
     _copy_rels(conn, "ABOUT", prepared["about"])
+    prepared.pop("about", None)
     _copy_rels(conn, "ON_DAY", prepared["on_day"])
+    prepared.pop("on_day", None)
     _copy_rels(conn, "WROTE", prepared["wrote"])
+    prepared.pop("wrote", None)
     _copy_rels(conn, "HAS_SENTIMENT", prepared["sentiment"])
+    prepared.pop("sentiment", None)
     _copy_nodes(conn, "Source", prepared["sources"])
+    prepared.pop("sources", None)
     _copy_rels(conn, "MENTIONED_IN", prepared["mentioned"])
+    prepared.pop("mentioned", None)
     _copy_themes(conn, prepared["exposures"])
+    prepared.pop("exposures", None)
     _copy_rels(conn, "CO_MENTIONED", prepared["co_mentioned"])
+    prepared.pop("co_mentioned", None)
 
 
 def _copy_themes(conn, exposures: dict) -> None:

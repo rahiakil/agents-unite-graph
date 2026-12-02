@@ -91,6 +91,57 @@ def test_theme_propagation_counts_ticker_products():
     assert same_day.empty
 
 
+def test_chunked_copy_loads_large_tables(tmp_path):
+    import ladybug as lb
+
+    from augraph.bulk import copy_frame
+    from augraph.schema import apply_schema
+
+    db = lb.Database(str(tmp_path / "chunk_test"))
+    conn = lb.Connection(db)
+    apply_schema(conn)
+    conn.execute("BEGIN TRANSACTION")
+    rows = 75_000
+    import pandas as pd
+
+    frame = pd.DataFrame({
+        "report_id": [f"r{i:06d}" for i in range(rows)],
+        "path": [f"data/2026-11-20/T{i%100:03d}/report.md" for i in range(rows)],
+        "ticker": [f"T{i%100:03d}" for i in range(rows)],
+        "session_date": [date(2026, 11, 20)] * rows,
+        "username": ["alice"] * rows,
+        "sentiment_score": [0.5] * rows,
+        "lexicon_score": [0.3] * rows,
+        "score_source": ["test"] * rows,
+        "rationale": ["Test rationale"] * rows,
+        "reported_close": [100.0] * rows,
+        "reported_prev_close": [99.0] * rows,
+        "reported_change_pct": [0.01] * rows,
+        "reported_volume": [1000] * rows,
+        "harness": [None] * rows,
+        "method": [None] * rows,
+        "collected_at": [None] * rows,
+        "source_ref": ["main"] * rows,
+        "source_kind": ["main"] * rows,
+        "provisional": [False] * rows,
+        "synthetic": [False] * rows,
+        "synthetic_reason": [None] * rows,
+        "pr_number": [None] * rows,
+        "pr_url": [None] * rows,
+        "cohort": ["main"] * rows,
+        "use_in_analysis": [True] * rows,
+        "session_return": [None] * rows,
+        "fwd_1d": [None] * rows,
+        "fwd_5d": [None] * rows,
+        "fwd_1d_date": [None] * rows,
+        "fwd_5d_date": [None] * rows,
+    })
+    copy_frame(conn, "Report", frame, chunk=50_000)
+    conn.execute("COMMIT")
+    result = conn.execute("MATCH (r:Report) RETURN count(r) AS n").get_as_df()
+    assert int(result.iloc[0]["n"]) == rows
+
+
 def test_graph_load_stays_fast_for_a_wide_ledger(tmp_path):
     import ladybug as lb
 
