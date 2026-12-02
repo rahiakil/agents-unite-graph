@@ -283,9 +283,9 @@ def _write(conn, prepared: dict) -> None:
     classifications: dict[str, Classification] = prepared["classifications"]
     report_symbols: set[str] = prepared["report_symbols"]
     symbols = sorted(report_symbols | prepared["extra_symbols"])
-    _copy_nodes(conn, "Day", _frame({"session_date": prepared["days"]}))
+    _copy_nodes(conn, "Day", _frame({"session_date": prepared["days"]}), primary_key="session_date")
     prepared.pop("days", None)
-    _copy_nodes(conn, "Contributor", _frame({"username": prepared["contributors"]}))
+    _copy_nodes(conn, "Contributor", _frame({"username": prepared["contributors"]}), primary_key="username")
     prepared.pop("contributors", None)
 
     sectors: dict[str, str | None] = {}
@@ -328,11 +328,11 @@ def _write(conn, prepared: dict) -> None:
                 part_from.append(row.industry)
                 part_to.append(row.sector)
 
-    _copy_nodes(conn, "Sector", _frame({"name": sorted(sectors)}))
+    _copy_nodes(conn, "Sector", _frame({"name": sorted(sectors)}), primary_key="name")
     del sectors
-    _copy_nodes(conn, "Industry", _frame({"name": sorted(industries)}))
+    _copy_nodes(conn, "Industry", _frame({"name": sorted(industries)}), primary_key="name")
     del industries
-    _copy_nodes(conn, "Ticker", _frame(ticker_rows))
+    _copy_nodes(conn, "Ticker", _frame(ticker_rows), primary_key="symbol")
     del ticker_rows
     _copy_rels(conn, "IN_SECTOR", _frame({"from": sector_from, "to": sector_to, "source": sector_source}))
     del sector_from, sector_to, sector_source
@@ -341,7 +341,7 @@ def _write(conn, prepared: dict) -> None:
     _copy_rels(conn, "PART_OF", _frame({"from": part_from, "to": part_to}))
     del part_from, part_to
     report_frame = prepared.pop("reports", None)
-    _copy_nodes(conn, "Report", report_frame)
+    _copy_nodes(conn, "Report", report_frame, primary_key="report_id")
     del report_frame
     import gc
     gc.collect()
@@ -353,7 +353,7 @@ def _write(conn, prepared: dict) -> None:
     prepared.pop("wrote", None)
     _copy_rels(conn, "HAS_SENTIMENT", prepared["sentiment"])
     prepared.pop("sentiment", None)
-    _copy_nodes(conn, "Source", prepared["sources"])
+    _copy_nodes(conn, "Source", prepared["sources"], primary_key="source_id")
     prepared.pop("sources", None)
     _copy_rels(conn, "MENTIONED_IN", prepared["mentioned"])
     prepared.pop("mentioned", None)
@@ -392,6 +392,7 @@ def _copy_themes(conn, exposures: dict) -> None:
             "label": [themes[name][0] for name in themes],
             "description": [themes[name][1] for name in themes],
         }),
+        primary_key="name",
     )
     _copy_rels(
         conn,
@@ -408,11 +409,11 @@ def _copy_themes(conn, exposures: dict) -> None:
     )
 
 
-def _copy_nodes(conn, table: str, frame: pd.DataFrame) -> None:
+def _copy_nodes(conn, table: str, frame: pd.DataFrame, primary_key: str | None = None) -> None:
     if len(frame) == 0:
         return
     log.info("copy %s %s", len(frame), table)
-    copy_frame(conn, table, frame)
+    copy_frame(conn, table, frame, primary_key=primary_key)
 
 
 def _copy_rels(conn, table: str, frame: pd.DataFrame) -> None:
@@ -449,6 +450,8 @@ def insert_issues(conn, issues: list[Issue]) -> None:
             "message": [issue.message for issue in rows],
             "source": [issue.source for issue in rows],
         }),
+        primary_key="issue_id",
+        table_name="IngestIssue",
     )
 
 

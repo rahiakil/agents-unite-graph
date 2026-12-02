@@ -140,6 +140,8 @@ def load_prices(conn, bars: list[Bar], ledger_symbols: set[str], names: dict[str
                 "in_ledger": ticker_ledger,
                 "name": ticker_name,
             }),
+            primary_key="symbol",
+            table_name="Ticker",
         )
         if bench:
             load_frame(
@@ -150,6 +152,8 @@ def load_prices(conn, bars: list[Bar], ledger_symbols: set[str], names: dict[str
                 SET t.asset_type = 'benchmark'
                 """,
                 pd.DataFrame({"symbol": bench}),
+                primary_key="symbol",
+                table_name="Ticker",
             )
         load_frame(
             conn,
@@ -158,6 +162,8 @@ def load_prices(conn, bars: list[Bar], ledger_symbols: set[str], names: dict[str
             MERGE (d:Day {session_date: session_date})
             """,
             pd.DataFrame({"session_date": sorted(days)}),
+            primary_key="session_date",
+            table_name="Day",
         )
         copy_frame(
             conn,
@@ -251,6 +257,8 @@ def attach_forward_returns(conn, bars: list[Bar], issues: list[Issue]) -> None:
                 "fwd_1d_date": [None if day is None else day.isoformat() for day in fwd1_dates],
                 "fwd_5d_date": [None if day is None else day.isoformat() for day in fwd5_dates],
             }),
+            primary_key="report_id",
+            table_name="Report",
         )
         conn.execute("COMMIT")
     except Exception:
@@ -486,6 +494,7 @@ def _clusters(conn, symbols: list[str], rho: np.ndarray, window: str, summary: A
             "threshold": [CLUSTER_DISTANCE] * len(cluster_ids),
             "size": cluster_sizes,
         }),
+        primary_key="cluster_id",
     )
     member_symbol: list[str] = []
     member_cluster: list[str] = []
