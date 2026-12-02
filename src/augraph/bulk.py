@@ -26,6 +26,32 @@ def _drop_bad_primary_keys(frame: pd.DataFrame, primary_key: str | None) -> pd.D
     return frame.drop_duplicates(subset=[primary_key], keep="first")
 
 
+def ladybug_frame(frame: pd.DataFrame) -> pd.DataFrame:
+    """Give Ladybug columns it can type without guessing wrong.
+
+    pandas 3 stores text as StringDtype with NaN for missing values. Ladybug
+    scans those columns like object columns and infers the type from the first
+    1000 values. When those are all missing it sees NaN floats, picks DOUBLE,
+    then reads the later Python strings as doubles. Small frames get garbage
+    such as 'nan' and '0.000000'; the full ledger segfaulted inside the Report
+    COPY (rows 270393 to 271393, where synthetic_reason starts after 1000
+    missing values). Object columns that hold None for missing values are
+    typed correctly, so every text or object column is converted to that form.
+    """
+    if frame is None or len(frame) == 0:
+        return frame
+    out = frame.copy()
+    for col in out.columns:
+        series = out[col]
+        if pd.api.types.is_string_dtype(series.dtype) or pd.api.types.is_object_dtype(series.dtype):
+            values = series.astype(object).to_numpy(dtype=object, copy=True)
+            missing = pd.isna(values)
+            if missing.any():
+                values[missing] = None
+            out[col] = pd.Series(values, index=out.index, dtype=object)
+    return out
+
+
 def copy_frame(conn, table: str, frame: pd.DataFrame | None, chunk: int = _COPY_CHUNK, primary_key: str | None = None) -> None:
     if frame is None or len(frame) == 0:
         return
@@ -41,7 +67,7 @@ def copy_frame(conn, table: str, frame: pd.DataFrame | None, chunk: int = _COPY_
     copied = 0
     for start in range(0, total, chunk):
         end = min(start + chunk, total)
-        piece = sanitize_frame(frame.iloc[start:end], table, primary_key)
+        piece = ladybug_frame(sanitize_frame(frame.iloc[start:end], table, primary_key))
         if len(piece) == 0:
             continue
         if total > chunk:
@@ -75,7 +101,7 @@ def load_frame(conn, query: str, frame: pd.DataFrame | None, chunk: int = 100_00
     total = len(frame)
     loaded = 0
     for start in range(0, total, chunk):
-        piece = sanitize_frame(frame.iloc[start : start + chunk], table_name, primary_key)
+        piece = ladybug_frame(sanitize_frame(frame.iloc[start : start + chunk], table_name, primary_key))
         if len(piece) == 0:
             continue
         conn.execute(query, {"df": piece})
