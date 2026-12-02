@@ -69,6 +69,7 @@ def _prepare(reports: list[ReportDoc], classifications: dict[str, Classification
         "source_ref", "source_kind", "provisional", "synthetic", "synthetic_reason",
         "pr_number", "pr_url", "cohort", "use_in_analysis",
     )}
+    _RATIONALE_LIMIT = 10_000
     about_from: list[str] = []
     about_to: list[str] = []
     onday_from: list[str] = []
@@ -107,7 +108,7 @@ def _prepare(reports: list[ReportDoc], classifications: dict[str, Classification
         report_cols["sentiment_score"].append(report.sentiment_score)
         report_cols["lexicon_score"].append(report.lexicon_score)
         report_cols["score_source"].append(report.score_source)
-        report_cols["rationale"].append(report.rationale)
+        report_cols["rationale"].append(report.rationale[:_RATIONALE_LIMIT] if report.rationale else None)
         report_cols["reported_close"].append(report.reported_close)
         report_cols["reported_prev_close"].append(report.reported_prev_close)
         report_cols["reported_change_pct"].append(report.reported_change_pct)
@@ -339,8 +340,11 @@ def _write(conn, prepared: dict) -> None:
     del industry_from, industry_to, industry_source
     _copy_rels(conn, "PART_OF", _frame({"from": part_from, "to": part_to}))
     del part_from, part_to
-    _copy_nodes(conn, "Report", prepared["reports"])
-    prepared.pop("reports", None)
+    report_frame = prepared.pop("reports", None)
+    _copy_nodes(conn, "Report", report_frame)
+    del report_frame
+    import gc
+    gc.collect()
     _copy_rels(conn, "ABOUT", prepared["about"])
     prepared.pop("about", None)
     _copy_rels(conn, "ON_DAY", prepared["on_day"])
