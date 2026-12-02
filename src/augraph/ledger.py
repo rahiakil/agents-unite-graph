@@ -12,6 +12,7 @@ import logging
 import os
 import shutil
 import subprocess
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -88,6 +89,7 @@ def load_ledger(repo: str, cache: Path, issues: list[Issue]) -> LedgerBundle:
     chosen: tuple[str, str | None] | None = None
     for name, token in token_candidates():
         try:
+            log.info("cloning %s with %s", repo, name)
             _clone(dest, repo, token)
         except LedgerAccessError as exc:
             detail = redact(exc.message, secrets).strip().splitlines()
@@ -215,46 +217,158 @@ def _fetch_refs(dest: Path, token: str | None, prs: dict[str, tuple[int, str]], 
     return refs
 
 
+def _is_report_path(path: str) -> bool:
+    return (
+        path.startswith("data/")
+        and "/report" in path
+        and path.endswith(".md")
+        and not path.endswith("/consensus.md")
+    )
+
+
 def _read_reports(dest: Path, refs: list[LedgerRef], issues: list[Issue]) -> list[ReportDoc]:
     found: list[ReportDoc] = []
     for ref in refs:
         git_ref = "main" if ref.name == "main" else f"refs/remotes/origin/{ref.name}"
-        listing = _git(["ls-tree", "-r", "--name-only", git_ref], cwd=dest, token=None)
-        if listing.returncode != 0:
-            issues.append(Issue("ledger_tree", ref.name, _git_failure(listing) or "ls-tree failed.", "git"))
+        paths = _paths_for_ref(dest, git_ref, issues, ref.name)
+        if paths is None:
             continue
-        paths = [
-            line.strip()
-            for line in listing.stdout.splitlines()
-            if line.startswith("data/") and "/report" in line and line.endswith(".md") and not line.endswith("/consensus.md")
-        ]
-        for path in paths:
-            if path.endswith("/consensus.md"):
-                continue
-            text = _show(dest, git_ref, path)
-            if text is None:
-                issues.append(Issue("ledger_blob", path, f"Could not read {path} from {ref.name}.", ref.name))
-                continue
-            sources_path = local_sources_path(path)
-            sources_text = _show(dest, git_ref, sources_path) if sources_path else None
-            parsed = parse_report(
-                path,
-                text,
-                source_ref=ref.name,
-                source_kind=ref.kind,
-                provisional=ref.provisional,
-                pr_number=ref.pr_number,
-                pr_url=ref.pr_url,
-                sources_text=sources_text,
-                issues=issues,
-            )
-            if parsed:
-                found.append(parsed)
+        log.info("reading %s report files from %s", len(paths), ref.name)
+        if _is_checked_out(dest, git_ref):
+            batch = _read_worktree(dest, paths, ref, issues)
+        else:
+            batch = _read_blobs(dest, git_ref, paths, ref, issues)
+        log.info("parsed %s reports from %s", len(batch), ref.name)
+        found.extend(batch)
     return dedupe_reports(found, issues)
 
 
+def _paths_for_ref(dest: Path, git_ref: str, issues: list[Issue], ref_name: str) -> list[str] | None:
+    listing = _list_tree(dest, git_ref)
+    if listing is None:
+        issues.append(Issue("ledger_tree", ref_name, f"Could not list {git_ref}.", "git"))
+        return None
+    if git_ref != "main" and _rev(dest, "main"):
+        diff = _git(["diff", "--name-only", "main", git_ref], cwd=dest, token=None)
+        if diff.returncode == 0:
+            changed = {line.strip() for line in diff.stdout.splitlines() if line.strip()}
+            return [path for path in listing if path in changed]
+        log.warning("diff against main failed for %s; reading the full tree", git_ref)
+    return listing
+
+
+def _list_tree(dest: Path, git_ref: str) -> list[str] | None:
+    listing = _git(["ls-tree", "-r", "--name-only", git_ref], cwd=dest, token=None)
+    if listing.returncode != 0:
+        return None
+    return [line.strip() for line in listing.stdout.splitlines() if _is_report_path(line.strip())]
+
+
+def _is_checked_out(dest: Path, git_ref: str) -> bool:
+    head = _rev(dest, "HEAD")
+    other = _rev(dest, git_ref)
+    return bool(head and other and head == other)
+
+
+def _read_worktree(dest: Path, paths: list[str], ref: LedgerRef, issues: list[Issue]) -> list[ReportDoc]:
+    found: list[ReportDoc] = []
+    total = len(paths)
+    for index, path in enumerate(paths, start=1):
+        file = dest / path
+        if not file.is_file():
+            issues.append(Issue("ledger_blob", path, f"Could not read {path} from {ref.name}.", ref.name))
+            continue
+        text = file.read_text(encoding="utf-8", errors="replace")
+        sources_text = _read_optional(dest / local_sources_path(path)) if local_sources_path(path) else None
+        parsed = _parsed(path, text, sources_text, ref, issues)
+        if parsed:
+            found.append(parsed)
+        if index % 25000 == 0:
+            log.info("parsed %s/%s report files from %s", index, total, ref.name)
+    return found
+
+
+def _read_optional(path: Path | None) -> str | None:
+    if path is None or not path.is_file():
+        return None
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
+def _read_blobs(dest: Path, git_ref: str, paths: list[str], ref: LedgerRef, issues: list[Issue]) -> list[ReportDoc]:
+    if not paths:
+        return []
+    plan = [(path, local_sources_path(path)) for path in paths]
+    proc = subprocess.Popen(
+        ["git", "cat-file", "--batch"],
+        cwd=str(dest),
+        env=_git_env(None),
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+    )
+    assert proc.stdin is not None and proc.stdout is not None
+    found: list[ReportDoc] = []
+    total = len(plan)
+    for index, (path, sources_path) in enumerate(plan, start=1):
+        # Ask for one object at a time. Writing the whole list first fills the
+        # pipe and the process waits on itself.
+        proc.stdin.write(f"{git_ref}:{path}\n".encode())
+        proc.stdin.flush()
+        raw = _read_batch_object(proc.stdout)
+        sources_raw = None
+        if sources_path:
+            proc.stdin.write(f"{git_ref}:{sources_path}\n".encode())
+            proc.stdin.flush()
+            sources_raw = _read_batch_object(proc.stdout)
+        if raw is None:
+            issues.append(Issue("ledger_blob", path, f"Could not read {path} from {ref.name}.", ref.name))
+            continue
+        sources_text = sources_raw.decode("utf-8", errors="replace") if sources_raw is not None else None
+        parsed = _parsed(path, raw.decode("utf-8", errors="replace"), sources_text, ref, issues)
+        if parsed:
+            found.append(parsed)
+        if index % 25000 == 0:
+            log.info("parsed %s/%s report files from %s", index, total, ref.name)
+    proc.stdin.close()
+    proc.wait()
+    return found
+
+
+def _read_batch_object(stdout) -> bytes | None:
+    header = stdout.readline()
+    if not header:
+        return None
+    parts = header.split()
+    if len(parts) < 3 or parts[1] == b"missing":
+        return None
+    try:
+        size = int(parts[2])
+    except ValueError:
+        return None
+    payload = stdout.read(size)
+    stdout.read(1)
+    return payload
+
+
+def _parsed(path: str, text: str, sources_text: str | None, ref: LedgerRef, issues: list[Issue]) -> ReportDoc | None:
+    return parse_report(
+        path,
+        text,
+        source_ref=ref.name,
+        source_kind=ref.kind,
+        provisional=ref.provisional,
+        pr_number=ref.pr_number,
+        pr_url=ref.pr_url,
+        sources_text=sources_text,
+        issues=issues,
+    )
+
+
 def _read_universe(dest: Path, issues: list[Issue]) -> list[dict]:
-    text = _show(dest, "main", "tickers/universe.json")
+    universe_path = dest / "tickers" / "universe.json"
+    if universe_path.is_file():
+        text = universe_path.read_text(encoding="utf-8", errors="replace")
+    else:
+        text = _show(dest, "main", "tickers/universe.json")
     if text is None:
         issues.append(Issue("universe", "tickers/universe.json", "The universe file was not on main.", "main"))
         return []
@@ -350,18 +464,49 @@ def _api(url: str, token: str | None) -> tuple[int, bytes]:
         return 0, b""
 
 
-def _git(args: list[str], cwd: Path, token: str | None) -> subprocess.CompletedProcess[str]:
+_AUTH_CONFIGS: dict[str, str] = {}
+
+
+def _git_env(token: str | None) -> dict[str, str]:
+    """Git environment that does not inherit a second Authorization header.
+
+    actions/checkout stores an extraheader in the global git config. Adding
+    another header for GITHUB_TOKEN makes GitHub reject the request, and the
+    clone then falls through to the unauthenticated label even though the
+    token is set.
+    """
     env = os.environ.copy()
+    for key in list(env):
+        if key.startswith("GIT_CONFIG") or key == "GIT_ASKPASS":
+            env.pop(key, None)
     env["GIT_TERMINAL_PROMPT"] = "0"
-    env["GIT_ASKPASS"] = "echo"
+    env["GIT_CONFIG_NOSYSTEM"] = "1"
+    env["GIT_CONFIG_SYSTEM"] = os.devnull
+    env["GIT_CONFIG_GLOBAL"] = _auth_config_path(token)
+    return env
+
+
+def _auth_config_path(token: str | None) -> str:
+    key = token or ""
+    cached = _AUTH_CONFIGS.get(key)
+    if cached and Path(cached).is_file():
+        return cached
+    handle = tempfile.NamedTemporaryFile("w", encoding="utf-8", prefix="augraph-git-", delete=False)
+    lines = ["[credential]", "\thelper ="]
     if token:
-        env["GIT_CONFIG_COUNT"] = "1"
-        env["GIT_CONFIG_KEY_0"] = "http.extraheader"
-        env["GIT_CONFIG_VALUE_0"] = f"AUTHORIZATION: bearer {token}"
+        lines.extend(["[http]", f"\textraheader = AUTHORIZATION: bearer {token}"])
+    handle.write("\n".join(lines) + "\n")
+    handle.close()
+    os.chmod(handle.name, 0o600)
+    _AUTH_CONFIGS[key] = handle.name
+    return handle.name
+
+
+def _git(args: list[str], cwd: Path, token: str | None) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         ["git", *args],
         cwd=str(cwd),
-        env=env,
+        env=_git_env(token),
         text=True,
         encoding="utf-8",
         errors="replace",

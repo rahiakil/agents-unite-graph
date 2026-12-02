@@ -3,12 +3,20 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 from collections import defaultdict
 from datetime import date
 
-from augraph.comention import text_mentions, with_aliases
+import pandas as pd
+
+from augraph.bulk import copy_frame, load_frame, rollback
+from augraph.comention import MentionIndex, with_aliases
 from augraph.models import Classification, Issue, ReportDoc
 from augraph.themes import RULES_BY_NAME, headline_text, match_themes
+
+log = logging.getLogger("augraph.graph")
+
+_PROGRESS = 50_000
 
 
 def _source_id(url: str) -> str:
@@ -22,185 +30,146 @@ def load_reports(
     issues: list[Issue],
 ) -> None:
     """Insert ledger nodes and the edges that do not depend on the price window."""
+    log.info("preparing %s reports", len(reports))
+    prepared = _prepare(reports, classifications)
+    log.info(
+        "prepared %s source rows, %s co-mentions, %s theme edges",
+        prepared["source_rows"],
+        prepared["co_mentions"],
+        prepared["theme_edges"],
+    )
     conn.execute("BEGIN TRANSACTION")
     try:
-        _insert(conn, reports, classifications, issues)
+        _write(conn, prepared)
+        insert_issues(conn, issues)
         conn.execute("COMMIT")
     except Exception:
-        conn.execute("ROLLBACK")
+        rollback(conn)
         raise
+    log.info("loaded %s reports into the graph", len(reports))
 
 
-def _insert(conn, reports: list[ReportDoc], classifications: dict[str, Classification], issues: list[Issue]) -> None:
+def _prepare(reports: list[ReportDoc], classifications: dict[str, Classification]) -> dict:
+    alias_map: dict[str, list[str]] = {}
+    known = sorted({report.ticker for report in reports} | set(classifications))
+    for symbol in known:
+        row = classifications.get(symbol)
+        alias_map[symbol] = list(row.aliases) if row and row.aliases else []
+    index = MentionIndex(alias_map)
+
     days: set[date] = set()
     contributors: set[str] = set()
-    for report in reports:
+    report_symbols: set[str] = set()
+    extra_symbols: set[str] = set()
+
+    report_cols: dict[str, list] = {name: [] for name in (
+        "report_id", "path", "ticker", "session_date", "username", "sentiment_score",
+        "lexicon_score", "score_source", "rationale", "reported_close", "reported_prev_close",
+        "reported_change_pct", "reported_volume", "harness", "method", "collected_at",
+        "source_ref", "source_kind", "provisional", "synthetic", "synthetic_reason",
+        "pr_number", "pr_url", "cohort", "use_in_analysis",
+    )}
+    about_from: list[str] = []
+    about_to: list[str] = []
+    onday_from: list[str] = []
+    onday_day: list[date] = []
+    wrote_user: list[str] = []
+    wrote_report: list[str] = []
+
+    sent: dict[str, list] = {name: [] for name in (
+        "user", "ticker", "report_id", "day", "score", "lexicon_score", "score_source",
+        "provisional", "synthetic", "use_in_analysis", "source_kind", "source_ref", "cohort",
+    )}
+
+    sources_first: dict[str, dict] = {}
+    mention: dict[str, list] = {name: [] for name in (
+        "ticker", "source_id", "report_id", "day", "source_type", "item_sentiment",
+        "provisional", "synthetic",
+    )}
+    url_index: dict[tuple[str, date], set[str]] = defaultdict(set)
+    exposures: dict[tuple[str, str, date], dict] = {}
+    seen_text: set[tuple[str, str, date]] = set()
+    text_from: list[str] = []
+    text_to: list[str] = []
+    text_day: list[date] = []
+    text_detail: list[str] = []
+
+    total = len(reports)
+    for index_no, report in enumerate(reports, start=1):
         days.add(report.session_date)
         contributors.add(report.username)
-    for day in sorted(days):
-        conn.execute("MERGE (d:Day {session_date: $d})", {"d": day})
-    for username in sorted(contributors):
-        conn.execute("MERGE (c:Contributor {username: $u})", {"u": username})
+        report_symbols.add(report.ticker)
+        report_cols["report_id"].append(report.report_id)
+        report_cols["path"].append(report.path)
+        report_cols["ticker"].append(report.ticker)
+        report_cols["session_date"].append(report.session_date)
+        report_cols["username"].append(report.username)
+        report_cols["sentiment_score"].append(report.sentiment_score)
+        report_cols["lexicon_score"].append(report.lexicon_score)
+        report_cols["score_source"].append(report.score_source)
+        report_cols["rationale"].append(report.rationale)
+        report_cols["reported_close"].append(report.reported_close)
+        report_cols["reported_prev_close"].append(report.reported_prev_close)
+        report_cols["reported_change_pct"].append(report.reported_change_pct)
+        report_cols["reported_volume"].append(report.reported_volume)
+        report_cols["harness"].append(report.harness)
+        report_cols["method"].append(report.method)
+        report_cols["collected_at"].append(report.collected_at)
+        report_cols["source_ref"].append(report.source_ref)
+        report_cols["source_kind"].append(report.source_kind)
+        report_cols["provisional"].append(report.provisional)
+        report_cols["synthetic"].append(report.synthetic)
+        report_cols["synthetic_reason"].append(report.synthetic_reason)
+        report_cols["pr_number"].append(report.pr_number)
+        report_cols["pr_url"].append(report.pr_url)
+        report_cols["cohort"].append(report.cohort)
+        report_cols["use_in_analysis"].append(report.use_in_analysis)
+        about_from.append(report.report_id)
+        about_to.append(report.ticker)
+        onday_from.append(report.report_id)
+        onday_day.append(report.session_date)
+        wrote_user.append(report.username)
+        wrote_report.append(report.report_id)
 
-    symbols = {report.ticker for report in reports}
-    for symbol in sorted(symbols):
-        _ensure_ticker(conn, symbol, classifications, in_ledger=True)
-
-    insert_issues(conn, issues)
-
-    exposures: dict[tuple[str, str, date], dict] = {}
-    url_index: dict[tuple[str, date], set[str]] = defaultdict(set)
-
-    for report in reports:
-        conn.execute(
-            """
-            CREATE (r:Report {
-                report_id: $report_id,
-                path: $path,
-                ticker: $ticker,
-                session_date: $session_date,
-                username: $username,
-                sentiment_score: $sentiment_score,
-                lexicon_score: $lexicon_score,
-                score_source: $score_source,
-                rationale: $rationale,
-                reported_close: $reported_close,
-                reported_prev_close: $reported_prev_close,
-                reported_change_pct: $reported_change_pct,
-                reported_volume: $reported_volume,
-                harness: $harness,
-                method: $method,
-                collected_at: $collected_at,
-                source_ref: $source_ref,
-                source_kind: $source_kind,
-                provisional: $provisional,
-                synthetic: $synthetic,
-                synthetic_reason: $synthetic_reason,
-                pr_number: $pr_number,
-                pr_url: $pr_url,
-                cohort: $cohort,
-                use_in_analysis: $use_in_analysis
-            })
-            """,
-            {
-                "report_id": report.report_id,
-                "path": report.path,
-                "ticker": report.ticker,
-                "session_date": report.session_date,
-                "username": report.username,
-                "sentiment_score": report.sentiment_score,
-                "lexicon_score": report.lexicon_score,
-                "score_source": report.score_source,
-                "rationale": report.rationale,
-                "reported_close": report.reported_close,
-                "reported_prev_close": report.reported_prev_close,
-                "reported_change_pct": report.reported_change_pct,
-                "reported_volume": report.reported_volume,
-                "harness": report.harness,
-                "method": report.method,
-                "collected_at": report.collected_at,
-                "source_ref": report.source_ref,
-                "source_kind": report.source_kind,
-                "provisional": report.provisional,
-                "synthetic": report.synthetic,
-                "synthetic_reason": report.synthetic_reason,
-                "pr_number": report.pr_number,
-                "pr_url": report.pr_url,
-                "cohort": report.cohort,
-                "use_in_analysis": report.use_in_analysis,
-            },
-        )
-        conn.execute(
-            """
-            MATCH (r:Report {report_id: $id}), (t:Ticker {symbol: $ticker}), (d:Day {session_date: $day}), (c:Contributor {username: $user})
-            CREATE (r)-[:ABOUT]->(t)
-            CREATE (r)-[:ON_DAY]->(d)
-            CREATE (c)-[:WROTE]->(r)
-            """,
-            {"id": report.report_id, "ticker": report.ticker, "day": report.session_date, "user": report.username},
-        )
         if report.sentiment_score is not None:
-            conn.execute(
-                """
-                MATCH (c:Contributor {username: $user}), (t:Ticker {symbol: $ticker})
-                CREATE (c)-[:HAS_SENTIMENT {
-                    report_id: $report_id,
-                    day: $day,
-                    score: $score,
-                    lexicon_score: $lexicon_score,
-                    score_source: $score_source,
-                    provisional: $provisional,
-                    synthetic: $synthetic,
-                    use_in_analysis: $use_in_analysis,
-                    source_kind: $source_kind,
-                    source_ref: $source_ref,
-                    cohort: $cohort,
-                    session_return: NULL,
-                    fwd_1d: NULL,
-                    fwd_5d: NULL,
-                    fwd_1d_date: NULL,
-                    fwd_5d_date: NULL
-                }]->(t)
-                """,
-                {
-                    "user": report.username,
-                    "ticker": report.ticker,
-                    "report_id": report.report_id,
-                    "day": report.session_date,
-                    "score": report.sentiment_score,
-                    "lexicon_score": report.lexicon_score,
-                    "score_source": report.score_source,
-                    "provisional": report.provisional,
-                    "synthetic": report.synthetic,
-                    "use_in_analysis": report.use_in_analysis,
-                    "source_kind": report.source_kind,
-                    "source_ref": report.source_ref,
-                    "cohort": report.cohort,
-                },
-            )
+            sent["user"].append(report.username)
+            sent["ticker"].append(report.ticker)
+            sent["report_id"].append(report.report_id)
+            sent["day"].append(report.session_date)
+            sent["score"].append(report.sentiment_score)
+            sent["lexicon_score"].append(report.lexicon_score)
+            sent["score_source"].append(report.score_source)
+            sent["provisional"].append(report.provisional)
+            sent["synthetic"].append(report.synthetic)
+            sent["use_in_analysis"].append(report.use_in_analysis)
+            sent["source_kind"].append(report.source_kind)
+            sent["source_ref"].append(report.source_ref)
+            sent["cohort"].append(report.cohort)
 
         for source in report.sources:
             sid = _source_id(source.url)
-            conn.execute(
-                """
-                MERGE (s:Source {source_id: $id})
-                ON CREATE SET s.url = $url, s.title = $title, s.source_type = $source_type, s.item_sentiment = $item_sentiment
-                """,
-                {
-                    "id": sid,
+            if sid not in sources_first:
+                sources_first[sid] = {
+                    "source_id": sid,
                     "url": source.url,
                     "title": source.title,
                     "source_type": source.source_type,
                     "item_sentiment": source.item_sentiment,
-                },
-            )
-            conn.execute(
-                """
-                MATCH (t:Ticker {symbol: $ticker}), (s:Source {source_id: $id})
-                CREATE (t)-[:MENTIONED_IN {
-                    report_id: $report_id,
-                    day: $day,
-                    source_type: $source_type,
-                    item_sentiment: $item_sentiment,
-                    provisional: $provisional,
-                    synthetic: $synthetic
-                }]->(s)
-                """,
-                {
-                    "ticker": report.ticker,
-                    "id": sid,
-                    "report_id": report.report_id,
-                    "day": report.session_date,
-                    "source_type": source.source_type,
-                    "item_sentiment": source.item_sentiment,
-                    "provisional": report.provisional,
-                    "synthetic": report.synthetic,
-                },
-            )
+                }
+            mention["ticker"].append(report.ticker)
+            mention["source_id"].append(sid)
+            mention["report_id"].append(report.report_id)
+            mention["day"].append(report.session_date)
+            mention["source_type"].append(source.source_type)
+            mention["item_sentiment"].append(source.item_sentiment)
+            mention["provisional"].append(report.provisional)
+            mention["synthetic"].append(report.synthetic)
             url_index[(source.url, report.session_date)].add(report.ticker)
             if report.synthetic:
                 continue
             text = headline_text(source.title, source.snippet)
+            if not text:
+                continue
             for rule in match_themes(text):
                 key = (report.ticker, rule.name, report.session_date)
                 slot = exposures.setdefault(
@@ -209,174 +178,257 @@ def _insert(conn, reports: list[ReportDoc], classifications: dict[str, Classific
                 )
                 slot["weight"] += 1
                 slot["provisional"] = slot["provisional"] and report.provisional
-                if text and len(slot["examples"]) < 3 and text not in slot["examples"]:
+                if len(slot["examples"]) < 3 and text not in slot["examples"]:
                     slot["examples"].append(text)
-
-    _co_mentions(conn, reports, classifications, url_index)
-    _exposures(conn, exposures)
-
-
-def _ensure_ticker(
-    conn,
-    symbol: str,
-    classifications: dict[str, Classification],
-    in_ledger: bool,
-    asset_type: str = "equity",
-) -> None:
-    row = classifications.get(symbol)
-    name = row.name if row else None
-    exchange = row.exchange if row else None
-    conn.execute(
-        """
-        MERGE (t:Ticker {symbol: $symbol})
-        ON CREATE SET t.name = $name, t.exchange = $exchange, t.asset_type = $asset_type, t.in_ledger = $in_ledger
-        ON MATCH SET t.in_ledger = t.in_ledger OR $in_ledger
-        """,
-        {
-            "symbol": symbol,
-            "name": name,
-            "exchange": exchange,
-            "asset_type": asset_type,
-            "in_ledger": in_ledger,
-        },
-    )
-    if row and row.sector:
-        conn.execute("MERGE (s:Sector {name: $name})", {"name": row.sector})
-        conn.execute(
-            """
-            MATCH (t:Ticker {symbol: $symbol}), (s:Sector {name: $sector})
-            MERGE (t)-[e:IN_SECTOR]->(s)
-            ON CREATE SET e.source = $source
-            """,
-            {"symbol": symbol, "sector": row.sector, "source": row.sector_source},
-        )
-    if row and row.industry:
-        conn.execute("MERGE (i:Industry {name: $name})", {"name": row.industry})
-        conn.execute(
-            """
-            MATCH (t:Ticker {symbol: $symbol}), (i:Industry {name: $industry})
-            MERGE (t)-[e:IN_INDUSTRY]->(i)
-            ON CREATE SET e.source = $source
-            """,
-            {"symbol": symbol, "industry": row.industry, "source": row.industry_source},
-        )
-        if row.sector:
-            conn.execute(
-                """
-                MATCH (i:Industry {name: $industry}), (s:Sector {name: $sector})
-                MERGE (i)-[:PART_OF]->(s)
-                """,
-                {"industry": row.industry, "sector": row.sector},
-            )
-
-
-def _co_mentions(conn, reports: list[ReportDoc], classifications: dict[str, Classification], url_index) -> None:
-    known = sorted({report.ticker for report in reports} | set(classifications))
-    alias_map = {}
-    for symbol in known:
-        row = classifications.get(symbol)
-        alias_map[symbol] = row.aliases if row else []
+            for other in index.find(text):
+                if other == report.ticker:
+                    continue
+                marker = (report.ticker, other, report.session_date)
+                if marker in seen_text:
+                    continue
+                seen_text.add(marker)
+                if other not in report_symbols:
+                    extra_symbols.add(other)
+                text_from.append(report.ticker)
+                text_to.append(other)
+                text_day.append(report.session_date)
+                text_detail.append(text[:180])
+        if index_no % _PROGRESS == 0:
+            log.info("prepared %s/%s reports", index_no, total)
 
     seen_url: set[tuple[str, str, date]] = set()
+    url_from: list[str] = []
+    url_to: list[str] = []
+    url_day: list[date] = []
+    url_detail: list[str] = []
     for (url, day), tickers in url_index.items():
         ordered = sorted(tickers)
-        for i, left in enumerate(ordered):
-            for right in ordered[i + 1 :]:
+        for left_at, left in enumerate(ordered):
+            for right in ordered[left_at + 1 :]:
                 key = (left, right, day)
                 if key in seen_url:
                     continue
                 seen_url.add(key)
-                _ensure_ticker(conn, left, classifications, in_ledger=left in {r.ticker for r in reports})
-                _ensure_ticker(conn, right, classifications, in_ledger=right in {r.ticker for r in reports})
-                conn.execute(
-                    """
-                    MATCH (a:Ticker {symbol: $a}), (b:Ticker {symbol: $b})
-                    CREATE (a)-[:CO_MENTIONED {day: $day, evidence: 'shared_url', detail: $detail, directed: false}]->(b)
-                    """,
-                    {"a": left, "b": right, "day": day, "detail": url[:180]},
-                )
+                url_from.append(left)
+                url_to.append(right)
+                url_day.append(day)
+                url_detail.append(url[:180])
 
-    seen_text: set[tuple[str, str, date, str]] = set()
-    ledger_symbols = {report.ticker for report in reports}
-    for report in reports:
-        if report.synthetic:
-            continue
-        for source in report.sources:
-            text = headline_text(source.title, source.snippet)
-            if not text:
-                continue
-            for other in known:
-                if other == report.ticker:
-                    continue
-                if not text_mentions(text, other, alias_map.get(other, [])):
-                    continue
-                marker = (report.ticker, other, report.session_date, "text")
-                if marker in seen_text:
-                    continue
-                seen_text.add(marker)
-                _ensure_ticker(conn, other, classifications, in_ledger=other in ledger_symbols)
-                conn.execute(
-                    """
-                    MATCH (a:Ticker {symbol: $a}), (b:Ticker {symbol: $b})
-                    CREATE (a)-[:CO_MENTIONED {day: $day, evidence: 'text', detail: $detail, directed: true}]->(b)
-                    """,
-                    {
-                        "a": report.ticker,
-                        "b": other,
-                        "day": report.session_date,
-                        "detail": text[:180],
-                    },
-                )
+    return {
+        "classifications": classifications,
+        "days": sorted(days),
+        "contributors": sorted(contributors),
+        "report_symbols": report_symbols,
+        "extra_symbols": extra_symbols,
+        "reports": _frame({
+            **report_cols,
+            "session_return": [None] * len(report_cols["report_id"]),
+            "fwd_1d": [None] * len(report_cols["report_id"]),
+            "fwd_5d": [None] * len(report_cols["report_id"]),
+            "fwd_1d_date": [None] * len(report_cols["report_id"]),
+            "fwd_5d_date": [None] * len(report_cols["report_id"]),
+        }),
+        "about": _frame({"from": about_from, "to": about_to}),
+        "on_day": _frame({"from": onday_from, "to": onday_day}),
+        "wrote": _frame({"from": wrote_user, "to": wrote_report}),
+        "sentiment": _frame({
+            "from": sent["user"],
+            "to": sent["ticker"],
+            "report_id": sent["report_id"],
+            "day": sent["day"],
+            "score": sent["score"],
+            "lexicon_score": sent["lexicon_score"],
+            "score_source": sent["score_source"],
+            "provisional": sent["provisional"],
+            "synthetic": sent["synthetic"],
+            "use_in_analysis": sent["use_in_analysis"],
+            "source_kind": sent["source_kind"],
+            "source_ref": sent["source_ref"],
+            "cohort": sent["cohort"],
+        }),
+        "sources": _frame({
+            "source_id": [row["source_id"] for row in sources_first.values()],
+            "url": [row["url"] for row in sources_first.values()],
+            "title": [row["title"] for row in sources_first.values()],
+            "source_type": [row["source_type"] for row in sources_first.values()],
+            "item_sentiment": [row["item_sentiment"] for row in sources_first.values()],
+        }),
+        "mentioned": _frame({
+            "from": mention["ticker"],
+            "to": mention["source_id"],
+            "report_id": mention["report_id"],
+            "day": mention["day"],
+            "source_type": mention["source_type"],
+            "item_sentiment": mention["item_sentiment"],
+            "provisional": mention["provisional"],
+            "synthetic": mention["synthetic"],
+        }),
+        "co_mentioned": _frame({
+            "from": url_from + text_from,
+            "to": url_to + text_to,
+            "day": url_day + text_day,
+            "evidence": ["shared_url"] * len(url_from) + ["text"] * len(text_from),
+            "detail": url_detail + text_detail,
+            "directed": [False] * len(url_from) + [True] * len(text_from),
+        }),
+        "exposures": exposures,
+        "source_rows": len(mention["ticker"]),
+        "co_mentions": len(url_from) + len(text_from),
+        "theme_edges": len(exposures),
+    }
 
 
-def _exposures(conn, exposures: dict) -> None:
+def _write(conn, prepared: dict) -> None:
+    classifications: dict[str, Classification] = prepared["classifications"]
+    report_symbols: set[str] = prepared["report_symbols"]
+    symbols = sorted(report_symbols | prepared["extra_symbols"])
+    _copy_nodes(conn, "Day", _frame({"session_date": prepared["days"]}))
+    _copy_nodes(conn, "Contributor", _frame({"username": prepared["contributors"]}))
+
+    sectors: dict[str, str | None] = {}
+    industries: dict[str, str | None] = {}
+    ticker_rows = {
+        "symbol": [],
+        "name": [],
+        "exchange": [],
+        "asset_type": [],
+        "in_ledger": [],
+    }
+    sector_from: list[str] = []
+    sector_to: list[str] = []
+    sector_source: list[str | None] = []
+    industry_from: list[str] = []
+    industry_to: list[str] = []
+    industry_source: list[str | None] = []
+    part_from: list[str] = []
+    part_to: list[str] = []
+    seen_industry: set[str] = set()
+    for symbol in symbols:
+        row = classifications.get(symbol)
+        ticker_rows["symbol"].append(symbol)
+        ticker_rows["name"].append(row.name if row else None)
+        ticker_rows["exchange"].append(row.exchange if row else None)
+        ticker_rows["asset_type"].append("equity")
+        ticker_rows["in_ledger"].append(symbol in report_symbols)
+        if row and row.sector:
+            sectors[row.sector] = row.sector
+            sector_from.append(symbol)
+            sector_to.append(row.sector)
+            sector_source.append(row.sector_source)
+        if row and row.industry:
+            industries[row.industry] = row.industry
+            industry_from.append(symbol)
+            industry_to.append(row.industry)
+            industry_source.append(row.industry_source)
+            if row.sector and row.industry not in seen_industry:
+                seen_industry.add(row.industry)
+                part_from.append(row.industry)
+                part_to.append(row.sector)
+
+    _copy_nodes(conn, "Sector", _frame({"name": sorted(sectors)}))
+    _copy_nodes(conn, "Industry", _frame({"name": sorted(industries)}))
+    _copy_nodes(conn, "Ticker", _frame(ticker_rows))
+    _copy_rels(conn, "IN_SECTOR", _frame({"from": sector_from, "to": sector_to, "source": sector_source}))
+    _copy_rels(conn, "IN_INDUSTRY", _frame({"from": industry_from, "to": industry_to, "source": industry_source}))
+    _copy_rels(conn, "PART_OF", _frame({"from": part_from, "to": part_to}))
+    _copy_nodes(conn, "Report", prepared["reports"])
+    _copy_rels(conn, "ABOUT", prepared["about"])
+    _copy_rels(conn, "ON_DAY", prepared["on_day"])
+    _copy_rels(conn, "WROTE", prepared["wrote"])
+    _copy_rels(conn, "HAS_SENTIMENT", prepared["sentiment"])
+    _copy_nodes(conn, "Source", prepared["sources"])
+    _copy_rels(conn, "MENTIONED_IN", prepared["mentioned"])
+    _copy_themes(conn, prepared["exposures"])
+    _copy_rels(conn, "CO_MENTIONED", prepared["co_mentioned"])
+
+
+def _copy_themes(conn, exposures: dict) -> None:
+    if not exposures:
+        return
+    themes: dict[str, tuple[str, str]] = {}
+    theme_from: list[str] = []
+    theme_to: list[str] = []
+    theme_day: list[date] = []
+    theme_weight: list[int] = []
+    theme_examples: list[str] = []
+    theme_provisional: list[bool] = []
+    theme_synthetic: list[bool] = []
     for (symbol, theme, day), slot in sorted(exposures.items()):
         rule = RULES_BY_NAME[theme]
-        conn.execute(
-            """
-            MERGE (th:Theme {name: $name})
-            ON CREATE SET th.label = $label, th.description = $description
-            """,
-            {"name": rule.name, "label": rule.label, "description": rule.description},
-        )
-        conn.execute(
-            """
-            MATCH (t:Ticker {symbol: $symbol}), (th:Theme {name: $theme})
-            CREATE (t)-[:EXPOSED_TO_THEME {
-                day: $day,
-                weight: $weight,
-                examples: $examples,
-                provisional: $provisional,
-                synthetic: $synthetic
-            }]->(th)
-            """,
-            {
-                "symbol": symbol,
-                "theme": theme,
-                "day": day,
-                "weight": int(slot["weight"]),
-                "examples": " | ".join(slot["examples"]),
-                "provisional": bool(slot["provisional"]),
-                "synthetic": bool(slot["synthetic"]),
-            },
-        )
+        themes[rule.name] = (rule.label, rule.description)
+        theme_from.append(symbol)
+        theme_to.append(theme)
+        theme_day.append(day)
+        theme_weight.append(int(slot["weight"]))
+        theme_examples.append(" | ".join(slot["examples"]))
+        theme_provisional.append(bool(slot["provisional"]))
+        theme_synthetic.append(bool(slot["synthetic"]))
+    _copy_nodes(
+        conn,
+        "Theme",
+        _frame({
+            "name": list(themes),
+            "label": [themes[name][0] for name in themes],
+            "description": [themes[name][1] for name in themes],
+        }),
+    )
+    _copy_rels(
+        conn,
+        "EXPOSED_TO_THEME",
+        _frame({
+            "from": theme_from,
+            "to": theme_to,
+            "day": theme_day,
+            "weight": theme_weight,
+            "examples": theme_examples,
+            "provisional": theme_provisional,
+            "synthetic": theme_synthetic,
+        }),
+    )
+
+
+def _copy_nodes(conn, table: str, frame: pd.DataFrame) -> None:
+    if len(frame) == 0:
+        return
+    log.info("copy %s %s", len(frame), table)
+    copy_frame(conn, table, frame)
+
+
+def _copy_rels(conn, table: str, frame: pd.DataFrame) -> None:
+    if len(frame) == 0:
+        return
+    log.info("copy %s %s", len(frame), table)
+    copy_frame(conn, table, frame)
+
+
+def _frame(columns: dict[str, list]) -> pd.DataFrame:
+    if not columns:
+        return pd.DataFrame()
+    length = len(next(iter(columns.values())))
+    if length == 0:
+        return pd.DataFrame(columns=list(columns))
+    return pd.DataFrame(columns)
 
 
 def insert_issues(conn, issues: list[Issue]) -> None:
-    for issue in _unique(issues):
-        conn.execute(
-            """
-            MERGE (i:IngestIssue {issue_id: $id})
-            ON CREATE SET i.kind = $kind, i.target = $target, i.message = $message, i.source = $source
-            """,
-            {
-                "id": issue.issue_id,
-                "kind": issue.kind,
-                "target": issue.target,
-                "message": issue.message,
-                "source": issue.source,
-            },
-        )
+    rows = _unique(issues)
+    if not rows:
+        return
+    load_frame(
+        conn,
+        """
+        LOAD FROM $df
+        MERGE (i:IngestIssue {issue_id: issue_id})
+        ON CREATE SET i.kind = kind, i.target = target, i.message = message, i.source = source
+        """,
+        _frame({
+            "issue_id": [issue.issue_id for issue in rows],
+            "kind": [issue.kind for issue in rows],
+            "target": [issue.target for issue in rows],
+            "message": [issue.message for issue in rows],
+            "source": [issue.source for issue in rows],
+        }),
+    )
 
 
 def _unique(issues: list[Issue]) -> list[Issue]:

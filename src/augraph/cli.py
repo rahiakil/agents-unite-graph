@@ -9,6 +9,21 @@ from pathlib import Path
 from augraph.pipeline import Settings, run
 
 
+class _FlushHandler(logging.StreamHandler):
+    def emit(self, record: logging.LogRecord) -> None:
+        super().emit(record)
+        self.flush()
+
+
+def _configure_logging() -> None:
+    handler = _FlushHandler()
+    handler.setFormatter(logging.Formatter("%(levelname)s %(name)s: %(message)s"))
+    root = logging.getLogger()
+    root.handlers.clear()
+    root.addHandler(handler)
+    root.setLevel(logging.INFO)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="augraph", description="Build the Agents Unite Ladybug graph and report.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -23,7 +38,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Read data/ from a local checkout instead of fetching main and open batch/ refs.",
     )
     args = parser.parse_args(argv)
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    _configure_logging()
     if args.command == "run":
         return run(
             Settings(

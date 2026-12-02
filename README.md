@@ -52,14 +52,14 @@ Defined in `schema/graph.cypher`.
 | `IN_INDUSTRY` | Ticker | Industry | `source` |
 | `MENTIONED_IN` | Ticker | Source | `day`, `report_id`, sentiment, provisional |
 | `CO_MENTIONED` | Ticker | Ticker | `day`, `evidence` (`shared_url` or `text`), `detail` |
-| `HAS_SENTIMENT` | Contributor | Ticker | `day`, `score`, `lexicon_score`, `session_return`, `fwd_1d`, `fwd_5d`, provisional, cohort |
+| `HAS_SENTIMENT` | Contributor | Ticker | `day`, `score`, `lexicon_score`, `report_id`, provisional, cohort |
 | `EXPOSED_TO_THEME` | Ticker | Theme | `day`, `weight`, example headlines |
 | `CORRELATED_WITH` | Ticker | Ticker | `window`, `rho`, `n` |
 | `LEADS` | Ticker | Ticker | `lag`, `strength`, `window` |
 | `TRADED` | Ticker | Day | open, high, low, close, adjusted close, volume, source |
 | `IN_CLUSTER` | Ticker | Cluster | `window` |
 
-`HAS_SENTIMENT.session_return` is the move from the previous close to the report-date close. `fwd_1d` and `fwd_5d` start at the report-date close and end one or five trading sessions later. Returns use adjusted closes from the market source. A report's own price table is stored for audit and is not the return series.
+`Report.session_return` is the move from the previous close to the report-date close. `fwd_1d` and `fwd_5d` start at the report-date close and end one or five trading sessions later. Those fields sit on `Report` so the load can update them by primary key. Returns use adjusted closes from the market source. A report's own price table is stored for audit and is not the return series.
 
 `CORRELATED_WITH` is stored once per pair, with the symbol that sorts first as the source. `LEADS` points from the leader to the follower. The lag is 1, 2, or 5 sessions, whichever has the larger absolute correlation, and the edge is kept when that absolute value is at least 0.30 with at least 30 overlapping sessions.
 
@@ -91,7 +91,7 @@ Token order is `AGENTS_UNITE_TOKEN`, then `GITHUB_TOKEN`, then an unauthenticate
 
 ## Nightly workflow
 
-`.github/workflows/nightly-graph.yml` runs at 07:00 UTC Tuesday through Saturday, and on manual dispatch. It rebuilds the graph, uploads `reports/nightly` as the `agents-unite-graph-report` artifact, and commits `report.md`, `ingest_log.json`, and `charts/` when a report was produced. The database file stays out of git.
+`.github/workflows/nightly-graph.yml` runs at 07:00 UTC Tuesday through Saturday, and on manual dispatch. It rebuilds the graph, uploads `reports/nightly` as the `agents-unite-graph-report` artifact, and commits `report.md`, `ingest_log.json`, and `charts/` when a report was produced. The database file stays out of git. The job stops after 60 minutes, so a stuck rebuild does not run until the Actions six hour limit.
 
 ### What the owner configures
 

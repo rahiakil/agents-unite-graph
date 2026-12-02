@@ -173,6 +173,7 @@ def fetch_prices(symbols: list[str], start: date, end: date, workers: int = 6) -
         issues.append(Issue("market_source", "stooq", stooq_error, STOOQ_CSV.format(symbol="spy.us")))
     bars: list[Bar] = []
     unique = sorted(set(symbols))
+    log.info("fetching prices for %s symbols", len(unique))
 
     def _one(symbol: str) -> tuple[str, list[Bar], str | None]:
         fetched, error = fetch_yahoo(symbol, start, end)
@@ -185,8 +186,12 @@ def fetch_prices(symbols: list[str], start: date, end: date, workers: int = 6) -
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = [pool.submit(_one, symbol) for symbol in unique]
+        done = 0
         for future in as_completed(futures):
+            done += 1
             symbol, fetched, error = future.result()
+            if done % 100 == 0 or done == len(unique):
+                log.info("fetched prices for %s/%s symbols", done, len(unique))
             if error:
                 issues.append(Issue("market_source", symbol, error, "yahoo_chart_v8"))
                 meta["yahoo_failed"].append(symbol)

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import time
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from importlib.metadata import version
@@ -42,10 +43,20 @@ def allow_skip() -> bool:
     return os.environ.get("GITHUB_ACTIONS") == "true" or os.environ.get("AUG_ALLOW_SKIP") == "1"
 
 
+def _timed(label: str):
+    log.info("start %s", label)
+    return time.perf_counter()
+
+
+def _finished(label: str, started: float) -> None:
+    log.info("finished %s in %.1fs", label, time.perf_counter() - started)
+
+
 def run(settings: Settings) -> int:
     out = Path(settings.out)
     out.mkdir(parents=True, exist_ok=True)
     issues: list[Issue] = []
+    started = _timed("ledger read")
     try:
         if settings.ledger_path:
             bundle = load_local(Path(settings.ledger_path), issues)
@@ -55,6 +66,8 @@ def run(settings: Settings) -> int:
         (out / "SKIPPED.txt").write_text(exc.message, encoding="utf-8")
         print(exc.message)
         return 0 if allow_skip() else 1
+
+    _finished("ledger read", started)
 
     if not bundle.reports:
         message = (
@@ -67,6 +80,7 @@ def run(settings: Settings) -> int:
 
     report_symbols = sorted({item.ticker for item in bundle.reports})
     price_symbols = sorted(set(report_symbols) | {"SPY"})
+    started = _timed("classifications")
     sector_table, sector_issues = fetch_sector_table()
     issues.extend(sector_issues)
     class_symbols = set(price_symbols)
@@ -83,13 +97,19 @@ def run(settings: Settings) -> int:
         issue_symbols=set(price_symbols),
     )
     issues.extend(class_issues)
+    _finished("classifications", started)
+    log.info("classified %s symbols", len(classifications))
 
+    started = _timed("price fetch")
     start, end = price_window([item.session_date for item in bundle.reports])
     bars, price_issues, market_meta = fetch_prices(price_symbols, start, end)
     issues.extend(price_issues)
     market_meta["sector_url"] = SECTOR_URL if sector_table else None
     issues[:] = compact_issues(issues)
+    _finished("price fetch", started)
+    log.info("fetched %s bars", len(bars))
 
+    started = _timed("graph load")
     db_path = out / "graph.lbdb"
     if db_path.exists():
         db_path.unlink()
@@ -97,14 +117,23 @@ def run(settings: Settings) -> int:
     conn = lb.Connection(database)
     apply_schema(conn)
     load_reports(conn, bundle.reports, classifications, issues)
+    _finished("graph load", started)
     names = {symbol: row.name for symbol, row in classifications.items() if row.name}
+    started = _timed("price load")
     load_prices(conn, bars, set(report_symbols), names)
+    _finished("price load", started)
+    started = _timed("forward returns")
     attach_forward_returns(conn, bars, issues)
+    _finished("forward returns", started)
+    started = _timed("relationships")
     summary = build_relationships(conn, bars)
+    _finished("relationships", started)
     insert_issues(conn, issues)
 
     ladybug_version = version("ladybug")
+    started = _timed("report")
     report_path = write_report(conn, out, bundle, summary, market_meta, issues, ladybug_version)
+    _finished("report", started)
     _write_log(out, bundle, summary, market_meta, issues, ladybug_version, len(bars))
     log.info("wrote %s", report_path)
     print(f"Wrote {report_path}")
