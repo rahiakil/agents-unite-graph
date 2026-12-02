@@ -143,3 +143,22 @@ def test_batch_blob_read_streams_many_files(tmp_path, monkeypatch):
     assert len(found) == 400
     assert all(item.provisional for item in found)
     assert issues == []
+
+
+def test_parallel_blob_read_matches_serial(tmp_path, monkeypatch):
+    repo = tmp_path / "ledger"
+    repo.mkdir()
+    _run_git(repo, "init", "-b", "main")
+    for index in range(60):
+        _write_report(repo, f"P{index:03d}")
+    _run_git(repo, "add", ".")
+    _run_git(repo, "commit", "-m", "main")
+    refs = [LedgerRef("main", "main", False, None, None, None)]
+    serial = _read_reports(repo, refs, [])
+    monkeypatch.setattr(ledger, "_PARALLEL_MIN", 10)
+    monkeypatch.setattr(ledger.os, "cpu_count", lambda: 3)
+    issues: list[Issue] = []
+    parallel = _read_reports(repo, refs, issues)
+    assert issues == []
+    assert sorted(item.report_id for item in parallel) == sorted(item.report_id for item in serial)
+    assert len(parallel) == 60
