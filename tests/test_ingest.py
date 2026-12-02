@@ -1,6 +1,7 @@
 from datetime import date, timedelta
 
 import ladybug as lb
+import pandas as pd
 
 from augraph.analyze import (
     attach_forward_returns,
@@ -209,6 +210,12 @@ Demo.
     attach_forward_returns(conn, bars, issues)
     summary = build_relationships(conn, bars)
     assert summary.window
+
+    stored = conn.execute(
+        "MATCH (r:Report {ticker: 'NVDA'}) RETURN r.rationale AS rationale LIMIT 1"
+    ).get_as_df()
+    value = stored.iloc[0]["rationale"]
+    assert value in (None, "") or (isinstance(value, float) and pd.isna(value))
 
     sample = run_query(conn, "sample_ticker_sentiment.cypher")
     assert list(sample["ticker"]) == ["NVDA"]

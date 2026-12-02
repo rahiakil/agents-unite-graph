@@ -69,7 +69,6 @@ def _prepare(reports: list[ReportDoc], classifications: dict[str, Classification
         "source_ref", "source_kind", "provisional", "synthetic", "synthetic_reason",
         "pr_number", "pr_url", "cohort", "use_in_analysis",
     )}
-    _RATIONALE_LIMIT = 10_000
     about_from: list[str] = []
     about_to: list[str] = []
     onday_from: list[str] = []
@@ -108,7 +107,10 @@ def _prepare(reports: list[ReportDoc], classifications: dict[str, Classification
         report_cols["sentiment_score"].append(report.sentiment_score)
         report_cols["lexicon_score"].append(report.lexicon_score)
         report_cols["score_source"].append(report.score_source)
-        report_cols["rationale"].append(report.rationale[:_RATIONALE_LIMIT] if report.rationale else None)
+        # Leave rationale empty. Queries never read it, and 10k chars times
+        # 330k reports is what filled Ladybug until COPY segfaulted at
+        # chunk 260k on nightly runs 46927063497 and 46933677223.
+        report_cols["rationale"].append(None)
         report_cols["reported_close"].append(report.reported_close)
         report_cols["reported_prev_close"].append(report.reported_prev_close)
         report_cols["reported_change_pct"].append(report.reported_change_pct)
