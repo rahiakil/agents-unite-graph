@@ -7,6 +7,8 @@ import logging
 
 import pandas as pd
 
+from augraph.validate import sanitize_frame
+
 log = logging.getLogger("augraph.bulk")
 
 # Ladybug COPY buffers the whole open transaction. 50k Report rows still
@@ -14,9 +16,16 @@ log = logging.getLogger("augraph.bulk")
 _COPY_CHUNK = 10_000
 
 
-def copy_frame(conn, table: str, frame: pd.DataFrame | None, chunk: int = _COPY_CHUNK) -> None:
+def copy_frame(conn, table: str, frame: pd.DataFrame | None, chunk: int = _COPY_CHUNK, primary_key: str | None = None) -> None:
     if frame is None or len(frame) == 0:
         return
+    
+    # Sanitize the full frame once before chunking
+    frame = sanitize_frame(frame, table, primary_key)
+    if len(frame) == 0:
+        log.warning("copy %s: all rows were dropped during sanitization", table)
+        return
+    
     if len(frame) <= chunk:
         conn.execute(f"COPY {table} FROM $df", {"df": frame})
         return
@@ -40,9 +49,16 @@ def rollback(conn) -> None:
         return
 
 
-def load_frame(conn, query: str, frame: pd.DataFrame | None, chunk: int = 100_000) -> None:
+def load_frame(conn, query: str, frame: pd.DataFrame | None, chunk: int = 100_000, primary_key: str | None = None, table_name: str = "LOAD") -> None:
     if frame is None or len(frame) == 0:
         return
+    
+    # Sanitize the full frame once before chunking
+    frame = sanitize_frame(frame, table_name, primary_key)
+    if len(frame) == 0:
+        log.warning("load %s: all rows were dropped during sanitization", table_name)
+        return
+    
     if len(frame) <= chunk:
         conn.execute(query, {"df": frame})
         return
