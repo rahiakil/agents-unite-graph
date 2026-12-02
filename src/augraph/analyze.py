@@ -9,13 +9,18 @@ forecast target.
 
 from __future__ import annotations
 
+import logging
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date
 
 import numpy as np
+import pandas as pd
 
+from augraph.bulk import copy_frame, load_frame, rollback as _rollback
 from augraph.models import Bar, Issue
+
+log = logging.getLogger("augraph.analyze")
 
 MIN_OBS = 30
 WINDOW = 60
@@ -84,60 +89,100 @@ def load_prices(conn, bars: list[Bar], ledger_symbols: set[str], names: dict[str
     for bar in bars:
         grouped[bar.symbol].append(bar)
     names = names or {}
+    log.info("loading %s price bars for %s symbols", len(bars), len(grouped))
     conn.execute("BEGIN TRANSACTION")
     try:
+        ticker_symbol: list[str] = []
+        ticker_asset: list[str] = []
+        ticker_ledger: list[bool] = []
+        ticker_name: list[str | None] = []
+        bench: list[str] = []
+        days: set[date] = set()
+        traded_from: list[str] = []
+        traded_to: list[date] = []
+        traded_open: list[float | None] = []
+        traded_high: list[float | None] = []
+        traded_low: list[float | None] = []
+        traded_close: list[float | None] = []
+        traded_adj: list[float | None] = []
+        traded_volume: list[int | None] = []
+        traded_source: list[str] = []
         for symbol, rows in grouped.items():
             in_ledger = symbol in ledger_symbols
             asset = "benchmark" if symbol in BENCHMARKS and not in_ledger else "equity"
-            conn.execute(
-                """
-                MERGE (t:Ticker {symbol: $symbol})
-                ON CREATE SET t.asset_type = $asset_type, t.in_ledger = $in_ledger, t.name = $name
-                """,
-                {
-                    "symbol": symbol,
-                    "asset_type": asset,
-                    "in_ledger": in_ledger,
-                    "name": names.get(symbol),
-                },
-            )
+            ticker_symbol.append(symbol)
+            ticker_asset.append(asset)
+            ticker_ledger.append(in_ledger)
+            ticker_name.append(names.get(symbol))
             if symbol in BENCHMARKS and not in_ledger:
-                conn.execute(
-                    "MATCH (t:Ticker {symbol: $symbol}) SET t.asset_type = 'benchmark'",
-                    {"symbol": symbol},
-                )
+                bench.append(symbol)
             for bar in rows:
-                conn.execute("MERGE (d:Day {session_date: $d})", {"d": bar.session_date})
-                conn.execute(
-                    """
-                    MATCH (t:Ticker {symbol: $symbol}), (d:Day {session_date: $d})
-                    CREATE (t)-[:TRADED {
-                        open: $open, high: $high, low: $low, close: $close,
-                        adj_close: $adj_close, volume: $volume, source: $source
-                    }]->(d)
-                    """,
-                    {
-                        "symbol": symbol,
-                        "d": bar.session_date,
-                        "open": bar.open,
-                        "high": bar.high,
-                        "low": bar.low,
-                        "close": bar.close,
-                        "adj_close": bar.adj_close,
-                        "volume": bar.volume,
-                        "source": bar.source,
-                    },
-                )
+                days.add(bar.session_date)
+                traded_from.append(symbol)
+                traded_to.append(bar.session_date)
+                traded_open.append(bar.open)
+                traded_high.append(bar.high)
+                traded_low.append(bar.low)
+                traded_close.append(bar.close)
+                traded_adj.append(bar.adj_close)
+                traded_volume.append(bar.volume)
+                traded_source.append(bar.source)
+        load_frame(
+            conn,
+            """
+            LOAD FROM $df
+            MERGE (t:Ticker {symbol: symbol})
+            ON CREATE SET t.asset_type = asset_type, t.in_ledger = in_ledger, t.name = name
+            """,
+            pd.DataFrame({
+                "symbol": ticker_symbol,
+                "asset_type": ticker_asset,
+                "in_ledger": ticker_ledger,
+                "name": ticker_name,
+            }),
+        )
+        if bench:
+            load_frame(
+                conn,
+                """
+                LOAD FROM $df
+                MATCH (t:Ticker {symbol: symbol})
+                SET t.asset_type = 'benchmark'
+                """,
+                pd.DataFrame({"symbol": bench}),
+            )
+        load_frame(
+            conn,
+            """
+            LOAD FROM $df
+            MERGE (d:Day {session_date: session_date})
+            """,
+            pd.DataFrame({"session_date": sorted(days)}),
+        )
+        copy_frame(
+            conn,
+            "TRADED",
+            pd.DataFrame({
+                "from": traded_from,
+                "to": traded_to,
+                "open": traded_open,
+                "high": traded_high,
+                "low": traded_low,
+                "close": traded_close,
+                "adj_close": traded_adj,
+                "volume": traded_volume,
+                "source": traded_source,
+            }),
+        )
         conn.execute("COMMIT")
     except Exception:
-        conn.execute("ROLLBACK")
+        _rollback(conn)
         raise
+    log.info("loaded price bars")
 
 
 def attach_forward_returns(conn, bars: list[Bar], issues: list[Issue]) -> None:
-    grouped: dict[str, list[Bar]] = defaultdict(list)
-    for bar in bars:
-        grouped[bar.symbol].append(bar)
+    views = _symbol_views(bars)
     frame = _query_frame(
         conn,
         """
@@ -150,55 +195,112 @@ def attach_forward_returns(conn, bars: list[Bar], issues: list[Issue]) -> None:
     )
     if frame is None or frame.empty:
         return
+    log.info("attaching forward returns on %s sentiment rows", len(frame))
+    report_ids: list[str] = []
+    session_values: list[float | None] = []
+    fwd1_values: list[float | None] = []
+    fwd5_values: list[float | None] = []
+    fwd1_dates: list[date | None] = []
+    fwd5_dates: list[date | None] = []
+    for row in frame.itertuples(index=False):
+        symbol = row.symbol
+        session = _as_date(row.day)
+        view = views.get(symbol)
+        sess = view["session"].get(session) if view and session else None
+        fwd1 = _forward_view(view, session, 1) if view and session else None
+        fwd5 = _forward_view(view, session, 5) if view and session else None
+        if not _is_true(getattr(row, "synthetic", False)):
+            _note_close_mismatch(view, symbol, session, row.reported_close, issues)
+        if _is_true(getattr(row, "use_in_analysis", False)) and session is not None:
+            sessions = view["sessions"] if view else set()
+            if session not in sessions:
+                issues.append(
+                    Issue(
+                        "no_session_bar",
+                        f"{symbol} {session.isoformat()}",
+                        "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+                        view["source"] if view else "market",
+                    )
+                )
+        report_ids.append(row.report_id)
+        session_values.append(sess)
+        fwd1_values.append(None if fwd1 is None else fwd1[0])
+        fwd5_values.append(None if fwd5 is None else fwd5[0])
+        fwd1_dates.append(None if fwd1 is None else fwd1[1])
+        fwd5_dates.append(None if fwd5 is None else fwd5[1])
     conn.execute("BEGIN TRANSACTION")
     try:
-        for row in frame.itertuples(index=False):
-            symbol = row.symbol
-            session = _as_date(row.day)
-            symbol_bars = grouped.get(symbol, [])
-            sess = session_return(symbol_bars, session) if session else None
-            fwd1 = forward_from(symbol_bars, session, 1) if session else None
-            fwd5 = forward_from(symbol_bars, session, 5) if session else None
-            if not _is_true(getattr(row, "synthetic", False)):
-                _note_close_mismatch(symbol_bars, symbol, session, row.reported_close, issues)
-            if _is_true(getattr(row, "use_in_analysis", False)) and session is not None:
-                sessions = {bar.session_date for bar in symbol_bars}
-                if session not in sessions:
-                    issues.append(
-                        Issue(
-                            "no_session_bar",
-                            f"{symbol} {session.isoformat()}",
-                            "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-                            symbol_bars[0].source if symbol_bars else "market",
-                        )
-                    )
-            conn.execute(
-                """
-                MATCH (c:Contributor)-[s:HAS_SENTIMENT]->(t:Ticker)
-                WHERE s.report_id = $report_id
-                SET s.session_return = $session_return,
-                    s.fwd_1d = $fwd_1d,
-                    s.fwd_5d = $fwd_5d,
-                    s.fwd_1d_date = $fwd_1d_date,
-                    s.fwd_5d_date = $fwd_5d_date
-                """,
-                {
-                    "report_id": row.report_id,
-                    "session_return": sess,
-                    "fwd_1d": None if fwd1 is None else fwd1[0],
-                    "fwd_5d": None if fwd5 is None else fwd5[0],
-                    "fwd_1d_date": None if fwd1 is None else fwd1[1],
-                    "fwd_5d_date": None if fwd5 is None else fwd5[1],
-                },
-            )
+        # Report.report_id is the primary key. Updating HAS_SENTIMENT by a
+        # property scans every edge once per row and does not finish at this size.
+        load_frame(
+            conn,
+            """
+            LOAD FROM $df
+            MATCH (r:Report {report_id: report_id})
+            SET r.session_return = session_return,
+                r.fwd_1d = fwd_1d,
+                r.fwd_5d = fwd_5d,
+                r.fwd_1d_date = CAST(fwd_1d_date AS DATE),
+                r.fwd_5d_date = CAST(fwd_5d_date AS DATE)
+            """,
+            pd.DataFrame({
+                "report_id": report_ids,
+                "session_return": pd.Series(session_values, dtype="float64"),
+                "fwd_1d": pd.Series(fwd1_values, dtype="float64"),
+                "fwd_5d": pd.Series(fwd5_values, dtype="float64"),
+                "fwd_1d_date": [None if day is None else day.isoformat() for day in fwd1_dates],
+                "fwd_5d_date": [None if day is None else day.isoformat() for day in fwd5_dates],
+            }),
+        )
         conn.execute("COMMIT")
     except Exception:
-        conn.execute("ROLLBACK")
+        _rollback(conn)
         raise
+    log.info("attached forward returns")
 
 
-def _note_close_mismatch(bars: list[Bar], symbol: str, session: date | None, reported, issues: list[Issue]) -> None:
-    if session is None or reported is None:
+def _symbol_views(bars: list[Bar]) -> dict[str, dict]:
+    grouped: dict[str, list[Bar]] = defaultdict(list)
+    for bar in bars:
+        grouped[bar.symbol].append(bar)
+    views: dict[str, dict] = {}
+    for symbol, rows in grouped.items():
+        ordered = sorted(rows, key=lambda bar: bar.session_date)
+        priced = [bar for bar in ordered if bar_price(bar) is not None]
+        closes: dict[date, float] = {}
+        for bar in ordered:
+            if bar.session_date not in closes and bar.close not in (None, 0):
+                closes[bar.session_date] = float(bar.close)
+        views[symbol] = {
+            "index": {bar.session_date: pos for pos, bar in enumerate(priced)},
+            "priced": priced,
+            "closes": closes,
+            "session": return_on(ordered),
+            "sessions": {bar.session_date for bar in ordered},
+            "source": ordered[0].source if ordered else "market",
+        }
+    return views
+
+
+def _forward_view(view: dict | None, session: date | None, horizon: int) -> tuple[float, date] | None:
+    if view is None or session is None:
+        return None
+    start_at = view["index"].get(session)
+    if start_at is None:
+        return None
+    end_at = start_at + horizon
+    priced: list[Bar] = view["priced"]
+    if end_at >= len(priced):
+        return None
+    start_px = bar_price(priced[start_at])
+    end_px = bar_price(priced[end_at])
+    if start_px in (None, 0) or end_px is None:
+        return None
+    return end_px / start_px - 1.0, priced[end_at].session_date
+
+
+def _note_close_mismatch(view: dict | None, symbol: str, session: date | None, reported, issues: list[Issue]) -> None:
+    if view is None or session is None or reported is None:
         return
     try:
         if isinstance(reported, float) and np.isnan(reported):
@@ -206,12 +308,12 @@ def _note_close_mismatch(bars: list[Bar], symbol: str, session: date | None, rep
         raw = float(reported)
     except (TypeError, ValueError):
         return
-    market = next((bar.close for bar in bars if bar.session_date == session and bar.close not in (None, 0)), None)
+    market = view["closes"].get(session)
     if market is None:
         return
     gap = abs(raw - float(market)) / abs(float(market))
     if gap > 0.01:
-        source = bars[0].source if bars else "market"
+        source = view["source"]
         issues.append(
             Issue(
                 "close_mismatch",
@@ -256,74 +358,95 @@ def build_relationships(conn, bars: list[Bar]) -> AnalysisSummary:
         return summary
 
     data = np.array(matrix_rows, dtype=float)
-    rhos: list[float] = []
-    edges: list[tuple[str, str, float, int]] = []
-    for i, left in enumerate(usable):
-        for j in range(i + 1, len(usable)):
-            right = usable[j]
-            rho, n_obs = _pearson(data[i], data[j])
-            if rho is None:
-                continue
-            rhos.append(rho)
-            edges.append((left, right, rho, n_obs))
-    if rhos:
-        summary.median_rho = float(np.median(rhos))
+    log.info("correlating %s symbols over %s sessions", len(usable), len(window_dates))
+    rho, counts = _pairwise_corr(data)
+    upper = np.triu_indices(len(usable), k=1)
+    pair_rho = rho[upper]
+    pair_n = counts[upper]
+    keep = np.isfinite(pair_rho)
+    kept_rho = pair_rho[keep]
+    if kept_rho.size:
+        summary.median_rho = float(np.median(kept_rho))
+    left_idx = upper[0][keep]
+    right_idx = upper[1][keep]
+    edge_from: list[str] = []
+    edge_to: list[str] = []
+    edge_rho: list[float] = []
+    edge_n: list[int] = []
+    for i, j, value, n_obs in zip(left_idx, right_idx, kept_rho, pair_n[keep]):
+        left = usable[int(i)]
+        right = usable[int(j)]
+        source, target = (left, right) if left < right else (right, left)
+        edge_from.append(source)
+        edge_to.append(target)
+        edge_rho.append(float(value))
+        edge_n.append(int(n_obs))
 
     conn.execute("BEGIN TRANSACTION")
     try:
-        for left, right, rho, n_obs in edges:
-            a, b = (left, right) if left < right else (right, left)
-            signed = rho if (left, right) == (a, b) else rho
-            conn.execute(
-                """
-                MATCH (a:Ticker {symbol: $a}), (b:Ticker {symbol: $b})
-                CREATE (a)-[:CORRELATED_WITH {window: $window, rho: $rho, n: $n, method: $method}]->(b)
-                """,
-                {"a": a, "b": b, "window": window, "rho": signed, "n": n_obs, "method": CORR_METHOD},
-            )
+        log.info("writing %s correlation edges", len(edge_from))
+        copy_frame(
+            conn,
+            "CORRELATED_WITH",
+            pd.DataFrame({
+                "from": edge_from,
+                "to": edge_to,
+                "window": [window] * len(edge_from),
+                "rho": edge_rho,
+                "n": edge_n,
+                "method": [CORR_METHOD] * len(edge_from),
+            }),
+        )
         _lead_edges(conn, usable, data, window)
-        _clusters(conn, usable, data, window, summary)
+        _clusters(conn, usable, rho, window, summary)
         conn.execute("COMMIT")
     except Exception:
-        conn.execute("ROLLBACK")
+        _rollback(conn)
         raise
     return summary
 
 
 def _lead_edges(conn, symbols: list[str], data: np.ndarray, window: str) -> None:
-    for i, leader in enumerate(symbols):
-        for j, follower in enumerate(symbols):
-            if i == j:
-                continue
-            best: tuple[float, int, int] | None = None
-            for lag in LEAD_LAGS:
-                if lag >= len(data[i]):
-                    continue
-                rho, n_obs = _pearson(data[i, :-lag], data[j, lag:])
-                if rho is None or abs(rho) < LEAD_MIN_ABS:
-                    continue
-                if best is None or abs(rho) > abs(best[0]):
-                    best = (rho, lag, n_obs)
-            if best is None:
-                continue
-            conn.execute(
-                """
-                MATCH (a:Ticker {symbol: $a}), (b:Ticker {symbol: $b})
-                CREATE (a)-[:LEADS {lag: $lag, strength: $strength, n: $n, window: $window, method: $method}]->(b)
-                """,
-                {
-                    "a": leader,
-                    "b": follower,
-                    "lag": best[1],
-                    "strength": best[0],
-                    "n": best[2],
-                    "window": window,
-                    "method": "pearson_lead",
-                },
-            )
+    size = len(symbols)
+    if size < 2 or data.shape[1] == 0:
+        return
+    best_abs = np.zeros((size, size))
+    best_rho = np.zeros((size, size))
+    best_lag = np.zeros((size, size), dtype=int)
+    best_n = np.zeros((size, size), dtype=int)
+    chosen = np.zeros((size, size), dtype=bool)
+    for lag in LEAD_LAGS:
+        if lag >= data.shape[1]:
+            continue
+        rho, counts = _cross_corr(data[:, :-lag], data[:, lag:])
+        take = (counts >= MIN_OBS) & np.isfinite(rho) & (np.abs(rho) >= LEAD_MIN_ABS) & (np.abs(rho) > best_abs)
+        np.fill_diagonal(take, False)
+        best_abs = np.where(take, np.abs(rho), best_abs)
+        best_rho = np.where(take, rho, best_rho)
+        best_lag = np.where(take, lag, best_lag)
+        best_n = np.where(take, counts, best_n)
+        chosen = chosen | take
+    leaders, followers = np.nonzero(chosen)
+    if len(leaders) == 0:
+        log.info("no lead/lag edges cleared %.2f", LEAD_MIN_ABS)
+        return
+    log.info("writing %s lead/lag edges", len(leaders))
+    copy_frame(
+        conn,
+        "LEADS",
+        pd.DataFrame({
+            "from": [symbols[int(i)] for i in leaders],
+            "to": [symbols[int(j)] for j in followers],
+            "lag": [int(best_lag[i, j]) for i, j in zip(leaders, followers)],
+            "strength": [float(best_rho[i, j]) for i, j in zip(leaders, followers)],
+            "n": [int(best_n[i, j]) for i, j in zip(leaders, followers)],
+            "window": [window] * len(leaders),
+            "method": ["pearson_lead"] * len(leaders),
+        }),
+    )
 
 
-def _clusters(conn, symbols: list[str], data: np.ndarray, window: str, summary: AnalysisSummary) -> None:
+def _clusters(conn, symbols: list[str], rho: np.ndarray, window: str, summary: AnalysisSummary) -> None:
     try:
         from scipy.cluster.hierarchy import fcluster, linkage
         from scipy.spatial.distance import squareform
@@ -331,14 +454,9 @@ def _clusters(conn, symbols: list[str], data: np.ndarray, window: str, summary: 
         summary.notes.append("scipy is not installed, so cluster nodes were not written. Pairwise correlations are still in the graph.")
         return
     size = len(symbols)
-    rho = np.eye(size)
-    for i in range(size):
-        for j in range(i + 1, size):
-            value, _n = _pearson(data[i], data[j])
-            if value is None:
-                value = 0.0
-            rho[i, j] = rho[j, i] = value
-    distance = np.clip(1.0 - rho, 0.0, 2.0)
+    filled = np.where(np.isnan(rho), 0.0, rho)
+    np.fill_diagonal(filled, 1.0)
+    distance = np.clip(1.0 - filled, 0.0, 2.0)
     np.fill_diagonal(distance, 0.0)
     condensed = squareform(distance, checks=False)
     if size < 3:
@@ -351,27 +469,68 @@ def _clusters(conn, symbols: list[str], data: np.ndarray, window: str, summary: 
         counts[int(label)] = counts.get(int(label), 0) + 1
     order = sorted(counts, key=lambda label: (-counts[label], label))
     remap = {old: f"C{index:02d}" for index, old in enumerate(order, start=1)}
+    cluster_ids: list[str] = []
+    cluster_windows: list[str] = []
+    cluster_sizes: list[int] = []
     for old, cluster_id in remap.items():
-        conn.execute(
-            """
-            CREATE (c:Cluster {cluster_id: $id, window: $window, method: 'average_linkage', threshold: $threshold, size: $size})
-            """,
-            {
-                "id": f"{window}:{cluster_id}",
-                "window": window,
-                "threshold": CLUSTER_DISTANCE,
-                "size": counts[old],
-            },
-        )
+        cluster_ids.append(f"{window}:{cluster_id}")
+        cluster_windows.append(window)
+        cluster_sizes.append(counts[old])
+    copy_frame(
+        conn,
+        "Cluster",
+        pd.DataFrame({
+            "cluster_id": cluster_ids,
+            "window": cluster_windows,
+            "method": ["average_linkage"] * len(cluster_ids),
+            "threshold": [CLUSTER_DISTANCE] * len(cluster_ids),
+            "size": cluster_sizes,
+        }),
+    )
+    member_symbol: list[str] = []
+    member_cluster: list[str] = []
     for symbol, label in zip(symbols, labels):
-        cluster_id = remap[int(label)]
-        conn.execute(
-            """
-            MATCH (t:Ticker {symbol: $symbol}), (c:Cluster {cluster_id: $id})
-            CREATE (t)-[:IN_CLUSTER {window: $window}]->(c)
-            """,
-            {"symbol": symbol, "id": f"{window}:{cluster_id}", "window": window},
-        )
+        member_symbol.append(symbol)
+        member_cluster.append(f"{window}:{remap[int(label)]}")
+    copy_frame(
+        conn,
+        "IN_CLUSTER",
+        pd.DataFrame({
+            "from": member_symbol,
+            "to": member_cluster,
+            "window": [window] * len(member_symbol),
+        }),
+    )
+
+
+def _pairwise_corr(data: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Pearson r and overlapping counts for every row pair.
+
+    NaNs are dropped per pair. The diagonal of rho is 1.
+    """
+    return _cross_corr(data, data, diagonal=1.0)
+
+
+def _cross_corr(left: np.ndarray, right: np.ndarray, diagonal: float | None = None) -> tuple[np.ndarray, np.ndarray]:
+    valid_left = np.nan_to_num(left, nan=0.0)
+    valid_right = np.nan_to_num(right, nan=0.0)
+    mask_left = (~np.isnan(left)).astype(np.float64)
+    mask_right = (~np.isnan(right)).astype(np.float64)
+    counts = mask_left @ mask_right.T
+    sum_left = valid_left @ mask_right.T
+    sum_right = mask_left @ valid_right.T
+    sum_prod = valid_left @ valid_right.T
+    sum_left_sq = (valid_left * valid_left) @ mask_right.T
+    sum_right_sq = mask_left @ (valid_right * valid_right).T
+    with np.errstate(invalid="ignore", divide="ignore"):
+        numer = counts * sum_prod - sum_left * sum_right
+        den_left = counts * sum_left_sq - sum_left * sum_left
+        den_right = counts * sum_right_sq - sum_right * sum_right
+        rho = numer / np.sqrt(den_left * den_right)
+    rho = np.where((counts >= MIN_OBS) & (den_left > 0) & (den_right > 0) & np.isfinite(rho), rho, np.nan)
+    if diagonal is not None and rho.shape[0] == rho.shape[1]:
+        np.fill_diagonal(rho, diagonal)
+    return rho, counts
 
 
 def _pearson(left: np.ndarray, right: np.ndarray) -> tuple[float | None, int]:

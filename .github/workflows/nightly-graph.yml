@@ -16,6 +16,8 @@ concurrency:
 jobs:
   rebuild:
     runs-on: ubuntu-latest
+    # Stop a stuck rebuild here instead of waiting for the six hour Actions limit.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -28,6 +30,7 @@ jobs:
 
       - name: Rebuild the graph and write the report
         env:
+          PYTHONUNBUFFERED: "1"
           AGENTS_UNITE_TOKEN: ${{ secrets.AGENTS_UNITE_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m augraph run --out reports/nightly

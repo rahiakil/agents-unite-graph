@@ -5,4 +5,5 @@ RETURN a.symbol AS leader,
        l.strength AS strength,
        l.n AS n,
        l.window AS window
-ORDER BY l.strength DESC
+ORDER BY abs(l.strength) DESC
+LIMIT 15

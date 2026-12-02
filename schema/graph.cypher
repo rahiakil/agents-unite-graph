@@ -66,7 +66,12 @@ CREATE NODE TABLE Report(
     pr_number INT64,
     pr_url STRING,
     cohort STRING,
-    use_in_analysis BOOL
+    use_in_analysis BOOL,
+    session_return DOUBLE,
+    fwd_1d DOUBLE,
+    fwd_5d DOUBLE,
+    fwd_1d_date DATE,
+    fwd_5d_date DATE
 );
 
 CREATE NODE TABLE Cluster(
@@ -103,12 +108,7 @@ CREATE REL TABLE HAS_SENTIMENT(
     use_in_analysis BOOL,
     source_kind STRING,
     source_ref STRING,
-    cohort STRING,
-    session_return DOUBLE,
-    fwd_1d DOUBLE,
-    fwd_5d DOUBLE,
-    fwd_1d_date DATE,
-    fwd_5d_date DATE
+    cohort STRING
 );
 CREATE REL TABLE MENTIONED_IN(
     FROM Ticker TO Source,

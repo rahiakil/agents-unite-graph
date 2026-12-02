@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import logging
 import math
+import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -13,6 +15,8 @@ from augraph.analyze import AnalysisSummary
 from augraph.cypher import query_text, run_query
 from augraph.models import Issue, LedgerBundle
 from augraph.themes import RULES
+
+log = logging.getLogger("augraph.report")
 
 REPORT_QUERIES = [
     "coverage.cypher",
@@ -53,11 +57,19 @@ def write_report(
             frames[key] = pd.DataFrame()
             errors.append(f"{name}: skipped because the batch focus day is empty.")
             continue
+        started = time.perf_counter()
+        log.info("query %s", name)
         try:
-            frames[key] = run_query(conn, name, params)
+            if name == "correlations.cypher" and len(summary.symbols) > 140:
+                frames[key] = _correlation_extremes(conn)
+            elif name == "theme_propagation.cypher":
+                frames[key] = propagation_table(run_query(conn, name, params))
+            else:
+                frames[key] = run_query(conn, name, params)
         except Exception as exc:
             frames[key] = None
             errors.append(f"{name}: {exc.__class__.__name__}: {exc}")
+        log.info("query %s finished in %.1fs", name, time.perf_counter() - started)
 
     chart_notes = _charts(frames, summary, charts)
     body = _markdown(
@@ -310,16 +322,158 @@ def _section_themes(by_sector, propagation, focus) -> list[str]:
         lines.append("No cross-sector, cross-session theme pairs are in the graph yet. One session cannot show a theme moving from one sector to another on a later day.")
         lines.append("")
     else:
-        grouped = (
-            propagation.groupby(["from_sector", "to_sector", "theme", "first_day", "later_day"], dropna=False)
-            .size()
-            .reset_index(name="ticker_pairs")
-            .sort_values("ticker_pairs", ascending=False)
-            .head(20)
-        )
+        grouped = propagation if "ticker_pairs" in propagation.columns else propagation_table(propagation)
         lines.append(_frame_table(grouped))
         lines.append("")
     return lines
+
+
+def propagation_table(frame: pd.DataFrame | None, limit: int = 20) -> pd.DataFrame:
+    """Top cross-sector theme moves, counted from per-ticker exposures.
+
+    A ticker-day product is the same count the pairwise join would return
+    when each ticker has one exposure for that theme and session.
+    """
+    columns = ["from_sector", "to_sector", "theme", "first_day", "later_day", "ticker_pairs"]
+    if frame is None or frame.empty:
+        return pd.DataFrame(columns=columns)
+    if {"from_sector", "to_sector", "theme", "first_day", "later_day"} <= set(frame.columns):
+        if "ticker_pairs" in frame.columns:
+            ranked = frame.sort_values(
+                ["ticker_pairs", "from_sector", "to_sector", "theme", "first_day", "later_day"],
+                ascending=[False, True, True, True, True, True],
+            )
+            return ranked.head(limit).reset_index(drop=True)
+        grouped = (
+            frame.groupby(["from_sector", "to_sector", "theme", "first_day", "later_day"], dropna=False)
+            .size()
+            .reset_index(name="ticker_pairs")
+        )
+        return propagation_table(grouped, limit=limit)
+
+    import numpy as np
+
+    work = frame.copy()
+    work["day"] = work["day"].map(_plain_date)
+    counts = (
+        work.groupby(["theme", "sector", "day"], dropna=False)["ticker"]
+        .nunique()
+        .reset_index(name="n")
+    )
+    best: list[tuple] = []
+    for theme, group in counts.groupby("theme", sort=False):
+        sectors = group["sector"].astype(str).to_numpy()
+        days = group["day"].to_numpy()
+        weights = group["n"].to_numpy(dtype=np.int64)
+        ordinals = np.array([day.toordinal() if isinstance(day, date) else -1 for day in days], dtype=np.int64)
+        best.extend(_top_theme_pairs(str(theme), sectors, days, ordinals, weights, limit))
+    best.sort(key=lambda row: (-row[0], row[1], row[2], row[3], str(row[4]), str(row[5])))
+    chosen = best[:limit]
+    return pd.DataFrame(
+        [
+            {
+                "from_sector": row[1],
+                "to_sector": row[2],
+                "theme": row[3],
+                "first_day": row[4],
+                "later_day": row[5],
+                "ticker_pairs": row[0],
+            }
+            for row in chosen
+        ],
+        columns=columns,
+    )
+
+
+def _top_theme_pairs(theme: str, sectors, days, ordinals, weights, limit: int) -> list[tuple]:
+    import numpy as np
+
+    size = len(weights)
+    if size < 2:
+        return []
+    found: list[tuple] = []
+    # Outer products of a few thousand sector-days fit in memory. Larger
+    # themes are scanned in row blocks so the pair matrix is not retained.
+    block = 512 if size > 4000 else size
+    for start in range(0, size, block):
+        end = min(start + block, size)
+        left_w = weights[start:end]
+        left_ord = ordinals[start:end]
+        left_sec = sectors[start:end]
+        prod = left_w[:, None] * weights[None, :]
+        later = ordinals[None, :] > left_ord[:, None]
+        different = sectors[None, :] != left_sec[:, None]
+        mask = later & different & (prod > 0)
+        if not mask.any():
+            continue
+        masked = np.where(mask, prod, 0)
+        flat = masked.ravel()
+        k = min(limit, int(mask.sum()))
+        if k == 0:
+            continue
+        positions = np.argpartition(flat, -k)[-k:]
+        width = size
+        for pos in positions:
+            value = int(flat[int(pos)])
+            if value <= 0:
+                continue
+            left, right = divmod(int(pos), width)
+            found.append((
+                value,
+                str(left_sec[left]),
+                str(sectors[right]),
+                theme,
+                days[start + left],
+                days[right],
+            ))
+    found.sort(key=lambda row: (-row[0], row[1], row[2], str(row[4]), str(row[5])))
+    return found[:limit]
+
+
+def _plain_date(value):
+    if value is None or (isinstance(value, float) and math.isnan(value)):
+        return None
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    if hasattr(value, "to_pydatetime"):
+        return value.to_pydatetime().date()
+    if hasattr(value, "date"):
+        try:
+            return value.date()
+        except Exception:
+            return value
+    return value
+
+
+def _correlation_extremes(conn) -> pd.DataFrame:
+    """Highest and lowest pairs, without pulling every pair into the report."""
+    columns = "a.symbol AS left_symbol, b.symbol AS right_symbol, c.rho AS rho, c.n AS n, c.window AS window, c.method AS method"
+    top = conn.execute(
+        f"""
+        MATCH (a:Ticker)-[c:CORRELATED_WITH]->(b:Ticker)
+        RETURN {columns}
+        ORDER BY c.rho DESC
+        LIMIT 15
+        """
+    ).get_as_df()
+    bottom = conn.execute(
+        f"""
+        MATCH (a:Ticker)-[c:CORRELATED_WITH]->(b:Ticker)
+        RETURN {columns}
+        ORDER BY c.rho ASC
+        LIMIT 10
+        """
+    ).get_as_df()
+    if bottom is None or bottom.empty:
+        frame = top if top is not None else pd.DataFrame()
+    elif top is None or top.empty:
+        frame = bottom.iloc[::-1].reset_index(drop=True)
+    else:
+        frame = pd.concat([top, bottom.iloc[::-1]], ignore_index=True)
+    frame.attrs["complete"] = False
+    return frame
 
 
 def _section_comentions(frame) -> list[str]:
@@ -427,7 +581,12 @@ def _section_forward(forward, reliability, main_reports) -> list[str]:
         lines.append("No usable main-branch sentiment rows.")
         lines.append("")
     else:
-        lines.append(_frame_table(main_reports, formats={
+        show = main_reports
+        if len(show) > 40:
+            lines.append(f"{len(show)} usable main-branch sentiment rows. The first 40 are below. The rest stay in the graph.")
+            lines.append("")
+            show = show.head(40)
+        lines.append(_frame_table(show, formats={
             "score": "score", "session_return": "pct", "fwd_1d": "pct", "fwd_5d": "pct",
         }))
         lines.append("")
@@ -536,7 +695,8 @@ def _charts(frames, summary: AnalysisSummary, charts: Path) -> list[str]:
     corr = frames.get("correlations")
     if corr is not None and not corr.empty:
         symbols = sorted(set(corr["left_symbol"]).union(set(corr["right_symbol"])))
-        if len(symbols) <= 140:
+        complete = bool(corr.attrs.get("complete", True))
+        if complete and len(symbols) <= 140:
             index = {symbol: i for i, symbol in enumerate(symbols)}
             import numpy as np
 

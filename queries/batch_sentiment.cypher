@@ -1,4 +1,5 @@
 MATCH (c:Contributor)-[s:HAS_SENTIMENT]->(t:Ticker)
+MATCH (r:Report {report_id: s.report_id})
 WHERE s.day = $day AND s.use_in_analysis = true
 OPTIONAL MATCH (t)-[:IN_SECTOR]->(sec:Sector)
 RETURN t.symbol AS ticker,
@@ -10,8 +11,8 @@ RETURN t.symbol AS ticker,
        s.provisional AS provisional,
        s.source_kind AS source_kind,
        s.source_ref AS source_ref,
-       s.session_return AS session_return,
-       s.fwd_1d AS fwd_1d,
-       s.fwd_5d AS fwd_5d,
+       r.session_return AS session_return,
+       r.fwd_1d AS fwd_1d,
+       r.fwd_5d AS fwd_5d,
        s.cohort AS cohort
 ORDER BY s.score
