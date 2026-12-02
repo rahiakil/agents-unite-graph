@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import logging
 
 import pandas as pd
@@ -9,7 +10,7 @@ import pandas as pd
 log = logging.getLogger("augraph.bulk")
 
 
-def copy_frame(conn, table: str, frame: pd.DataFrame | None, chunk: int = 50_000) -> None:
+def copy_frame(conn, table: str, frame: pd.DataFrame | None, chunk: int = 25_000) -> None:
     if frame is None or len(frame) == 0:
         return
     if len(frame) <= chunk:
@@ -20,6 +21,7 @@ def copy_frame(conn, table: str, frame: pd.DataFrame | None, chunk: int = 50_000
         end = min(start + chunk, total)
         log.info("copy %s %s chunk %s-%s/%s", len(frame.iloc[start:end]), table, start, end, total)
         conn.execute(f"COPY {table} FROM $df", {"df": frame.iloc[start:end]})
+        gc.collect()
 
 
 def rollback(conn) -> None:
