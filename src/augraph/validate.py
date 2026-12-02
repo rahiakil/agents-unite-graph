@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
-from datetime import date, datetime
+from datetime import date
 
 import numpy as np
 import pandas as pd
@@ -22,20 +22,20 @@ MAX_STRING_LENGTH = 100_000
 def sanitize_frame(frame: pd.DataFrame, table_name: str, primary_key: str | None = None) -> pd.DataFrame:
     """
     Sanitize a dataframe before COPY to Ladybug.
-    
+
     Returns a cleaned copy of the frame with:
-    - NaN and inf replaced with None in numeric columns
-    - Invalid dates replaced with None or clamped to valid range
-    - Invalid UTF-8 and lone surrogates removed from strings
+    - inf replaced with missing in float columns (NaN is counted, kept missing)
+    - Invalid UTF-8, lone surrogates and NUL removed from strings
     - Overly long strings truncated
     - Null primary keys dropped
     - Duplicate primary keys dropped (keeping first occurrence)
-    
-    Logs counts of what was fixed or dropped.
+
+    Column-wise and vectorized: the earlier per-cell loop cost about 1 second
+    per 10k rows, which was minutes on the 2.6M row MENTIONED_IN table.
     """
     if frame is None or len(frame) == 0:
         return frame
-    
+
     original_count = len(frame)
     result = frame.copy()
     fixes = {
@@ -46,93 +46,58 @@ def sanitize_frame(frame: pd.DataFrame, table_name: str, primary_key: str | None
         "null_primary_key": 0,
         "duplicate_primary_key": 0,
     }
-    
-    # 1. Replace NaN and inf in numeric columns
+
     for col in result.columns:
-        dtype = result[col].dtype
+        series = result[col]
+        dtype = series.dtype
+        if pd.api.types.is_bool_dtype(dtype):
+            continue
         if pd.api.types.is_float_dtype(dtype):
-            mask = result[col].isna() | np.isinf(result[col])
-            count = mask.sum()
-            if count > 0:
-                result.loc[mask, col] = None
+            values = series.to_numpy(dtype="float64", copy=True)
+            bad = ~np.isfinite(values)
+            count = int(bad.sum())
+            if count:
+                values[bad] = np.nan
+                result[col] = values
                 fixes["nan_or_inf"] += count
         elif pd.api.types.is_integer_dtype(dtype):
-            # For integer columns, check for NA values (they become float)
-            # In pandas nullable integer columns, pd.NA is used
-            if result[col].isna().any():
-                count = result[col].isna().sum()
-                fixes["nan_or_inf"] += count
-                # Already None/NA, no need to set
-    
-    # 2. Validate and fix date columns
-    for col in result.columns:
-        if pd.api.types.is_datetime64_any_dtype(result[col].dtype):
-            # Convert to date objects and check range
-            original = result[col].copy()
-            # Replace out-of-range dates with None
-            mask = pd.notna(result[col])
-            for idx in result.index[mask]:
-                val = result.at[idx, col]
-                if pd.isna(val):
+            count = int(series.isna().sum())
+            fixes["nan_or_inf"] += count
+        elif pd.api.types.is_datetime64_any_dtype(dtype):
+            # datetime64 values always fall inside Ladybug's DATE range.
+            continue
+        elif pd.api.types.is_string_dtype(dtype) or pd.api.types.is_object_dtype(dtype):
+            values = series.to_numpy(dtype=object, copy=True)
+            changed = False
+            for i, val in enumerate(values):
+                if val.__class__ is not str:
                     continue
-                try:
-                    if isinstance(val, (datetime, pd.Timestamp)):
-                        d = val.date() if hasattr(val, 'date') else val.to_pydatetime().date()
-                    elif isinstance(val, date):
-                        d = val
-                    else:
-                        # Try to parse
-                        d = pd.to_datetime(val).date()
-                    
-                    if d < MIN_DATE or d > MAX_DATE:
-                        result.at[idx, col] = None
-                        fixes["invalid_dates"] += 1
-                except Exception:
-                    result.at[idx, col] = None
-                    fixes["invalid_dates"] += 1
-    
-    # 3. Clean string columns: remove invalid UTF-8, lone surrogates, and truncate
-    for col in result.columns:
-        dtype = result[col].dtype
-        if pd.api.types.is_string_dtype(dtype) or pd.api.types.is_object_dtype(dtype):
-            for idx in result.index:
-                val = result.at[idx, col]
-                if val is None or pd.isna(val):
+                if not _needs_cleaning(val) and len(val) <= MAX_STRING_LENGTH:
                     continue
-                if not isinstance(val, str):
-                    # Convert to string
-                    val = str(val)
-                
-                # Remove invalid UTF-8 and lone surrogates
                 cleaned = _clean_string(val)
                 if cleaned != val:
                     fixes["invalid_utf8"] += 1
-                    val = cleaned
-                
-                # Truncate if too long
-                if len(val) > MAX_STRING_LENGTH:
-                    val = val[:MAX_STRING_LENGTH]
+                if len(cleaned) > MAX_STRING_LENGTH:
+                    cleaned = cleaned[:MAX_STRING_LENGTH]
                     fixes["truncated_strings"] += 1
-                
-                result.at[idx, col] = val
-    
-    # 4. Drop rows with null primary key
+                values[i] = cleaned
+                changed = True
+            if changed:
+                result[col] = pd.Series(values, index=result.index, dtype=object)
+
     if primary_key and primary_key in result.columns:
-        null_mask = result[primary_key].isna() | (result[primary_key] == "") | (result[primary_key] == None)
-        null_count = null_mask.sum()
-        if null_count > 0:
+        key = result[primary_key]
+        null_mask = key.isna() | (key.astype(object) == "")
+        null_count = int(null_mask.sum())
+        if null_count:
             result = result[~null_mask].copy()
             fixes["null_primary_key"] = null_count
-    
-    # 5. Drop duplicate primary keys (keep first)
-    if primary_key and primary_key in result.columns:
-        dup_mask = result.duplicated(subset=[primary_key], keep='first')
-        dup_count = dup_mask.sum()
-        if dup_count > 0:
+        dup_mask = result.duplicated(subset=[primary_key], keep="first")
+        dup_count = int(dup_mask.sum())
+        if dup_count:
             result = result[~dup_mask].copy()
             fixes["duplicate_primary_key"] = dup_count
-    
-    # Log summary
+
     total_issues = sum(fixes.values())
     if total_issues > 0:
         log.warning(
@@ -142,8 +107,17 @@ def sanitize_frame(frame: pd.DataFrame, table_name: str, primary_key: str | None
             fixes["nan_or_inf"], fixes["invalid_dates"], fixes["invalid_utf8"],
             fixes["truncated_strings"], fixes["null_primary_key"], fixes["duplicate_primary_key"]
         )
-    
+
     return result
+
+
+_SURROGATE = re.compile(r"[\ud800-\udfff]")
+
+
+def _needs_cleaning(s: str) -> bool:
+    if s.isascii():
+        return "\x00" in s
+    return "\x00" in s or _SURROGATE.search(s) is not None
 
 
 def _clean_string(s: str) -> str:

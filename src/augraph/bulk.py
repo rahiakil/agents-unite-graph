@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gc
 import logging
+import time
 
 import pandas as pd
 
@@ -11,9 +12,12 @@ from augraph.validate import sanitize_frame
 
 log = logging.getLogger("augraph.bulk")
 
-# Ladybug COPY buffers the whole open transaction. 50k Report rows still
-# segfaulted at 300k ledger size, so each chunk is committed before the next.
-_COPY_CHUNK = 10_000
+# One COPY per table. Every COPY into a relationship table that already holds
+# rows gets slower as the table grows: 2.6M MENTIONED_IN rows in 10k chunks
+# took 28.6 minutes on the runner (run 46950013327), while a single COPY takes
+# about 5 seconds. The old chunking was a workaround for the segfault that
+# ladybug_frame fixes (pandas 3 text columns typed as DOUBLE).
+_COPY_CHUNK: int | None = None
 
 
 def _drop_bad_primary_keys(frame: pd.DataFrame, primary_key: str | None) -> pd.DataFrame:
@@ -52,7 +56,7 @@ def ladybug_frame(frame: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def copy_frame(conn, table: str, frame: pd.DataFrame | None, chunk: int = _COPY_CHUNK, primary_key: str | None = None) -> None:
+def copy_frame(conn, table: str, frame: pd.DataFrame | None, chunk: int | None = _COPY_CHUNK, primary_key: str | None = None) -> None:
     if frame is None or len(frame) == 0:
         return
     frame = _drop_bad_primary_keys(frame, primary_key)
@@ -60,27 +64,27 @@ def copy_frame(conn, table: str, frame: pd.DataFrame | None, chunk: int = _COPY_
         log.warning("copy %s: all rows were dropped during sanitization", table)
         return
     total = len(frame)
-    # Sanitize each chunk. A full-frame copy of 300k Report rows with long
-    # text columns doubled RAM and still left Ladybug to hold the growing
-    # table. Nightly run 46933677223 segfaulted at chunk 260000-270000
-    # after that full-frame sanitizer finished.
+    step = total if not chunk or chunk >= total else chunk
+    started = time.perf_counter()
+    log.info("copy %s start: %s rows", table, total)
     copied = 0
-    for start in range(0, total, chunk):
-        end = min(start + chunk, total)
+    for start in range(0, total, step):
+        end = min(start + step, total)
         piece = ladybug_frame(sanitize_frame(frame.iloc[start:end], table, primary_key))
         if len(piece) == 0:
             continue
-        if total > chunk:
+        if step < total:
             log.info("copy %s %s chunk %s-%s/%s", len(piece), table, start, end, total)
         conn.execute(f"COPY {table} FROM $df", {"df": piece})
         copied += len(piece)
         del piece
-        if total > chunk:
+        if step < total:
             conn.execute("COMMIT")
             conn.execute("BEGIN TRANSACTION")
             gc.collect()
     if copied == 0:
         log.warning("copy %s: all rows were dropped during sanitization", table)
+    log.info("copy %s done: %s rows in %.1fs", table, copied, time.perf_counter() - started)
 
 
 def rollback(conn) -> None:
@@ -99,6 +103,8 @@ def load_frame(conn, query: str, frame: pd.DataFrame | None, chunk: int = 100_00
         log.warning("load %s: all rows were dropped during sanitization", table_name)
         return
     total = len(frame)
+    started = time.perf_counter()
+    log.info("load %s start: %s rows", table_name, total)
     loaded = 0
     for start in range(0, total, chunk):
         piece = ladybug_frame(sanitize_frame(frame.iloc[start : start + chunk], table_name, primary_key))
@@ -111,3 +117,4 @@ def load_frame(conn, query: str, frame: pd.DataFrame | None, chunk: int = 100_00
             gc.collect()
     if loaded == 0:
         log.warning("load %s: all rows were dropped during sanitization", table_name)
+    log.info("load %s done: %s rows in %.1fs", table_name, loaded, time.perf_counter() - started)
