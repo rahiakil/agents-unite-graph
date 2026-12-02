@@ -7,6 +7,7 @@ import logging
 from collections import defaultdict
 from datetime import date
 
+import numpy as np
 import pandas as pd
 
 from augraph.bulk import copy_frame, load_frame, rollback
@@ -215,20 +216,24 @@ def _prepare(reports: list[ReportDoc], classifications: dict[str, Classification
                 url_day.append(day)
                 url_detail.append(url[:180])
 
+    # Sanitize the reports frame before returning
+    report_frame = _frame({
+        **report_cols,
+        "session_return": [None] * len(report_cols["report_id"]),
+        "fwd_1d": [None] * len(report_cols["report_id"]),
+        "fwd_5d": [None] * len(report_cols["report_id"]),
+        "fwd_1d_date": [None] * len(report_cols["report_id"]),
+        "fwd_5d_date": [None] * len(report_cols["report_id"]),
+    })
+    report_frame = _sanitize_report_frame(report_frame)
+    
     return {
         "classifications": classifications,
         "days": sorted(days),
         "contributors": sorted(contributors),
         "report_symbols": report_symbols,
         "extra_symbols": extra_symbols,
-        "reports": _frame({
-            **report_cols,
-            "session_return": [None] * len(report_cols["report_id"]),
-            "fwd_1d": [None] * len(report_cols["report_id"]),
-            "fwd_5d": [None] * len(report_cols["report_id"]),
-            "fwd_1d_date": [None] * len(report_cols["report_id"]),
-            "fwd_5d_date": [None] * len(report_cols["report_id"]),
-        }),
+        "reports": report_frame,
         "about": _frame({"from": about_from, "to": about_to}),
         "on_day": _frame({"from": onday_from, "to": onday_day}),
         "wrote": _frame({"from": wrote_user, "to": wrote_report}),
@@ -420,6 +425,32 @@ def _copy_rels(conn, table: str, frame: pd.DataFrame) -> None:
         return
     log.info("copy %s %s", len(frame), table)
     copy_frame(conn, table, frame)
+
+
+def _sanitize_report_frame(frame: pd.DataFrame) -> pd.DataFrame:
+    """Clean and validate Report rows before COPY."""
+    if len(frame) == 0:
+        return frame
+    
+    # Replace inf in numeric columns with NaN (LadybugDB handles NaN better than inf)
+    numeric_cols = frame.select_dtypes(include=[np.number]).columns
+    for col in numeric_cols:
+        frame[col] = frame[col].replace([np.inf, -np.inf], np.nan)
+    
+    # Deduplicate report_id (keep first occurrence)
+    if "report_id" in frame.columns:
+        dupes = frame["report_id"].duplicated()
+        if dupes.any():
+            dupe_count = dupes.sum()
+            log.warning("removed %s duplicate report_id rows (kept first occurrence)", dupe_count)
+            frame = frame[~dupes].copy()
+    
+    # Sanitize string columns - replace empty strings with None, truncate very long strings
+    for col in frame.columns:
+        if frame[col].dtype == object:
+            frame[col] = frame[col].apply(lambda x: None if pd.isna(x) or x == "" else str(x)[:100000])
+    
+    return frame
 
 
 def _frame(columns: dict[str, list]) -> pd.DataFrame:

@@ -142,6 +142,80 @@ def test_chunked_copy_loads_large_tables(tmp_path):
     assert int(result.iloc[0]["n"]) == rows
 
 
+def test_sanitize_handles_bad_report_data(tmp_path):
+    import ladybug as lb
+    import numpy as np
+
+    from augraph.bulk import copy_frame
+    from augraph.graph import _sanitize_report_frame
+    from augraph.schema import apply_schema
+
+    import pandas as pd
+
+    # Create a frame with problematic data
+    frame = pd.DataFrame({
+        "report_id": ["r001", "r002", "r002", "r003", "r004"],  # r002 is duplicate
+        "path": ["a.md", "b.md", "b.md", "c.md", "d.md"],
+        "ticker": ["AAA", "BBB", "BBB", "CCC", "DDD"],
+        "session_date": [date(2026, 11, 20)] * 5,
+        "username": ["alice"] * 5,
+        "sentiment_score": [0.5, np.nan, 0.3, np.inf, -np.inf],  # NaN and inf
+        "lexicon_score": [0.3] * 5,
+        "score_source": ["test"] * 5,
+        "rationale": ["OK", None, "", "Also OK", "Fine"] * 1,
+        "reported_close": [100.0, 101.0, 102.0, np.nan, 104.0],  # NaN
+        "reported_prev_close": [99.0] * 5,
+        "reported_change_pct": [0.01] * 5,
+        "reported_volume": [1000] * 5,
+        "harness": [None] * 5,
+        "method": [None] * 5,
+        "collected_at": [None] * 5,
+        "source_ref": ["main"] * 5,
+        "source_kind": ["main"] * 5,
+        "provisional": [False] * 5,
+        "synthetic": [False] * 5,
+        "synthetic_reason": [None] * 5,
+        "pr_number": [None] * 5,
+        "pr_url": [None] * 5,
+        "cohort": ["main"] * 5,
+        "use_in_analysis": [True] * 5,
+        "session_return": [None] * 5,
+        "fwd_1d": [None] * 5,
+        "fwd_5d": [None] * 5,
+        "fwd_1d_date": [None] * 5,
+        "fwd_5d_date": [None] * 5,
+    })
+    
+    # Sanitize the frame
+    clean_frame = _sanitize_report_frame(frame)
+    
+    # Should remove duplicate r002 (keeps first)
+    assert len(clean_frame) == 4
+    assert list(clean_frame["report_id"]) == ["r001", "r002", "r003", "r004"]
+    
+    # Reset index after deduplication
+    clean_frame = clean_frame.reset_index(drop=True)
+    
+    # Should replace inf with NaN (LadybugDB handles NaN fine)
+    # Original indices: 0=0.5, 1=NaN, 2=0.3(dup), 3=inf, 4=-inf
+    # After dedup: 0=0.5, 1=NaN, 2=inf, 3=-inf
+    assert clean_frame["sentiment_score"].iloc[0] == 0.5
+    assert pd.isna(clean_frame["sentiment_score"].iloc[1])  # was NaN, stays NaN
+    assert pd.isna(clean_frame["sentiment_score"].iloc[2])  # was inf, now NaN
+    assert pd.isna(clean_frame["sentiment_score"].iloc[3])  # was -inf, now NaN
+    assert pd.isna(clean_frame["reported_close"].iloc[2])  # was NaN, stays NaN
+    
+    # Can load into database
+    db = lb.Database(str(tmp_path / "sanitize_test"))
+    conn = lb.Connection(db)
+    apply_schema(conn)
+    conn.execute("BEGIN TRANSACTION")
+    copy_frame(conn, "Report", clean_frame)
+    conn.execute("COMMIT")
+    result = conn.execute("MATCH (r:Report) RETURN count(r) AS n").get_as_df()
+    assert int(result.iloc[0]["n"]) == 4
+
+
 def test_graph_load_stays_fast_for_a_wide_ledger(tmp_path):
     import ladybug as lb
 

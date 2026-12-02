@@ -18,14 +18,23 @@ def copy_frame(conn, table: str, frame: pd.DataFrame | None, chunk: int = _COPY_
     if frame is None or len(frame) == 0:
         return
     if len(frame) <= chunk:
-        conn.execute(f"COPY {table} FROM $df", {"df": frame})
+        try:
+            conn.execute(f"COPY {table} FROM $df", {"df": frame})
+        except Exception as e:
+            log.error("COPY failed for %s (single chunk, %s rows): %s", table, len(frame), e)
+            raise
         return
     total = len(frame)
     for start in range(0, total, chunk):
         end = min(start + chunk, total)
         piece = frame.iloc[start:end].copy()
         log.info("copy %s %s chunk %s-%s/%s", len(piece), table, start, end, total)
-        conn.execute(f"COPY {table} FROM $df", {"df": piece})
+        try:
+            conn.execute(f"COPY {table} FROM $df", {"df": piece})
+        except Exception as e:
+            log.error("COPY failed for %s chunk %s-%s/%s: %s", table, start, end, total, e)
+            log.error("First few rows of failed chunk: %s", piece.head(3).to_dict())
+            raise RuntimeError(f"COPY failed for {table} chunk {start}-{end}/{total}") from e
         del piece
         conn.execute("COMMIT")
         conn.execute("BEGIN TRANSACTION")
