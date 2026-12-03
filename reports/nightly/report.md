@@ -1,6 +1,6 @@
 # Agents Unite graph report
 
-Generated 2026-12-02 22:19 UTC by agents-unite-graph 0.1.0 on Ladybug 0.22.3.
+Generated 2026-12-03 08:36 UTC by agents-unite-graph 0.1.0 on Ladybug 0.22.3.
 
 Ledger: `rahiakil/agents-unite` (public), read with `unauthenticated`.
 
@@ -10,38 +10,127 @@ Post-close headlines describe the session that just finished. The forecast targe
 
 | Ref | Kind | Provisional | Pull request | Commit |
 | --- | --- | --- | --- | --- |
-| main | main | no |  | 279644e5f20b |
+| main | main | no |  | fe548cf37454 |
+| batch/2023-11-08-5cd8be5d | open_pr | yes | https://github.com/rahiakil/agents-unite/pull/960 | f64d5cd494d6 |
 
-Price window requested: 2023-08-10 to 2026-12-03. Yahoo chart bars loaded for 1511 symbol(s). Stooq: Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq.
+Price window requested: 2023-04-22 to 2026-12-04. Yahoo chart bars loaded for 1511 symbol(s). Stooq: Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq.
 
-Focus session for the batch tables: **NaT**.
+Focus session for the batch tables: **2023-11-08**.
 
 ## Coverage
 
 | Item | Count |
 | --- | --- |
-| Reports loaded | 349643 |
-| Batch cohort (open batch/ ref) | 0 |
-| Main cohort | 349643 |
-| Provisional (not on main) | 0 |
+| Reports loaded | 388744 |
+| Batch cohort (open batch/ ref) | 494 |
+| Main cohort | 388250 |
+| Provisional (not on main) | 494 |
 | Flagged synthetic and excluded from efficacy tables | 6 |
-| Usable sentiment rows | 349637 |
+| Usable sentiment rows | 388738 |
 
 Graph counts from `queries/coverage.cypher`:
 
 | tickers | sentiment_edges |
 | --- | --- |
-| 1593 | 349643 |
+| 1593 | 388744 |
 
 ## Batch sentiment
 
-No usable batch sentiment rows for the focus session.
+Rows are usable scores from the focus session. Provisional means the file is on an open batch ref and is not on main.
+
+| Comparison | Pearson r | N |
+| --- | --- | --- |
+| Score vs same-session return (diagnostic) | -0.00 | 494 |
+| Score vs next-session return | +0.01 | 494 |
+| Score vs 5-session return | -0.05 | 494 |
+
+![Sentiment distribution](charts/sentiment_hist.png)
+
+![Score against the same-session return](charts/session_diagnostic.png)
+
+### By sector
+
+| sector | tickers | avg_score | avg_session_return | avg_fwd_1d |
+| --- | --- | --- | --- | --- |
+| Materials | 24 | -0.00 | +0.21% | -0.50% |
+| Real Estate | 30 | +0.00 | +0.66% | -1.80% |
+| Financials | 76 | +0.00 | -0.15% | -0.50% |
+| Utilities | 30 | +0.01 | -0.68% | -0.89% |
+| Health Care | 59 | +0.01 | -0.65% | -2.19% |
+| Information Technology | 74 | +0.01 | +0.32% | -0.68% |
+| Consumer Staples | 32 | +0.01 | -0.43% | -0.35% |
+| Industrials | 80 | +0.01 | +0.31% | -0.20% |
+| Consumer Discretionary | 47 | +0.01 | -0.34% | -1.37% |
+| Communication Services | 21 | +0.02 | -0.42% | -0.44% |
+| Energy | 21 | +0.03 | -1.40% | -0.42% |
+
+![Average score by sector](charts/sector_sentiment.png)
+
+### Lowest and highest scores
+
+| ticker | name | sector | contributor | score | lexicon_score | provisional | source_kind | source_ref | session_return | fwd_1d | fwd_5d | cohort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ADBE | Adobe Inc. | Information Technology | rahiakil-grokbot | -0.19 | -0.19 | True | open_pr | batch/2023-11-08-5cd8be5d | +0.02% | -1.29% | +1.71% | batch |
+| C | Citigroup | Financials | rahiakil-grokbot | -0.18 | -0.18 | True | open_pr | batch/2023-11-08-5cd8be5d | -0.33% | -0.77% | +7.32% | batch |
+| MMM | 3M | Industrials | rahiakil-grokbot | -0.17 | -0.17 | True | open_pr | batch/2023-11-08-5cd8be5d | -0.89% | -0.67% | +4.87% | batch |
+| BMY | Bristol Myers Squibb | Health Care | rahiakil-grokbot | -0.13 | -0.13 | True | open_pr | batch/2023-11-08-5cd8be5d | +0.25% | -3.83% | -1.62% | batch |
+| PYPL | PayPal | Financials | rahiakil-grokbot | -0.13 | -0.13 | True | open_pr | batch/2023-11-08-5cd8be5d | +0.82% | -1.45% | +5.76% | batch |
+| DASH | DoorDash | Consumer Discretionary | rahiakil-grokbot | -0.12 | -0.12 | True | open_pr | batch/2023-11-08-5cd8be5d | -1.80% | -3.18% | +8.99% | batch |
+| RTX | RTX Corporation | Industrials | rahiakil-grokbot | -0.09 | -0.09 | True | open_pr | batch/2023-11-08-5cd8be5d | +0.64% | -0.93% | -3.09% | batch |
+| APD | Air Products | Materials | rahiakil-grokbot | -0.07 | -0.07 | True | open_pr | batch/2023-11-08-5cd8be5d | +2.15% | +1.56% | +5.27% | batch |
+| T | AT&T | Communication Services | rahiakil-grokbot | +0.18 | +0.18 | True | open_pr | batch/2023-11-08-5cd8be5d | -1.20% | -0.13% | +0.70% | batch |
+| CMI | Cummins | Industrials | rahiakil-grokbot | +0.19 | +0.19 | True | open_pr | batch/2023-11-08-5cd8be5d | -0.98% | -0.94% | +2.88% | batch |
+| SBUX | Starbucks | Consumer Discretionary | rahiakil-grokbot | +0.19 | +0.19 | True | open_pr | batch/2023-11-08-5cd8be5d | +0.60% | -1.45% | +2.22% | batch |
+| NDAQ | Nasdaq, Inc. | Financials | rahiakil-grokbot | +0.20 | +0.20 | True | open_pr | batch/2023-11-08-5cd8be5d | +1.07% | -0.62% | +3.05% | batch |
+| AMD | Advanced Micro Devices | Information Technology | rahiakil-grokbot | +0.21 | +0.21 | True | open_pr | batch/2023-11-08-5cd8be5d | +0.12% | -0.09% | +3.88% | batch |
+| LLY | Lilly (Eli) | Health Care | rahiakil-grokbot | +0.25 | +0.25 | True | open_pr | batch/2023-11-08-5cd8be5d | +3.20% | -4.49% | -4.77% | batch |
+| PANW | Palo Alto Networks | Information Technology | rahiakil-grokbot | +0.27 | +0.27 | True | open_pr | batch/2023-11-08-5cd8be5d | -0.41% | +0.63% | +6.26% | batch |
+| KMI | Kinder Morgan | Energy | rahiakil-grokbot | +0.37 | +0.37 | True | open_pr | batch/2023-11-08-5cd8be5d | -1.27% | -0.80% | +3.55% | batch |
+
+### Agent score versus lexicon score
+
+The ledger stores an agent review (`sentiment_score`) and a deterministic lexicon check. The widest gaps on this session:
+
+| ticker | score | lexicon_score | gap |
+| --- | --- | --- | --- |
+| ADBE | -0.19 | -0.19 | +0.00 |
+| C | -0.18 | -0.18 | +0.00 |
+| MMM | -0.17 | -0.17 | +0.00 |
+| BMY | -0.13 | -0.13 | +0.00 |
+| PYPL | -0.13 | -0.13 | +0.00 |
+| DASH | -0.12 | -0.12 | +0.00 |
+| RTX | -0.09 | -0.09 | +0.00 |
+| APD | -0.07 | -0.07 | +0.00 |
 
 ## Themes
 
 Themes are pattern matches on source titles (the headline or the post text). The rules are listed at the end of this report. A hit is not a judgment added by the report.
 
-No theme hits on the focus session.
+| sector | theme | theme_id | tickers | headline_hits |
+| --- | --- | --- | --- | --- |
+| Information Technology | Regulation | regulation | 74 | 521 |
+| Industrials | Regulation | regulation | 80 | 500 |
+| Financials | Regulation | regulation | 76 | 487 |
+| Health Care | Regulation | regulation | 59 | 383 |
+| Consumer Discretionary | Regulation | regulation | 47 | 310 |
+| Consumer Staples | Regulation | regulation | 32 | 196 |
+| Utilities | Regulation | regulation | 30 | 191 |
+| Real Estate | Regulation | regulation | 30 | 180 |
+| Materials | Regulation | regulation | 24 | 146 |
+| Energy | Regulation | regulation | 21 | 133 |
+| Communication Services | Regulation | regulation | 21 | 127 |
+| Financials | Layoffs | layoffs | 1 | 2 |
+| Industrials | AI capex | ai_capex | 1 | 2 |
+| Information Technology | AI capex | ai_capex | 1 | 1 |
+| Consumer Discretionary | Earnings | earnings | 1 | 1 |
+| Industrials | China | china | 1 | 1 |
+| Communication Services | Earnings | earnings | 1 | 1 |
+| Industrials | Earnings | earnings | 1 | 1 |
+| Financials | Earnings | earnings | 1 | 1 |
+| Energy | Earnings | earnings | 1 | 1 |
+| Health Care | Earnings | earnings | 1 | 1 |
+
+![Theme hits by sector](charts/theme_by_sector.png)
 
 ### Across later sessions
 
@@ -49,32 +138,60 @@ The query links a theme in one sector to the same theme in a different sector on
 
 | from_sector | to_sector | theme | first_day | later_day | ticker_pairs |
 | --- | --- | --- | --- | --- | --- |
-| Financials | Industrials | Regulation | 2024-04-03 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2024-04-05 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2024-04-22 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2024-06-03 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2024-06-10 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2024-08-16 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2024-09-10 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2024-10-02 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2024-11-06 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2024-11-12 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2024-11-26 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2024-12-10 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2024-12-31 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2025-01-28 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2025-02-20 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2025-04-07 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2025-04-08 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2025-04-10 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2025-04-15 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2025-04-28 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-08 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-08 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-09 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-09 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-10 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-10 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-10 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-13 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-13 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-13 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-14 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-14 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-15 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-20 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-20 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-20 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-21 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-21 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-21 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2023-11-22 | 2026-12-01 | 6460 |
 
 ## Co-mentions
 
 A shared URL is an undirected link. A text link is directed from the report ticker to a symbol, cashtag, or company alias in that source title. Short tickers and ordinary words are not matched as bare symbols.
 
-No co-mentions on the focus session.
+57 co-mention edge(s) on the focus session. The first 25:
+
+| left | right | evidence | directed | detail |
+| --- | --- | --- | --- | --- |
+| APD | LIN | shared_url | False | https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTmFfQVhQajJvWVdyTTdHTTJ0... |
+| CAT | WAB | shared_url | False | https://news.google.com/rss/articles/CBMirwFBVV95cUxOc3RDUktxQ3pxZ005QWNWalE4... |
+| COST | NDAQ | shared_url | False | https://news.google.com/rss/articles/CBMirwFBVV95cUxQYk5HSWpWS1RRZDRzYUxValN3... |
+| DIS | PEP | shared_url | False | https://news.google.com/rss/articles/CBMinwFBVV95cUxPTVI3dGp6amEtSnFYejFEUDNy... |
+| FOX | FOXA | shared_url | False | https://www.sec.gov/Archives/edgar/data/1754301/000119312523273574/d579706d8k... |
+| GOOG | GOOGL | shared_url | False | https://news.google.com/rss/articles/CBMijAFBVV95cUxPa2VHdm1lQUZmWWV1TlExV0ky... |
+| NDAQ | UAL | shared_url | False | https://news.google.com/rss/articles/CBMingFBVV95cUxNZmF1c0E2OUZuNEFZODBYUFkt... |
+| NWS | NWSA | shared_url | False | https://data.sec.gov/api/xbrl/companyfacts/CIK0001564708.json |
+| AMD | NVDA | text | True | Report: Nvidia, AMD CEOs Share Family Ties, Global AI Chip Industry Control |
+| APD | LIN | text | True | Air Products just reported a bad quarter. Here's why Jim Cramer favors rival ... |
+| AZO | HST | text | True | Redbirds to host ‘Deck the Diamond’ Christmas event at AutoZone Park |
+| BA | FICO | text | True | Boeing to host in-person career fair, hiring event on Nov. 9 |
+| BA | HST | text | True | Boeing to host in-person career fair, hiring event on Nov. 9 |
+| CAT | FCX | text | True | Caterpillar 793 trucks going autonomous at Freeport’s Bagdad copper mine in A... |
+| CAT | WAB | text | True | Blue Line’s Bill Baruch buys more shares of Caterpillar, Wabtec & more |
+| COF | BBY | text | True | Capital One’s New Denver Airport Lounge Serves Cocktails From One of North Am... |
+| COST | NDAQ | text | True | Costco: Healthy Technicals, But Shares Fully Priced Ahead Of Q1 Results (NASD... |
+| DE | CNH | text | True | Understanding the Differences Between CNH Industrial and Deere |
+| DE | XLI | text | True | Understanding the Differences Between CNH Industrial and Deere |
+| DELL | JCI | text | True | Fantasy Football Trade Advice: Tank Dell, Diontae Johnson, Isiah Pacheco, DJ ... |
+| DELL | JNJ | text | True | Fantasy Football Trade Advice: Tank Dell, Diontae Johnson, Isiah Pacheco, DJ ... |
+| DG | DLTR | text | True | Man arrested for ‘lewd, lascivious conduct’ in Dollar General |
+| DIS | PEP | text | True | Disney taps PepsiCo veteran Johnston as CFO |
+| DIS | STT | text | True | Candle Media Co-CEO Kevin Mayer Talks Disney Succession, State Of ESPN And More |
+| DLTR | DG | text | True | Dollar Tree's New Girl Scouts-Inspired Item Is Perfect for Thin Mint Lovers |
 
 ## Return correlation and lead/lag
 
@@ -123,7 +240,7 @@ SPY is included as a benchmark when its bars were fetched. It is labeled `benchm
 
 | Cluster | Size | Members |
 | --- | --- | --- |
-| C01 | 344 | AAP, AAT, ABCB, ADC, AGNC, AHR, AIZ, AKR, ALGN, ALLE, ALLY, AMCR, AMH, AMP, AOS, APAM, APO, ARE, ARES, ARR, ASB, ATR, AUB, AVNT, AVY, AWI, AX, AXP, AXTA, AZO, BAC, BALL, BANC, BANF, BANR, BBT, BC, BEN, BFS, BKU, BLK, BMI, BNL, BNY, BOH, BRC, BROS, BRX, BX, BXMT, BXP, C, CARR, CASH, CATY, CBRE, CBU, CCK, CCS, CFFN, CFG, CFR, CG, CHCO, CLX, CNS, COLB, COLM, CPF, CPT, CRBG, CRH, CSL, CSW, CTRE, CUBE, CUBI, CURB, CUZ, CVBF, CVCO, CWK, DCOM, DEA, DECK, DEI, DFH, DG, DHI, DLTR, DOC, DPZ, EBC, ECL, EFC, EGBN, ELS, EMN, EPC, EPR, EPRT, EQH, ESS, EVR, EWBC, EXP, EXR, FBK, FBNC, FBP, FBRT, FCF, FCPT, FERG, FFBC, FFIN, FHB, FHI, FHN, FIBK, FITB, FNB, FND, FRT, FTV, FUL, FULT, GBCI, GFF, GIII, GLPI, GO, GRBK, GS, GTY, HAFC, HBAN, HCSG, HD, HFWA, HGV, HIW, HLI, HLNE, HNI, HOMB, HON, HOPE, HR, HTH, IBP, ICUI, IIPR, INDB, INVH, IRT, ITW, IVT, IVZ, J, JEF, JHX, JLL, JOE, JPM, JXN, KAI, KBH, KEY, KIM, KKR, KNF, KRC, KRG, KTB, KWR, LAZ, LEN, LGIH, LKFN, LNC, LOW, LPX, LTC, LZB, MAA, MAC, MAS, MBC, MBIN, MC, MCD, MD, MDU, MET, MHK, MHO, MLKN, MLM, MMI, MMM, MRP, MS, MTB, MTH, MTX, NBHC, NBTB, NDAQ, NHI, NIC, NKE, NLY, NNN, NTRS, NTST, NVR, NVST, NWBI, NX, O, OC, OFG, OHI, OMC, ONB, ORLY, OZK, PATK, PB, PCAR, PECO, PFBC, PFG, PFGC, PFS, PHM, PII, PIPR, PJT, PMT, PNC, PNFP, POOL, PPG, PRG, PRK, PRU, PSA, PVH, PZZA, R, REG, RELY, RF, RH, RITM, RJF, RL, RNST, ROAD, ROCK, RPM, SBCF, SBH, SBRA, SBSI, SBUX, SCHW, SCL, SF, SFBS, SFNC, SGI, SHOO, SHW, SKT, SKY, SLG, SLGN, SMG, SMP, SON, SPG, SSB, SSD, STBA, STT, STWD, SUI, SWK, TFC, TFIN, TGT, THO, TMP, TOL, TREX, TRMK, TROW, TRST, TSCO, UA, UAA, UBSI, UCB, UDR, UE, UFPI, UMBF, UPBD, USB, USFD, USLM, VCTR, VFC, VICI, VLY, VMC, VMRK, VNO, VOYA, VRTS, VTR, WABC, WAFD, WAL, WD, WDFC, WELL, WFC, WGO, WHR, WMS, WPC, WSBC, WSFS, WTFC, WWW, WY, XRAY, YETI, YUM, ZION |
+| C01 | 341 | AAP, AAT, ABCB, ADC, AGNC, AHR, AKR, ALGN, ALLE, ALLY, AMCR, AMH, AMP, AOS, APAM, APO, ARE, ARES, ARR, ASB, ATR, AUB, AVNT, AVY, AWI, AX, AXP, AXTA, AZO, BAC, BALL, BANC, BANF, BANR, BBT, BC, BEN, BFS, BKU, BLK, BMI, BNL, BNY, BOH, BRC, BROS, BRX, BX, BXMT, BXP, C, CARR, CASH, CATY, CBRE, CBU, CCK, CCS, CFFN, CFG, CFR, CG, CHCO, CLX, CNS, COLB, COLM, CPF, CPT, CRBG, CRH, CSL, CSW, CTRE, CUBE, CUBI, CURB, CUZ, CVBF, CVCO, CWK, DCOM, DEA, DECK, DEI, DFH, DG, DHI, DLTR, DOC, DPZ, EBC, ECL, EFC, EGBN, ELS, EMN, EPC, EPR, EPRT, EQH, ESS, EVR, EWBC, EXP, EXR, FBK, FBNC, FBP, FBRT, FCF, FCPT, FERG, FFBC, FFIN, FHB, FHI, FHN, FIBK, FITB, FNB, FND, FRT, FTV, FUL, FULT, GBCI, GFF, GIII, GLPI, GO, GRBK, GS, GTY, HAFC, HBAN, HCSG, HD, HFWA, HGV, HIW, HLI, HLNE, HNI, HOMB, HON, HOPE, HR, HTH, IBP, ICUI, IIPR, INDB, INVH, IRT, ITW, IVT, IVZ, J, JEF, JHX, JLL, JOE, JPM, JXN, KAI, KBH, KEY, KIM, KKR, KNF, KRC, KRG, KTB, KWR, LAZ, LEN, LGIH, LKFN, LNC, LOW, LPX, LTC, LZB, MAA, MAC, MAS, MBC, MBIN, MC, MCD, MD, MDU, MET, MHK, MHO, MLKN, MLM, MMI, MMM, MRP, MS, MTB, MTH, MTX, NBHC, NBTB, NDAQ, NHI, NIC, NKE, NLY, NNN, NTRS, NTST, NVR, NVST, NWBI, NX, O, OC, OFG, OHI, OMC, ONB, ORLY, OZK, PATK, PB, PECO, PFBC, PFG, PFGC, PFS, PHM, PII, PIPR, PJT, PMT, PNC, PNFP, POOL, PPG, PRG, PRK, PRU, PSA, PVH, PZZA, R, REG, RELY, RF, RH, RITM, RJF, RL, RNST, ROAD, ROCK, RPM, SBCF, SBH, SBRA, SBSI, SBUX, SCL, SF, SFBS, SFNC, SGI, SHOO, SHW, SKT, SKY, SLG, SLGN, SMG, SMP, SON, SPG, SSB, SSD, STBA, STT, STWD, SUI, SWK, TFC, TFIN, TGT, THO, TMP, TOL, TREX, TRMK, TROW, TRST, TSCO, UA, UAA, UBSI, UCB, UDR, UE, UFPI, UMBF, UPBD, USB, USFD, USLM, VCTR, VFC, VICI, VLY, VMC, VMRK, VNO, VOYA, VRTS, VTR, WABC, WAFD, WAL, WD, WDFC, WELL, WFC, WGO, WHR, WMS, WPC, WSBC, WSFS, WTFC, WWW, WY, XRAY, YETI, YUM, ZION |
 | C02 | 232 | AA, AAMI, AAON, ACLS, ACMR, ADEA, ADI, AEIS, AESI, AGX, AIT, ALAB, ALGM, AMAT, AMD, AME, AMG, AMKR, ANET, AOSL, APG, APH, ARM, ARMK, AROC, ARW, ASML, ATI, AVAV, AVGO, AVT, AZZ, BDC, BE, BHE, BWA, BWXT, CAT, CDNS, CEG, CENX, CGNX, CIEN, CLF, CLSK, CMC, CMI, COHR, COHU, COIN, CR, CRS, CRWV, CSCO, CTS, CW, DCI, DDOG, DELL, DGII, DIOD, DLR, DNOW, DOCN, DOV, DXPE, DY, ECG, ECHO, EME, EMR, ENS, ENTG, EQIX, ESE, ESI, ETN, EXTR, FCX, FELE, FIX, FLEX, FLR, FLS, FN, FORM, GEV, GLW, GNRC, GTES, GVA, HLIT, HOOD, HPE, HRMY, HUBB, HWM, IBKR, ICHR, IDCC, IESC, IEX, INTC, IPGP, IR, IRDM, IRM, ITT, JBL, JCI, KEX, KEYS, KGS, KLAC, KLIC, KMT, KN, KRMN, KTOS, LBRT, LECO, LEU, LFUS, LITE, LRCX, LSCC, MARA, MCHP, META, MIR, MKSI, MLI, MOG.A, MP, MPWR, MRCY, MRVL, MSTR, MTRN, MTSI, MTUS, MTZ, MU, MXL, MYRG, NBIS, NDSN, NGVT, NOVT, NPO, NRG, NTAP, NUE, NVDA, NVT, NXPI, ON, ONTO, ORCL, OSIS, P, PDFS, PENG, PH, PI, PLAB, PLTR, PLXS, POWI, POWL, PRIM, PRLB, PWR, Q, QCOM, QQQ, RAL, RBC, RKLB, RMBS, ROG, ROK, RRX, RS, SANM, SEI, SITM, SLAB, SMCI, SMTC, SNDK, SNPS, SNX, SOLS, SPCX, SPXC, SPY, ST, STLD, STRL, STX, SXI, TDY, TEL, TER, TKR, TLN, TPC, TSLA, TSM, TT, TTMI, TWLO, TXN, UCTT, URI, VECO, VIAV, VICR, VMI, VRT, VSAT, VSH, VST, WAB, WCC, WDC, WS, WSC, WT, WTS, WWD |
 | C03 | 88 | ACGL, ACI, AEE, AEP, AFG, AFL, ALL, ATO, AVA, AWK, AWR, BF.B, BJ, CAG, CB, CCEP, CHD, CINF, CL, CMS, CNP, COST, CPB, CPK, CWST, CWT, D, DTE, DUK, ED, EG, ES, ETR, EVRG, EXC, FE, FIZZ, GIS, HIG, HSY, IDA, JBGS, KDP, KHC, KMB, KNSL, KO, KR, L, LNT, MDLZ, MKC, MSEX, MZTI, NEE, NI, NJR, NWN, OGE, OGS, ORI, OTIS, PEG, PEP, PG, PGR, PNW, POR, POST, PPL, REYN, RNR, RSG, SJM, SO, SR, SRE, STZ, SWX, THG, TRV, UTL, WEC, WM, WMT, WRB, WTRG, XEL |
 | C04 | 62 | ACN, ADBE, ADP, ADSK, AGYS, AJG, AON, APPF, BLKB, BR, BRO, CNXC, CPRT, CRM, CTSH, CXM, DOCU, DXC, EEFT, EFOR, EFX, ERIE, EVTC, EXLS, EXPO, FA, FDS, G, GDDY, GWRE, HRB, HUBS, ICE, INTU, IT, KFY, MA, MANH, MCO, MORN, MRSH, MSCI, PATH, PAYX, PCTY, PEGA, QTWO, RLI, ROP, RYAN, SPGI, TOST, TRI, TRU, TYL, UPWK, V, VYX, WDAY, WEX, WTW, WU |
@@ -133,12 +250,12 @@ SPY is included as a benchmark when its bars were fetched. It is labeled `benchm
 | C08 | 22 | AM, BKR, DTM, FTI, HAL, HP, INVX, KMI, KNTK, NE, NOV, OII, OKE, RES, SLB, TDW, TPL, TRGP, VTOL, WFRD, WHD, WMB |
 | C09 | 20 | CNXN, CVSA, EXPE, HQY, HSTM, INVA, LOPE, LZ, NTCT, NWS, NWSA, PAHC, PAYC, PBH, PRDO, SCSC, STRA, TRIP, VCYT, ZTS |
 | C10 | 19 | A, AVTR, BIO, BRKR, CERT, CRL, DHR, FTRE, ILMN, IQV, MEDP, MTD, NEO, NEOG, RGEN, RVTY, SDGR, TMO, WAT |
-| C11 | 19 | ARCB, CHRW, FDX, FFIV, GXO, HTLD, HUBG, JBHT, KNX, LSTR, MRTN, ODFL, RUSHA, SAIA, SNDR, UPS, WERN, XPO, ZWS |
-| C12 | 14 | BBY, BJRI, BOOT, CAKE, CAVA, CMG, CRI, DRI, FIVE, LULU, OLLI, SHAK, TXRH, ULTA |
-| C13 | 12 | APP, COTY, CPAY, DLX, ENOV, HMN, IPAR, PRVA, RYN, SEZL, USPH, VCEL |
-| C14 | 12 | AGNT, ALRM, AMN, AORT, ARLO, AXON, BL, GMED, HALO, KOP, TILE, ZD |
+| C11 | 16 | BCO, BSX, CHRW, CSGP, DBD, FFIV, GRMN, LII, LSTR, NATL, OI, PEN, PSMT, RUSHA, WSO, ZWS |
+| C12 | 15 | ARCB, FDX, GXO, HTLD, HUBG, JBHT, KNX, MRTN, ODFL, PCAR, SAIA, SNDR, UPS, WERN, XPO |
+| C13 | 14 | BBY, BJRI, BOOT, CAKE, CAVA, CMG, CRI, DRI, FIVE, LULU, OLLI, SHAK, TXRH, ULTA |
+| C14 | 12 | APP, COTY, CPAY, DLX, ENOV, HMN, IPAR, PRVA, RYN, SEZL, USPH, VCEL |
 | C15 | 12 | ABBV, AMGN, BIIB, BMRN, BMY, GILD, INCY, JNJ, LLY, MRK, PFE, VRTX |
-| C16 | 11 | BCO, BSX, CSGP, DBD, GRMN, LII, NATL, OI, PEN, PSMT, WSO |
+| C16 | 12 | AGNT, ALRM, AMN, AORT, ARLO, AXON, BL, GMED, HALO, KOP, TILE, ZD |
 | C17 | 10 | ABR, ADAM, BFAM, CACC, MMSI, RDDT, RMD, SKYW, SXT, VRRM |
 | C18 | 10 | CALX, CBT, DT, HSIC, MSA, OTTR, SHC, SHOP, SYY, ZBRA |
 | C19 | 10 | AGCO, ALG, ASTE, CNH, CNO, DE, LNN, OSK, TEX, TTC |
@@ -147,27 +264,27 @@ SPY is included as a benchmark when its bars were fetched. It is labeled `benchm
 | C22 | 9 | CACI, GD, HII, LHX, LMT, NOC, RTX, SAIC, VVX |
 | C23 | 9 | EZPW, FCFS, FR, GGG, HXL, KALU, MSM, SEIC, VC |
 | C24 | 9 | CHE, DORM, EAT, ENSG, HAYW, LCII, OSW, SMPL, WEN |
-| C25 | 9 | ACT, ESNT, FAF, FNF, GNW, MTG, NMIH, RDN, STC |
-| C26 | 9 | ADT, CHDN, CROX, DFIN, EHC, FCN, GKOS, KMPR, TXT |
-| C27 | 9 | AEO, BBWI, BKE, BURL, GAP, M, ROST, TJX, URBN |
+| C25 | 9 | ADT, CHDN, CROX, DFIN, EHC, FCN, GKOS, KMPR, TXT |
+| C26 | 9 | AEO, BBWI, BKE, BURL, GAP, M, ROST, TJX, URBN |
+| C27 | 9 | ACT, ESNT, FAF, FNF, GNW, MTG, NMIH, RDN, STC |
 | C28 | 8 | ANDE, CVS, FIS, IOSP, MCY, TRMB, UFCS, UNM |
 | C29 | 8 | AR, CNX, CRK, EQT, EXE, GPOR, NFG, RRC |
-| C30 | 8 | AKAM, ATEN, CRWD, CVLT, MFP, OKTA, PANW, QLYS |
-| C31 | 8 | CWEN, ENPH, FSLR, HASI, NXT, ORA, RUN, SEDG |
-| C32 | 8 | APD, BCC, CSX, INGR, LIN, NSC, UNP, WLK |
-| C33 | 8 | FBIN, FTDR, JBTM, MGEE, MIDD, PTON, TPR, VNT |
-| C34 | 8 | BCPC, EGP, GNL, PLD, RBA, REXR, STAG, TRNO |
-| C35 | 7 | ALNY, AMZN, FTNT, GOOG, GOOGL, JBSS, NOW |
+| C30 | 8 | CWEN, ENPH, FSLR, HASI, NXT, ORA, RUN, SEDG |
+| C31 | 8 | AKAM, ATEN, CRWD, CVLT, MFP, OKTA, PANW, QLYS |
+| C32 | 8 | AIZ, FLG, GL, LKQ, PRI, RGA, SLM, TR |
+| C33 | 8 | APD, BCC, CSX, INGR, LIN, NSC, UNP, WLK |
+| C34 | 8 | FBIN, FTDR, JBTM, MGEE, MIDD, PTON, TPR, VNT |
+| C35 | 8 | BCPC, EGP, GNL, PLD, RBA, REXR, STAG, TRNO |
 | C36 | 7 | ALB, CDE, GLD, HL, MOS, NEM, RGLD |
-| C37 | 7 | CI, CNC, CRVL, ELV, GHC, JKHY, MOH |
-| C38 | 7 | FLG, GL, LKQ, PRI, RGA, SLM, TR |
-| C39 | 7 | FAST, GATX, GBX, GPC, GWW, IBOC, TRN |
-| C40 | 7 | FISV, FOX, FOXA, GPK, JAZZ, NBIX, PTCT |
-| C41 | 7 | CYTK, KRYS, PTGX, ROIV, TGTX, VIR, XNCR |
+| C37 | 7 | ALNY, AMZN, FTNT, GOOG, GOOGL, JBSS, NOW |
+| C38 | 7 | FISV, FOX, FOXA, GPK, JAZZ, NBIX, PTCT |
+| C39 | 7 | CYTK, KRYS, PTGX, ROIV, TGTX, VIR, XNCR |
+| C40 | 7 | FAST, GATX, GBX, GPC, GWW, IBOC, TRN |
+| C41 | 7 | CI, CNC, CRVL, ELV, GHC, JKHY, MOH |
 | C42 | 6 | FIVN, IBM, NABL, RNG, TDC, VSTS |
-| C43 | 6 | CHTR, CMCSA, T, TMUS, VSNT, VZ |
-| C44 | 6 | ABNB, ELAN, FG, SLVM, STEP, TMDX |
-| C45 | 6 | ABG, AN, GPI, LAD, SAFE, SAH |
+| C43 | 6 | ABNB, ELAN, FG, SLVM, STEP, TMDX |
+| C44 | 6 | ABG, AN, GPI, LAD, SAFE, SAH |
+| C45 | 6 | CHTR, CMCSA, T, TMUS, VSNT, VZ |
 | C46 | 5 | AZTA, HIMS, LIF, REZI, SONO |
 | C47 | 5 | HTO, NSP, PBI, SCI, SFM |
 | C48 | 5 | LQDT, SNEX, UGI, WLY, WSM |
@@ -177,12 +294,12 @@ SPY is included as a benchmark when its bars were fetched. It is labeled `benchm
 | C52 | 4 | AMR, BTU, CNR, HCC |
 | C53 | 4 | EPAM, PGNY, PLMR, VRSK |
 | C54 | 4 | BTSG, FDXF, REGN, VLTO |
-| C55 | 4 | CAH, COR, MCK, NHC |
-| C56 | 4 | IDXX, LVS, SOLV, WYNN |
-| C57 | 4 | HWKN, ITRI, PNR, THRM |
-| C58 | 4 | FRPT, LW, NWL, TDS |
-| C59 | 4 | AMTM, ANF, DKS, KSS |
-| C60 | 4 | GEF, IP, PKG, SW |
+| C55 | 4 | IDXX, LVS, SOLV, WYNN |
+| C56 | 4 | HWKN, ITRI, PNR, THRM |
+| C57 | 4 | FRPT, LW, NWL, TDS |
+| C58 | 4 | AMTM, ANF, DKS, KSS |
+| C59 | 4 | GEF, IP, PKG, SW |
+| C60 | 4 | CAH, COR, MCK, NHC |
 | C61 | 3 | GOLF, IFF, OPLN |
 | C62 | 3 | CE, CRUS, SWKS |
 | C63 | 3 | NSIT, NSSC, PLUS |
@@ -192,53 +309,53 @@ SPY is included as a benchmark when its bars were fetched. It is labeled `benchm
 | C67 | 3 | ADIG, CTVA, HWC |
 | C68 | 3 | AMT, CCI, SBAC |
 | C69 | 3 | CDW, CRSR, HPQ |
-| C70 | 3 | CTAS, SPSC, UNF |
-| C71 | 3 | ASO, CSR, SIG |
-| C72 | 3 | APOG, NXRT, OPCH |
-| C73 | 3 | CALM, CENT, CENTA |
-| C74 | 3 | EYE, MBGL, TTEK |
-| C75 | 3 | MMS, MNST, WMG |
-| C76 | 3 | HRL, PPC, TSN |
-| C77 | 3 | GEN, MGM, ROL |
-| C78 | 3 | CZR, LYV, SN |
-| C79 | 3 | HE, NXST, TKO |
-| C80 | 3 | DD, TNC, ULS |
-| C81 | 3 | PRGO, VTRS, WINA |
-| C82 | 3 | CELH, EL, ELF |
-| C83 | 3 | EXEL, RCUS, SRPT |
-| C84 | 3 | GSHD, QNST, TRUP |
-| C85 | 3 | DGX, LH, WAY |
-| C86 | 3 | BFH, COF, SYF |
-| C100 | 2 | RHI, SIGI |
-| C101 | 2 | ASTH, STAA |
-| C102 | 2 | ACIW, DLB |
-| C103 | 2 | HUM, UNH |
-| C104 | 2 | CASY, TBBK |
-| C105 | 2 | EIX, PCG |
-| C106 | 2 | ACM, BILL |
-| C107 | 2 | ENR, UNFI |
+| C70 | 3 | GSHD, QNST, TRUP |
+| C71 | 3 | DGX, LH, WAY |
+| C72 | 3 | BFH, COF, SYF |
+| C73 | 3 | DD, TNC, ULS |
+| C74 | 3 | PRGO, VTRS, WINA |
+| C75 | 3 | CELH, EL, ELF |
+| C76 | 3 | EXEL, RCUS, SRPT |
+| C77 | 3 | CTAS, SPSC, UNF |
+| C78 | 3 | ASO, CSR, SIG |
+| C79 | 3 | APOG, NXRT, OPCH |
+| C80 | 3 | CALM, CENT, CENTA |
+| C81 | 3 | GEN, MGM, ROL |
+| C82 | 3 | CZR, LYV, SN |
+| C83 | 3 | HE, NXST, TKO |
+| C84 | 3 | EYE, MBGL, TTEK |
+| C85 | 3 | MMS, MNST, WMG |
+| C86 | 3 | HRL, PPC, TSN |
+| C100 | 2 | FMC, MAN |
+| C101 | 2 | PDD, VVV |
+| C102 | 2 | RHI, SIGI |
+| C103 | 2 | ASTH, STAA |
+| C104 | 2 | ACIW, DLB |
+| C105 | 2 | HUM, UNH |
+| C106 | 2 | CASY, TBBK |
+| C107 | 2 | EIX, PCG |
 | C108 | 2 | AMSF, EIG |
 | C109 | 2 | ANIP, VRSN |
 | C110 | 2 | BOX, DBX |
 | C111 | 2 | COCO, HAE |
 | C112 | 2 | AAPL, EBAY |
-| C113 | 2 | HCI, MAT |
-| C114 | 2 | BA, XYL |
-| C115 | 2 | ADUS, SPNT |
-| C116 | 2 | CCOI, SHEN |
-| C117 | 2 | DXCM, IART |
-| C118 | 2 | HAS, QDEL |
-| C119 | 2 | FLO, JJSF |
-| C120 | 2 | ASH, MTN |
-| C121 | 2 | CBSH, PRGS |
-| C122 | 2 | BSY, COO |
-| C123 | 2 | CBOE, CME |
-| C124 | 2 | CXT, MWA |
-| C125 | 2 | AGO, CDP |
-| C126 | 2 | ACHC, EW |
-| C127 | 2 | MSFT, PPLI |
-| C128 | 2 | AMC, SUPN |
-| C129 | 2 | CNK, MSGK |
+| C113 | 2 | MSFT, PPLI |
+| C114 | 2 | AMC, SUPN |
+| C115 | 2 | CNK, MSGK |
+| C116 | 2 | ACM, BILL |
+| C117 | 2 | ENR, UNFI |
+| C118 | 2 | HCI, MAT |
+| C119 | 2 | BA, XYL |
+| C120 | 2 | CCOI, SHEN |
+| C121 | 2 | DXCM, IART |
+| C122 | 2 | HAS, QDEL |
+| C123 | 2 | FLO, JJSF |
+| C124 | 2 | ASH, MTN |
+| C125 | 2 | CXT, MWA |
+| C126 | 2 | AGO, CDP |
+| C127 | 2 | CBSH, PRGS |
+| C128 | 2 | BSY, COO |
+| C129 | 2 | CBOE, CME |
 | C87 | 2 | PTC, RXO |
 | C88 | 2 | CXW, GEO |
 | C89 | 2 | ADM, BG |
@@ -247,73 +364,73 @@ SPY is included as a benchmark when its bars were fetched. It is labeled `benchm
 | C92 | 2 | CLH, NEU |
 | C93 | 2 | CORT, MRNA |
 | C94 | 2 | NTNX, WST |
-| C95 | 2 | FUN, PRKS |
-| C96 | 2 | ALHC, ENVA |
-| C97 | 2 | ACAD, ARWR |
-| C98 | 2 | FMC, MAN |
-| C99 | 2 | PDD, VVV |
+| C95 | 2 | ALHC, ENVA |
+| C96 | 2 | ACAD, ARWR |
+| C97 | 2 | ACHC, EW |
+| C98 | 2 | FUN, PRKS |
+| C99 | 2 | ADUS, SPNT |
 | C130 | 1 | LNTH |
 | C131 | 1 | WKC |
 | C132 | 1 | XPEL |
 | C133 | 1 | MATX |
 | C134 | 1 | SCHL |
-| C135 | 1 | NPK |
-| C136 | 1 | VIRT |
-| C137 | 1 | LUMN |
-| C138 | 1 | TECH |
-| C139 | 1 | BHF |
-| C140 | 1 | SYNA |
-| C141 | 1 | OGN |
+| C135 | 1 | SKYD |
+| C136 | 1 | NPK |
+| C137 | 1 | VIRT |
+| C138 | 1 | LUMN |
+| C139 | 1 | TECH |
+| C140 | 1 | BHF |
+| C141 | 1 | SYNA |
 | C142 | 1 | REX |
-| C143 | 1 | BAX |
-| C144 | 1 | MPT |
-| C145 | 1 | MSI |
-| C146 | 1 | WRBY |
-| C147 | 1 | TTWO |
-| C148 | 1 | LTH |
-| C149 | 1 | MKTX |
-| C150 | 1 | MUSA |
-| C151 | 1 | COKE |
-| C152 | 1 | FICO |
-| C153 | 1 | PAG |
-| C154 | 1 | GPN |
-| C155 | 1 | NAVI |
-| C156 | 1 | UNIT |
-| C157 | 1 | GT |
-| C158 | 1 | CART |
-| C159 | 1 | DVA |
-| C160 | 1 | VEEV |
-| C161 | 1 | HZN |
-| C162 | 1 | AES |
+| C143 | 1 | OGN |
+| C144 | 1 | BAX |
+| C145 | 1 | MPT |
+| C146 | 1 | TTWO |
+| C147 | 1 | MSI |
+| C148 | 1 | WRBY |
+| C149 | 1 | LTH |
+| C150 | 1 | MKTX |
+| C151 | 1 | MUSA |
+| C152 | 1 | COKE |
+| C153 | 1 | FICO |
+| C154 | 1 | PAG |
+| C155 | 1 | GPN |
+| C156 | 1 | NAVI |
+| C157 | 1 | UNIT |
+| C158 | 1 | GT |
+| C159 | 1 | CART |
+| C160 | 1 | DVA |
+| C161 | 1 | VEEV |
+| C162 | 1 | HZN |
 | C163 | 1 | LAUR |
 | C164 | 1 | GME |
-| C165 | 1 | DAN |
-| C166 | 1 | SAFT |
-| C167 | 1 | EXPD |
-| C168 | 1 | SKYD |
-| C169 | 1 | INSP |
-| C170 | 1 | MTCH |
-| C171 | 1 | CHYM |
-| C172 | 1 | VSXY |
-| C173 | 1 | WING |
-| C174 | 1 | SABR |
-| C175 | 1 | LQDA |
-| C176 | 1 | DMC |
-| C177 | 1 | LRN |
-| C178 | 1 | UTHR |
-| C179 | 1 | TNDM |
-| C180 | 1 | MATW |
-| C181 | 1 | CAR |
-| C182 | 1 | CBRL |
-| C183 | 1 | LFST |
-| C184 | 1 | RSI |
-| C185 | 1 | CHEF |
-| C186 | 1 | SPHR |
-| C187 | 1 | ALKS |
-| C188 | 1 | PLNT |
-| C189 | 1 | NYT |
-| C190 | 1 | WRLD |
-| C191 | 1 | TXNM |
+| C165 | 1 | PLNT |
+| C166 | 1 | NYT |
+| C167 | 1 | WRLD |
+| C168 | 1 | TXNM |
+| C169 | 1 | LFST |
+| C170 | 1 | SCHW |
+| C171 | 1 | RSI |
+| C172 | 1 | CHEF |
+| C173 | 1 | SPHR |
+| C174 | 1 | ALKS |
+| C175 | 1 | VSXY |
+| C176 | 1 | WING |
+| C177 | 1 | SABR |
+| C178 | 1 | INSP |
+| C179 | 1 | MTCH |
+| C180 | 1 | CHYM |
+| C181 | 1 | DMC |
+| C182 | 1 | LRN |
+| C183 | 1 | UTHR |
+| C184 | 1 | TNDM |
+| C185 | 1 | MATW |
+| C186 | 1 | CBRL |
+| C187 | 1 | EXPD |
+| C188 | 1 | DAN |
+| C189 | 1 | SAFT |
+| C190 | 1 | LQDA |
+| C191 | 1 | CAR |
 | C192 | 1 | PAYO |
 
 ### Lead / lag
@@ -342,40 +459,40 @@ A row means the leader's return at time t has Pearson correlation `strength` wit
 
 A call counts when the absolute score is at least 0.20 and the next session has a market return. Alignment means the score and that next-session return have the same sign. Synthetic reports are excluded.
 
-349614 score(s) have a forward return.
+386482 score(s) have a forward return.
 
 | ticker | contributor | day | cohort | provisional | score | fwd_1d | fwd_1d_date | fwd_5d | fwd_5d_date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +0.81% | 2024-02-27 | +8.65% | 2024-03-04 |
-| AAPL | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +0.81% | 2024-02-27 | -3.35% | 2024-03-04 |
-| ABBV | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +0.10% | 2024-02-27 | -0.98% | 2024-03-04 |
-| ABNB | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +1.87% | 2024-02-27 | +5.91% | 2024-03-04 |
-| ABT | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +0.60% | 2024-02-27 | +1.14% | 2024-03-04 |
-| ACGL | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | -0.07% | 2024-02-27 | -0.16% | 2024-03-04 |
-| ACN | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +0.11% | 2024-02-27 | +1.65% | 2024-03-04 |
-| ADBE | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | -1.43% | 2024-02-27 | +1.33% | 2024-03-04 |
-| ADI | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +0.03% | 2024-02-27 | +3.47% | 2024-03-04 |
-| ADM | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | -0.71% | 2024-02-27 | +0.09% | 2024-03-04 |
-| ADP | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | -0.88% | 2024-02-27 | -2.90% | 2024-03-04 |
-| ADSK | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | -0.16% | 2024-02-27 | +1.30% | 2024-03-04 |
-| AEE | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +0.69% | 2024-02-27 | +2.60% | 2024-03-04 |
-| AEP | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +4.09% | 2024-02-27 | +5.18% | 2024-03-04 |
-| AES | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | -2.89% | 2024-02-27 | +3.34% | 2024-03-04 |
-| AFL | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +0.64% | 2024-02-27 | +0.05% | 2024-03-04 |
-| AIG | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +0.88% | 2024-02-27 | +2.59% | 2024-03-04 |
-| AIZ | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +1.57% | 2024-02-27 | -0.51% | 2024-03-04 |
-| AJG | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | -0.20% | 2024-02-27 | -0.38% | 2024-03-04 |
-| AKAM | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | -0.29% | 2024-02-27 | +2.49% | 2024-03-04 |
-| ALB | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +5.82% | 2024-02-27 | +9.61% | 2024-03-04 |
-| ALGN | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +0.71% | 2024-02-27 | -0.90% | 2024-03-04 |
-| ALL | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | -0.16% | 2024-02-27 | -1.57% | 2024-03-04 |
-| ALLE | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +0.62% | 2024-02-27 | +0.23% | 2024-03-04 |
-| AMAT | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | -0.34% | 2024-02-27 | +2.92% | 2024-03-04 |
-| AMCR | rahiakil-grokbot | 2024-02-26 | main | False | +0.15 | -0.72% | 2024-02-27 | +1.72% | 2024-03-04 |
-| AMD | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +1.13% | 2024-02-27 | +16.68% | 2024-03-04 |
-| AME | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | -0.63% | 2024-02-27 | +1.24% | 2024-03-04 |
-| AMGN | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | -2.75% | 2024-02-27 | -2.44% | 2024-03-04 |
-| AMP | rahiakil-grokbot | 2024-02-26 | main | False | +0.00 | +0.19% | 2024-02-27 | +1.09% | 2024-03-04 |
+| A | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -1.51% | 2023-11-09 | +3.85% | 2023-11-15 |
+| AAPL | rahiakil-grokbot | 2023-11-08 | batch | True | +0.13 | -0.26% | 2023-11-09 | +2.93% | 2023-11-15 |
+| ABBV | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -2.81% | 2023-11-09 | -3.12% | 2023-11-15 |
+| ABNB | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -1.82% | 2023-11-09 | +9.09% | 2023-11-15 |
+| ABT | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -1.26% | 2023-11-09 | +3.44% | 2023-11-15 |
+| ACGL | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | +0.65% | 2023-11-09 | -1.74% | 2023-11-15 |
+| ACN | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -1.13% | 2023-11-09 | +2.42% | 2023-11-15 |
+| ADBE | rahiakil-grokbot | 2023-11-08 | batch | True | -0.19 | -1.29% | 2023-11-09 | +1.71% | 2023-11-15 |
+| ADI | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -1.05% | 2023-11-09 | +7.03% | 2023-11-15 |
+| ADM | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | +0.18% | 2023-11-09 | +3.71% | 2023-11-15 |
+| ADP | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | +0.46% | 2023-11-09 | +2.21% | 2023-11-15 |
+| ADSK | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -1.09% | 2023-11-09 | +4.44% | 2023-11-15 |
+| AEE | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -1.92% | 2023-11-09 | +0.12% | 2023-11-15 |
+| AEP | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -0.01% | 2023-11-09 | -0.96% | 2023-11-15 |
+| AFL | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | +0.72% | 2023-11-09 | +0.64% | 2023-11-15 |
+| AIG | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | +0.43% | 2023-11-09 | +1.44% | 2023-11-15 |
+| AIZ | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | +1.07% | 2023-11-09 | +0.18% | 2023-11-15 |
+| AJG | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | +0.49% | 2023-11-09 | -1.98% | 2023-11-15 |
+| AKAM | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -0.70% | 2023-11-09 | +1.36% | 2023-11-15 |
+| ALB | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -3.71% | 2023-11-09 | +7.32% | 2023-11-15 |
+| ALGN | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -3.24% | 2023-11-09 | +5.91% | 2023-11-15 |
+| ALL | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -0.22% | 2023-11-09 | +1.77% | 2023-11-15 |
+| ALLE | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -0.92% | 2023-11-09 | +4.51% | 2023-11-15 |
+| AMAT | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -0.73% | 2023-11-09 | +7.72% | 2023-11-15 |
+| AMCR | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -0.88% | 2023-11-09 | +3.09% | 2023-11-15 |
+| AMD | rahiakil-grokbot | 2023-11-08 | batch | True | +0.21 | -0.09% | 2023-11-09 | +3.88% | 2023-11-15 |
+| AME | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -0.30% | 2023-11-09 | +3.52% | 2023-11-15 |
+| AMGN | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -3.37% | 2023-11-09 | -0.08% | 2023-11-15 |
+| AMP | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -0.15% | 2023-11-09 | +3.35% | 2023-11-15 |
+| AMT | rahiakil-grokbot | 2023-11-08 | batch | True | +0.00 | -1.40% | 2023-11-09 | +6.21% | 2023-11-15 |
 
 ![Score against the next session](charts/forward_1d.png)
 
@@ -390,56 +507,57 @@ A call counts when the absolute score is at least 0.20 and the next session has 
 | au-owen-advanced | main | False | 3 | 1 | +0.46% | -0.37 | +33.33% |
 | au-priya-quant | main | False | 7 | 4 | +1.22% | +0.92 | +57.14% |
 | au-sam-regular | main | False | 5 | 5 | +1.28% | +0.34 | +100.00% |
-| rahiakil-grokbot | main | False | 19599 | 9960 | +0.08% | +0.22 | +50.82% |
+| rahiakil-grokbot | batch | True | 5 | 1 | -1.07% | +0.26 | +20.00% |
+| rahiakil-grokbot | main | False | 20560 | 1.05e+04 | +0.09% | +0.22 | +51.07% |
 
 ### Earlier main-branch reports
 
 These rows are on main, are not flagged synthetic, and are kept separate from the nightly batch.
 
-349637 usable main-branch sentiment rows. The first 40 are below. The rest stay in the graph.
+388244 usable main-branch sentiment rows. The first 40 are below. The rest stay in the graph.
 
 | ticker | sector | contributor | day | score | session_return | fwd_1d | fwd_5d | provisional |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | Health Care | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.41% | +0.81% | +8.65% | False |
-| AAPL | Information Technology | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.75% | +0.81% | -3.35% | False |
-| ABBV | Health Care | rahiakil-grokbot | 2024-02-26 | +0.00 | +0.40% | +0.10% | -0.98% | False |
-| ABNB | Consumer Discretionary | rahiakil-grokbot | 2024-02-26 | +0.00 | -2.22% | +1.87% | +5.91% | False |
-| ABT | Health Care | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.64% | +0.60% | +1.14% | False |
-| ACGL | Financials | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.01% | -0.07% | -0.16% | False |
-| ACN | Information Technology | rahiakil-grokbot | 2024-02-26 | +0.00 | +0.04% | +0.11% | +1.65% | False |
-| ADBE | Information Technology | rahiakil-grokbot | 2024-02-26 | +0.00 | +1.27% | -1.43% | +1.33% | False |
-| ADI | Information Technology | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.58% | +0.03% | +3.47% | False |
-| ADM | Consumer Staples | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.52% | -0.71% | +0.09% | False |
-| ADP | Industrials | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.91% | -0.88% | -2.90% | False |
-| ADSK | Information Technology | rahiakil-grokbot | 2024-02-26 | +0.00 | +0.06% | -0.16% | +1.30% | False |
-| AEE | Utilities | rahiakil-grokbot | 2024-02-26 | +0.00 | -1.08% | +0.69% | +2.60% | False |
-| AEP | Utilities | rahiakil-grokbot | 2024-02-26 | +0.00 | -2.04% | +4.09% | +5.18% | False |
-| AES | Utilities | rahiakil-grokbot | 2024-02-26 | +0.00 | -2.81% | -2.89% | +3.34% | False |
-| AFL | Financials | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.88% | +0.64% | +0.05% | False |
-| AIG | Financials | rahiakil-grokbot | 2024-02-26 | +0.00 | +0.00% | +0.88% | +2.59% | False |
-| AIZ | Financials | rahiakil-grokbot | 2024-02-26 | +0.00 | +0.32% | +1.57% | -0.51% | False |
-| AJG | Financials | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.39% | -0.20% | -0.38% | False |
-| AKAM | Information Technology | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.09% | -0.29% | +2.49% | False |
-| ALB | Materials | rahiakil-grokbot | 2024-02-26 | +0.00 | +0.72% | +5.82% | +9.61% | False |
-| ALGN | Health Care | rahiakil-grokbot | 2024-02-26 | +0.00 | -1.91% | +0.71% | -0.90% | False |
-| ALL | Financials | rahiakil-grokbot | 2024-02-26 | +0.00 | +0.42% | -0.16% | -1.57% | False |
-| ALLE | Industrials | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.46% | +0.62% | +0.23% | False |
-| AMAT | Information Technology | rahiakil-grokbot | 2024-02-26 | +0.00 | +3.24% | -0.34% | +2.92% | False |
-| AMCR | Materials | rahiakil-grokbot | 2024-02-26 | +0.15 | -1.40% | -0.72% | +1.72% | False |
-| AMD | Information Technology | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.29% | +1.13% | +16.68% | False |
-| AME | Industrials | rahiakil-grokbot | 2024-02-26 | +0.00 | +0.39% | -0.63% | +1.24% | False |
-| AMGN | Health Care | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.97% | -2.75% | -2.44% | False |
-| AMP | Financials | rahiakil-grokbot | 2024-02-26 | +0.00 | +0.20% | +0.19% | +1.09% | False |
-| AMT | Real Estate | rahiakil-grokbot | 2024-02-26 | +0.00 | -1.16% | -0.55% | +9.82% | False |
-| AMZN | Consumer Discretionary | rahiakil-grokbot | 2024-02-26 | +0.09 | -0.15% | -0.68% | +1.63% | False |
-| ANET | Information Technology | rahiakil-grokbot | 2024-02-26 | +0.00 | +2.27% | -0.67% | +5.19% | False |
-| AON | Financials | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.28% | +0.31% | +0.50% | False |
-| AOS | Industrials | rahiakil-grokbot | 2024-02-26 | +0.00 | +0.23% | +0.87% | +4.30% | False |
-| APA | Energy | rahiakil-grokbot | 2024-02-26 | +0.00 | -1.37% | +1.96% | +1.38% | False |
-| APD | Materials | rahiakil-grokbot | 2024-02-26 | +0.00 | -1.47% | +1.03% | +3.95% | False |
-| APH | Information Technology | rahiakil-grokbot | 2024-02-26 | +0.00 | +0.59% | -0.15% | +3.53% | False |
-| APO | Financials | rahiakil-grokbot | 2024-02-26 | +0.00 | -0.65% | -0.05% | +0.43% | False |
-| APP | Communication Services | rahiakil-grokbot | 2024-02-26 | +0.00 | +2.79% | +2.78% | +4.88% | False |
+| A | Health Care | rahiakil-grokbot | 2023-11-09 | +0.00 | -1.51% | +0.68% | +5.99% | False |
+| AAPL | Information Technology | rahiakil-grokbot | 2023-11-09 | -0.05 | -0.26% | +2.32% | +4.14% | False |
+| ABBV | Health Care | rahiakil-grokbot | 2023-11-09 | +0.00 | -2.81% | +0.40% | +0.17% | False |
+| ABNB | Consumer Discretionary | rahiakil-grokbot | 2023-11-09 | +0.17 | -1.82% | +2.28% | +9.31% | False |
+| ABT | Health Care | rahiakil-grokbot | 2023-11-09 | +0.00 | -1.26% | +0.45% | +7.17% | False |
+| ACGL | Financials | rahiakil-grokbot | 2023-11-09 | +0.00 | +0.65% | +1.51% | -1.13% | False |
+| ACN | Information Technology | rahiakil-grokbot | 2023-11-09 | +0.00 | -1.13% | +1.74% | +4.17% | False |
+| ADBE | Information Technology | rahiakil-grokbot | 2023-11-09 | -0.43 | -1.29% | +3.37% | +4.21% | False |
+| ADI | Information Technology | rahiakil-grokbot | 2023-11-09 | +0.00 | -1.05% | +3.11% | +7.60% | False |
+| ADM | Consumer Staples | rahiakil-grokbot | 2023-11-09 | +0.00 | +0.18% | +0.47% | +3.07% | False |
+| ADP | Industrials | rahiakil-grokbot | 2023-11-09 | +0.00 | +0.46% | +0.87% | +1.50% | False |
+| ADSK | Information Technology | rahiakil-grokbot | 2023-11-09 | +0.00 | -1.09% | +2.88% | +5.05% | False |
+| AEE | Utilities | rahiakil-grokbot | 2023-11-09 | +0.00 | -1.92% | +0.22% | +0.89% | False |
+| AEP | Utilities | rahiakil-grokbot | 2023-11-09 | +0.00 | -0.01% | +0.57% | +0.16% | False |
+| AFL | Financials | rahiakil-grokbot | 2023-11-09 | +0.00 | +0.72% | +0.72% | +0.78% | False |
+| AIG | Financials | rahiakil-grokbot | 2023-11-09 | +0.00 | +0.43% | +1.54% | +2.02% | False |
+| AIZ | Financials | rahiakil-grokbot | 2023-11-09 | +0.00 | +1.07% | +1.14% | -0.80% | False |
+| AJG | Financials | rahiakil-grokbot | 2023-11-09 | +0.00 | +0.49% | +0.61% | -0.51% | False |
+| AKAM | Information Technology | rahiakil-grokbot | 2023-11-09 | +0.00 | -0.70% | +0.89% | +1.44% | False |
+| ALB | Materials | rahiakil-grokbot | 2023-11-09 | +0.00 | -3.71% | +2.08% | +6.98% | False |
+| ALGN | Health Care | rahiakil-grokbot | 2023-11-09 | +0.00 | -3.24% | +2.56% | +8.42% | False |
+| ALL | Financials | rahiakil-grokbot | 2023-11-09 | +0.00 | -0.22% | +1.03% | +4.47% | False |
+| ALLE | Industrials | rahiakil-grokbot | 2023-11-09 | +0.00 | -0.92% | +2.33% | +4.77% | False |
+| AMAT | Information Technology | rahiakil-grokbot | 2023-11-09 | +0.00 | -0.73% | +5.25% | +8.13% | False |
+| AMCR | Materials | rahiakil-grokbot | 2023-11-09 | +0.00 | -0.88% | +0.89% | +3.23% | False |
+| AMD | Information Technology | rahiakil-grokbot | 2023-11-09 | +0.15 | -0.09% | +4.49% | +5.59% | False |
+| AME | Industrials | rahiakil-grokbot | 2023-11-09 | +0.00 | -0.30% | +2.27% | +4.41% | False |
+| AMGN | Health Care | rahiakil-grokbot | 2023-11-09 | +0.00 | -3.37% | +1.23% | +2.67% | False |
+| AMP | Financials | rahiakil-grokbot | 2023-11-09 | +0.00 | -0.15% | +1.36% | +3.72% | False |
+| AMT | Real Estate | rahiakil-grokbot | 2023-11-09 | +0.09 | -1.40% | +1.07% | +9.50% | False |
+| AMZN | Consumer Discretionary | rahiakil-grokbot | 2023-11-09 | +0.37 | -1.04% | +2.11% | +1.59% | False |
+| ANET | Information Technology | rahiakil-grokbot | 2023-11-09 | +0.00 | +0.97% | -2.27% | +0.78% | False |
+| AON | Financials | rahiakil-grokbot | 2023-11-09 | +0.00 | +1.29% | +0.68% | +0.57% | False |
+| AOS | Industrials | rahiakil-grokbot | 2023-11-09 | +0.00 | +0.32% | +2.03% | +5.98% | False |
+| APA | Energy | rahiakil-grokbot | 2023-11-09 | +0.00 | -0.95% | +1.54% | -1.40% | False |
+| APD | Materials | rahiakil-grokbot | 2023-11-09 | -0.07 | +1.56% | +0.56% | +3.64% | False |
+| APH | Information Technology | rahiakil-grokbot | 2023-11-09 | +0.00 | -0.12% | +1.82% | +5.28% | False |
+| APO | Financials | rahiakil-grokbot | 2023-11-09 | +0.00 | -0.61% | +0.84% | +3.06% | False |
+| APP | Communication Services | rahiakil-grokbot | 2023-11-09 | +0.00 | -1.10% | +10.36% | -1.89% | False |
+| APTV | Consumer Discretionary | rahiakil-grokbot | 2023-11-09 | +0.00 | -1.55% | +4.29% | +8.71% | False |
 
 ## Theme rules
 
@@ -465,7 +583,7 @@ A failed source is recorded here and left empty. The run does not substitute a g
 | close_mismatch | 13 |
 | industry_unresolved | 25 |
 | market_source | 1 |
-| no_session_bar | 22 |
+| no_session_bar | 751 |
 | sector_mismatch | 1 |
 | sector_unresolved | 983 |
 | username_mismatch | 1 |
@@ -513,7 +631,7 @@ A failed source is recorded here and left empty. The run does not substitute a g
 | market_source | stooq | Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq. | https://stooq.com/q/d/l/?s=spy.us&i=d |
 | no_session_bar | AAPL 2026-11-26 | The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty. | yahoo_chart_v8 |
 
-1006 further issue row(s) are in the graph and in `ingest_log.json`.
+1735 further issue row(s) are in the graph and in `ingest_log.json`.
 
 ## Queries
 
@@ -533,7 +651,3 @@ The tables above come from the Cypher files in `queries/`. Python computes Pears
 - `queries/contributor_reliability.cypher`
 - `queries/main_reports.cypher`
 - `queries/ingest_issues.cypher`
-
-## Chart notes
-
-- Sentiment charts were skipped because the batch table was empty.
