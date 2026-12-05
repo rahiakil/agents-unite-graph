@@ -1,6 +1,6 @@
 # Agents Unite graph report
 
-Generated 2026-12-05 15:07 UTC by agents-unite-graph 0.1.0 on Ladybug 0.22.3.
+Generated 2026-12-05 16:10 UTC by agents-unite-graph 0.1.0 on Ladybug 0.22.3.
 
 Ledger: `rahiakil/agents-unite` (public), read with `unauthenticated`.
 
@@ -49,26 +49,26 @@ The query links a theme in one sector to the same theme in a different sector on
 
 | from_sector | to_sector | theme | first_day | later_day | ticker_pairs |
 | --- | --- | --- | --- | --- | --- |
-| Financials | Industrials | Regulation | 2023-03-02 | 2026-12-01 | 6460 |
-| Financials | Industrials | Regulation | 2023-03-02 | 2026-12-02 | 6460 |
-| Financials | Industrials | Regulation | 2023-03-02 | 2026-12-03 | 6460 |
-| Financials | Industrials | Regulation | 2023-03-02 | 2026-12-04 | 6460 |
-| Financials | Industrials | Regulation | 2023-03-07 | 2026-12-03 | 6460 |
-| Financials | Industrials | Regulation | 2023-03-17 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2023-03-17 | 2026-12-01 | 6460 |
-| Financials | Industrials | Regulation | 2023-04-28 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2023-05-31 | 2026-12-02 | 6460 |
-| Financials | Industrials | Regulation | 2023-05-31 | 2026-12-03 | 6460 |
-| Financials | Industrials | Regulation | 2023-05-31 | 2026-12-04 | 6460 |
-| Financials | Industrials | Regulation | 2023-06-05 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2023-06-05 | 2026-12-01 | 6460 |
-| Financials | Industrials | Regulation | 2023-06-05 | 2026-12-02 | 6460 |
-| Financials | Industrials | Regulation | 2023-06-05 | 2026-12-04 | 6460 |
-| Financials | Industrials | Regulation | 2023-07-26 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2023-07-26 | 2026-12-01 | 6460 |
-| Financials | Industrials | Regulation | 2023-07-26 | 2026-12-03 | 6460 |
-| Financials | Industrials | Regulation | 2023-07-26 | 2026-12-04 | 6460 |
-| Financials | Industrials | Regulation | 2023-08-10 | 2026-12-03 | 6460 |
+| Financials | Industrials | Regulation | 2023-02-09 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2023-02-10 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2023-03-03 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2023-03-03 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2023-05-11 | 2026-12-03 | 6460 |
+| Financials | Industrials | Regulation | 2023-05-11 | 2026-12-04 | 6460 |
+| Financials | Industrials | Regulation | 2023-05-12 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2023-05-12 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2023-05-24 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2023-05-24 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2023-05-24 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2023-05-24 | 2026-12-03 | 6460 |
+| Financials | Industrials | Regulation | 2023-05-24 | 2026-12-04 | 6460 |
+| Financials | Industrials | Regulation | 2023-07-10 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2023-07-10 | 2026-12-03 | 6460 |
+| Financials | Industrials | Regulation | 2023-08-07 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2023-08-07 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2023-08-07 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2023-08-07 | 2026-12-03 | 6460 |
+| Financials | Industrials | Regulation | 2023-08-07 | 2026-12-04 | 6460 |
 
 ## Co-mentions
 
