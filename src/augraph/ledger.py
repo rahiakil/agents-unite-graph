@@ -224,11 +224,14 @@ def _clone(dest: Path, repo: str, token: str | None) -> None:
         shutil.rmtree(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     url = f"https://github.com/{repo}.git"
-    # Blobless clone: downloads tree and commit objects but not blobs until needed.
-    # This avoids the full 8 GB checkout while still allowing fast tree listings.
-    # Reports are read from git objects with cat-file instead of writing to disk.
+    # Shallow clone with blobs, no checkout. Reports are read from git objects
+    # with cat-file instead of writing ~1M files to disk. Do not add
+    # --filter=blob:none: then every cat-file read is its own lazy network
+    # fetch (about 0.4s each), which took the old layout past the 60 minute
+    # job limit and costs ~25 minutes even for ~3.5k compacted JSONL files.
+    # One packed download of the tip is far faster.
     proc = _git(
-        ["clone", "--depth", "1", "--filter=blob:none", "--no-checkout", "--origin", "origin", url, str(dest)],
+        ["clone", "--depth", "1", "--no-checkout", "--origin", "origin", url, str(dest)],
         cwd=dest.parent,
         token=token,
     )
