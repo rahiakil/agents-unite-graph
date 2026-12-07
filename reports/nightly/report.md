@@ -1,6 +1,6 @@
 # Agents Unite graph report
 
-Generated 2026-12-05 16:10 UTC by agents-unite-graph 0.1.0 on Ladybug 0.22.3.
+Generated 2026-12-07 07:35 UTC by agents-unite-graph 0.1.0 on Ladybug 0.22.3.
 
 Ledger: `rahiakil/agents-unite` (public), read with `unauthenticated`.
 
@@ -10,9 +10,9 @@ Post-close headlines describe the session that just finished. The forecast targe
 
 | Ref | Kind | Provisional | Pull request | Commit |
 | --- | --- | --- | --- | --- |
-| main | main | no |  | 48ce1fe86b0d |
+| main | main | no |  | 504e774e2005 |
 
-Price window requested: 2022-06-11 to 2026-12-06. Yahoo chart bars loaded for 1512 symbol(s). Stooq: Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq.
+Price window requested: 2021-11-14 to 2026-12-08. Yahoo chart bars loaded for 1512 symbol(s). Stooq: Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq.
 
 Focus session for the batch tables: **NaT**.
 
@@ -20,18 +20,18 @@ Focus session for the batch tables: **NaT**.
 
 | Item | Count |
 | --- | --- |
-| Reports loaded | 498598 |
+| Reports loaded | 569309 |
 | Batch cohort (open batch/ ref) | 0 |
-| Main cohort | 498598 |
+| Main cohort | 569309 |
 | Provisional (not on main) | 0 |
 | Flagged synthetic and excluded from efficacy tables | 6 |
-| Usable sentiment rows | 498592 |
+| Usable sentiment rows | 569303 |
 
 Graph counts from `queries/coverage.cypher`:
 
 | tickers | sentiment_edges |
 | --- | --- |
-| 1594 | 498598 |
+| 1595 | 569309 |
 
 ## Batch sentiment
 
@@ -49,26 +49,26 @@ The query links a theme in one sector to the same theme in a different sector on
 
 | from_sector | to_sector | theme | first_day | later_day | ticker_pairs |
 | --- | --- | --- | --- | --- | --- |
-| Financials | Industrials | Regulation | 2023-02-09 | 2026-12-01 | 6460 |
-| Financials | Industrials | Regulation | 2023-02-10 | 2026-12-01 | 6460 |
-| Financials | Industrials | Regulation | 2023-03-03 | 2026-12-01 | 6460 |
-| Financials | Industrials | Regulation | 2023-03-03 | 2026-12-02 | 6460 |
-| Financials | Industrials | Regulation | 2023-05-11 | 2026-12-03 | 6460 |
-| Financials | Industrials | Regulation | 2023-05-11 | 2026-12-04 | 6460 |
-| Financials | Industrials | Regulation | 2023-05-12 | 2026-12-01 | 6460 |
-| Financials | Industrials | Regulation | 2023-05-12 | 2026-12-02 | 6460 |
-| Financials | Industrials | Regulation | 2023-05-24 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2023-05-24 | 2026-12-01 | 6460 |
-| Financials | Industrials | Regulation | 2023-05-24 | 2026-12-02 | 6460 |
-| Financials | Industrials | Regulation | 2023-05-24 | 2026-12-03 | 6460 |
-| Financials | Industrials | Regulation | 2023-05-24 | 2026-12-04 | 6460 |
-| Financials | Industrials | Regulation | 2023-07-10 | 2026-12-02 | 6460 |
-| Financials | Industrials | Regulation | 2023-07-10 | 2026-12-03 | 6460 |
-| Financials | Industrials | Regulation | 2023-08-07 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2023-08-07 | 2026-12-01 | 6460 |
-| Financials | Industrials | Regulation | 2023-08-07 | 2026-12-02 | 6460 |
-| Financials | Industrials | Regulation | 2023-08-07 | 2026-12-03 | 6460 |
-| Financials | Industrials | Regulation | 2023-08-07 | 2026-12-04 | 6460 |
+| Financials | Industrials | Regulation | 2022-06-16 | 2026-12-03 | 6460 |
+| Financials | Industrials | Regulation | 2022-06-22 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2022-06-22 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2022-06-22 | 2026-12-03 | 6460 |
+| Financials | Industrials | Regulation | 2022-06-22 | 2026-12-04 | 6460 |
+| Financials | Industrials | Regulation | 2022-07-19 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2022-07-21 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2022-07-21 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2022-07-25 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2022-07-29 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2022-08-10 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2022-08-10 | 2026-12-03 | 6460 |
+| Financials | Industrials | Regulation | 2022-08-10 | 2026-12-04 | 6460 |
+| Financials | Industrials | Regulation | 2022-08-17 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2022-08-17 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2022-08-17 | 2026-12-04 | 6460 |
+| Financials | Industrials | Regulation | 2022-09-22 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2022-09-22 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2022-09-30 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2022-10-03 | 2026-12-04 | 6460 |
 
 ## Co-mentions
 
@@ -124,7 +124,7 @@ SPY is included as a benchmark when its bars were fetched. It is labeled `benchm
 | Cluster | Size | Members |
 | --- | --- | --- |
 | C01 | 256 | AAT, ABCB, ADC, AGNC, AKR, ALGN, ALLE, ALLY, AMCR, AMH, AOS, ARE, ARR, ASB, ASO, ATR, AUB, AVY, AWI, AX, AXP, BALL, BANC, BANF, BANR, BBT, BC, BCO, BFS, BKU, BMI, BNL, BOH, BRX, BXMT, BXP, CASH, CATY, CBRE, CBSH, CBU, CCK, CCS, CFFN, CFG, CFR, CHCO, CLX, COLB, COLM, CPF, CPT, CRH, CRI, CSL, CSR, CUBE, CUBI, CURB, CUZ, CVBF, CVCO, CWK, DCOM, DEA, DEI, DFH, DHI, DOC, DORM, EBC, ECL, EFC, EGBN, ELS, EPR, EPRT, ESS, EWBC, EXP, EXR, FBK, FBNC, FBP, FBRT, FCF, FCPT, FFBC, FFIN, FHB, FHN, FIBK, FITB, FNB, FND, FRT, FULT, GBCI, GIII, GLPI, GNL, GRBK, GTY, HAFC, HAYW, HBAN, HCSG, HD, HFWA, HGV, HIW, HNI, HOMB, HOPE, HR, HSIC, HTH, IBOC, IBP, INDB, INVH, IRT, IVT, JHX, JLL, KBH, KEY, KIM, KRC, KRG, KTB, LCII, LEN, LGIH, LKFN, LOW, LPX, LULU, LZB, MAA, MAC, MAS, MBC, MBIN, MHK, MHO, MLKN, MLM, MRP, MTB, MTH, NATL, NBHC, NBTB, NDAQ, NIC, NKE, NLY, NNN, NTST, NVR, NVST, NWBI, NX, NXST, O, OC, OFG, OMC, ONB, OZK, PATK, PB, PECO, PFBC, PFS, PHM, PII, PKG, PMT, PNC, PNFP, POOL, PPG, PRG, PRK, PSA, PVH, R, REG, RF, RH, RITM, RNST, RPM, SBCF, SBH, SBSI, SFBS, SFNC, SGI, SHW, SKT, SKY, SLG, SLGN, SMG, SMP, SMPL, SPG, SSB, SSD, STBA, STWD, SUI, SW, TFC, TFIN, THO, TMP, TOL, TREX, TRMK, TRST, TSCO, UA, UAA, UBSI, UCB, UDR, UE, UFPI, UMBF, UPBD, USB, VICI, VLY, VMC, VMRK, VNO, WABC, WAFD, WAL, WD, WDFC, WGO, WHR, WPC, WSBC, WSFS, WTFC, WWW, WY, XRAY, YETI, ZION |
-| C02 | 219 | AA, AAON, ACLS, ACMR, ADEA, ADI, AEIS, AGX, AIT, ALAB, ALGM, AMAT, AMD, AME, AMKR, ANET, AOSL, APG, APH, ARM, ARMK, AROC, ARW, ASML, ATI, AVAV, AVGO, AVT, AZZ, BDC, BE, BHE, BWA, BWXT, CAT, CDNS, CEG, CENX, CGNX, CIEN, CLF, CLSK, CMC, CMI, COHR, COHU, CR, CRS, CRWV, CSCO, CTS, CW, DCI, DELL, DGII, DIOD, DLR, DNOW, DOCN, DOV, DXPE, DY, ECG, ECHO, EME, EMR, ENS, ENTG, EQIX, ESE, ESI, ETN, EXTR, FCX, FELE, FIX, FLEX, FLR, FLS, FN, FORM, GEV, GLW, GNRC, GTES, GVA, HLIT, HPE, HUBB, HWM, HXL, IBKR, ICHR, IESC, IEX, INTC, IPGP, IR, IRDM, IRM, ITT, JBL, JCI, KEYS, KGS, KLAC, KLIC, KMT, KN, KTOS, LBRT, LECO, LEU, LFUS, LITE, LRCX, LSCC, MARA, MCHP, MIR, MKSI, MLI, MOG.A, MP, MPWR, MRCY, MRVL, MTRN, MTSI, MTUS, MTZ, MU, MXL, MYRG, NBIS, NDSN, NGVT, NOVT, NPO, NRG, NTAP, NTCT, NUE, NVDA, NVT, NXPI, ON, ONTO, ORCL, P, PDFS, PENG, PH, PI, PLAB, PLXS, POWI, POWL, PRIM, PRLB, PWR, Q, QCOM, QQQ, RAL, RBC, RKLB, RMBS, ROG, ROK, RRX, RS, SANM, SEI, SITM, SLAB, SMCI, SMTC, SNDK, SNPS, SNX, SOLS, SPCX, SPXC, SPY, ST, STLD, STRL, STX, SXI, TDY, TEL, TER, TKR, TLN, TPC, TSLA, TSM, TT, TTMI, TXN, UCTT, URI, VECO, VIAV, VICR, VMI, VRT, VSAT, VSH, VST, WAB, WCC, WDC, WS, WSC, WT, WTS, WWD |
+| C02 | 218 | AA, AAON, ACLS, ACMR, ADEA, ADI, AEIS, AGX, AIT, ALAB, ALGM, AMAT, AMD, AME, AMKR, ANET, AOSL, APG, APH, ARM, ARMK, AROC, ARW, ASML, ATI, AVAV, AVGO, AVT, AZZ, BDC, BE, BHE, BWA, BWXT, CAT, CDNS, CEG, CENX, CGNX, CIEN, CLF, CLSK, CMC, CMI, COHR, COHU, CR, CRS, CRWV, CSCO, CTS, CW, DCI, DELL, DGII, DIOD, DLR, DNOW, DOCN, DOV, DXPE, DY, ECG, ECHO, EME, EMR, ENS, ENTG, EQIX, ESE, ESI, ETN, EXTR, FCX, FELE, FIX, FLEX, FLR, FLS, FN, FORM, GEV, GLW, GNRC, GTES, GVA, HLIT, HPE, HUBB, HWM, HXL, IBKR, ICHR, IESC, IEX, INTC, IPGP, IR, IRDM, IRM, ITT, JBL, JCI, KEYS, KGS, KLAC, KLIC, KMT, KN, KTOS, LBRT, LECO, LEU, LFUS, LITE, LRCX, LSCC, MARA, MCHP, MIR, MKSI, MLI, MOG.A, MP, MPWR, MRCY, MRVL, MTRN, MTSI, MTUS, MTZ, MU, MXL, MYRG, NBIS, NDSN, NGVT, NOVT, NPO, NRG, NTAP, NTCT, NUE, NVDA, NVT, NXPI, ON, ONTO, ORCL, P, PDFS, PENG, PH, PI, PLAB, PLXS, POWI, POWL, PRIM, PRLB, PWR, Q, QCOM, QQQ, RAL, RBC, RKLB, RMBS, ROG, ROK, RRX, RS, SANM, SEI, SLAB, SMCI, SMTC, SNDK, SNPS, SNX, SOLS, SPCX, SPXC, SPY, ST, STLD, STRL, STX, SXI, TDY, TEL, TER, TKR, TLN, TPC, TSLA, TSM, TT, TTMI, TXN, UCTT, URI, VECO, VIAV, VICR, VMI, VRT, VSAT, VSH, VST, WAB, WCC, WDC, WS, WSC, WT, WTS, WWD |
 | C03 | 100 | AAL, AIR, ALGT, ALK, AMP, APAM, APLE, APO, ARES, ATMU, AYI, BAC, BEN, BLK, BNY, BX, C, CALY, CARR, CCL, CG, CHH, CNO, CNS, CRBG, CVNA, CXT, DAL, DASH, DAVE, DRH, EQH, ESAB, EVR, FERG, FHI, FOXF, FTV, GE, GS, H, HE, HLI, HLNE, HLT, HST, IDCC, IVZ, J, JBLU, JEF, JOE, JPM, JXN, KKR, KMX, LAZ, LNC, LUV, MAR, MC, MELI, MET, MS, NCLH, NTRS, PEB, PFG, PHIN, PIPR, PJT, PK, PRSU, PRU, PYPL, RCL, RHP, RJF, SARO, SBUX, SF, SHO, SOFI, STT, TDG, TNL, TROW, TTC, UAL, UBER, USLM, VAC, VCTR, VOYA, VRTS, VSEC, WFC, WH, XHR, XYZ |
 | C04 | 63 | AEE, AGO, ATO, AVA, AWK, AWR, BF.B, CAG, CCEP, CHD, CL, CMS, COST, CPB, CPK, CWST, CWT, D, DTE, DUK, ED, ES, ETR, EVRG, EXC, FE, FIZZ, GIS, HSY, IDA, JBGS, KDP, KHC, KMB, KO, LNT, MDLZ, MKC, MSEX, NEE, NI, NJR, NWN, OGE, OGS, OTIS, PEG, PEP, PG, POST, PPL, REYN, RSG, SJM, SO, SR, STZ, UTL, WEC, WM, WMT, WTRG, XEL |
 | C05 | 55 | ABT, AHCO, BBY, BCPC, BDX, BKNG, BRK.B, CARG, CDW, CNM, CNMD, CON, COO, DECK, DIS, DUOL, EEFT, EVTC, FOUR, GEHC, HCA, ICE, ICUI, IIPR, ISRG, JKHY, KD, LIVN, LMAT, LVS, LYFT, MA, MCO, MDT, MSCI, NFLX, OMCL, PODD, SIRI, SPGI, STE, SYK, TFX, THC, UFPT, UHS, ULTA, V, VFC, VYX, WMG, WYNN, YELP, YOU, ZBH |
@@ -336,40 +336,40 @@ A row means the leader's return at time t has Pearson correlation `strength` wit
 
 A call counts when the absolute score is at least 0.20 and the next session has a market return. Alignment means the score and that next-session return have the same sign. Synthetic reports are excluded.
 
-495526 score(s) have a forward return.
+566231 score(s) have a forward return.
 
 | ticker | contributor | day | cohort | provisional | score | fwd_1d | fwd_1d_date | fwd_5d | fwd_5d_date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +2.03% | 2022-12-29 | +2.87% | 2023-01-05 |
-| AAPL | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +2.83% | 2022-12-29 | -0.81% | 2023-01-05 |
-| ABBV | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +0.20% | 2022-12-29 | +0.78% | 2023-01-05 |
-| ABNB | rahiakil-grokbot | 2022-12-28 | main | False | +0.03 | +3.32% | 2022-12-29 | +6.33% | 2023-01-05 |
-| ABT | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +2.30% | 2022-12-29 | +2.75% | 2023-01-05 |
-| ACGL | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +0.81% | 2022-12-29 | +0.54% | 2023-01-05 |
-| ACN | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +2.00% | 2022-12-29 | -0.05% | 2023-01-05 |
-| ADBE | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +2.82% | 2022-12-29 | +0.03% | 2023-01-05 |
-| ADI | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +2.31% | 2022-12-29 | -0.37% | 2023-01-05 |
-| ADM | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | -0.53% | 2022-12-29 | -10.03% | 2023-01-05 |
-| ADP | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +1.16% | 2022-12-29 | -1.77% | 2023-01-05 |
-| ADSK | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +3.42% | 2022-12-29 | +0.09% | 2023-01-05 |
-| AEE | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +0.70% | 2022-12-29 | -3.78% | 2023-01-05 |
-| AEP | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +0.68% | 2022-12-29 | -1.66% | 2023-01-05 |
-| AFL | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +0.85% | 2022-12-29 | +0.04% | 2023-01-05 |
-| AIG | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +1.18% | 2022-12-29 | +0.99% | 2023-01-05 |
-| AIZ | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +2.15% | 2022-12-29 | +1.77% | 2023-01-05 |
-| AJG | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +1.18% | 2022-12-29 | -0.80% | 2023-01-05 |
-| AKAM | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +1.44% | 2022-12-29 | +1.34% | 2023-01-05 |
-| ALB | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +1.60% | 2022-12-29 | +2.14% | 2023-01-05 |
-| ALGN | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +5.24% | 2022-12-29 | +9.05% | 2023-01-05 |
-| ALL | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +0.73% | 2022-12-29 | +2.89% | 2023-01-05 |
-| ALLE | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +2.32% | 2022-12-29 | +3.29% | 2023-01-05 |
-| AMAT | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +3.09% | 2022-12-29 | +3.92% | 2023-01-05 |
-| AMCR | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +0.92% | 2022-12-29 | +0.08% | 2023-01-05 |
-| AMD | rahiakil-grokbot | 2022-12-28 | main | False | -0.07 | +3.60% | 2022-12-29 | -0.38% | 2023-01-05 |
-| AME | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +1.45% | 2022-12-29 | -0.27% | 2023-01-05 |
-| AMGN | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +0.67% | 2022-12-29 | +2.08% | 2023-01-05 |
-| AMP | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +2.55% | 2022-12-29 | +1.38% | 2023-01-05 |
-| AMT | rahiakil-grokbot | 2022-12-28 | main | False | +0.00 | +2.68% | 2022-12-29 | +0.97% | 2023-01-05 |
+| A | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -0.47% | 2022-06-03 | -3.84% | 2022-06-09 |
+| AAPL | rahiakil-grokbot | 2022-06-02 | main | False | +0.05 | -3.86% | 2022-06-03 | -5.67% | 2022-06-09 |
+| ABBV | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | +0.29% | 2022-06-03 | -0.90% | 2022-06-09 |
+| ABNB | rahiakil-grokbot | 2022-06-02 | main | False | +0.18 | -1.18% | 2022-06-03 | -4.57% | 2022-06-09 |
+| ABT | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -0.80% | 2022-06-03 | -4.08% | 2022-06-09 |
+| ACGL | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -1.58% | 2022-06-03 | -3.50% | 2022-06-09 |
+| ACN | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -0.54% | 2022-06-03 | -3.65% | 2022-06-09 |
+| ADBE | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -2.61% | 2022-06-03 | -3.37% | 2022-06-09 |
+| ADI | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -2.36% | 2022-06-03 | -4.51% | 2022-06-09 |
+| ADM | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -1.53% | 2022-06-03 | -3.70% | 2022-06-09 |
+| ADP | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -1.35% | 2022-06-03 | -3.12% | 2022-06-09 |
+| ADSK | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -2.67% | 2022-06-03 | -8.89% | 2022-06-09 |
+| AEE | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -0.85% | 2022-06-03 | -3.82% | 2022-06-09 |
+| AEP | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -0.29% | 2022-06-03 | -3.90% | 2022-06-09 |
+| AFL | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -1.46% | 2022-06-03 | -3.79% | 2022-06-09 |
+| AIG | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -1.51% | 2022-06-03 | -3.94% | 2022-06-09 |
+| AIZ | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | +0.26% | 2022-06-03 | -0.65% | 2022-06-09 |
+| AJG | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -1.31% | 2022-06-03 | -4.51% | 2022-06-09 |
+| AKAM | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -1.85% | 2022-06-03 | -2.84% | 2022-06-09 |
+| ALB | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -0.21% | 2022-06-03 | -3.63% | 2022-06-09 |
+| ALGN | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -3.96% | 2022-06-03 | -7.84% | 2022-06-09 |
+| ALL | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -1.63% | 2022-06-03 | -4.69% | 2022-06-09 |
+| ALLE | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -2.34% | 2022-06-03 | -4.89% | 2022-06-09 |
+| AMAT | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -2.02% | 2022-06-03 | -8.60% | 2022-06-09 |
+| AMCR | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -0.45% | 2022-06-03 | -2.08% | 2022-06-09 |
+| AMD | rahiakil-grokbot | 2022-06-02 | main | False | +0.08 | -2.11% | 2022-06-03 | -9.02% | 2022-06-09 |
+| AME | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -0.65% | 2022-06-03 | -3.39% | 2022-06-09 |
+| AMGN | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | +0.07% | 2022-06-03 | -2.63% | 2022-06-09 |
+| AMP | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | -1.55% | 2022-06-03 | -3.60% | 2022-06-09 |
+| AMT | rahiakil-grokbot | 2022-06-02 | main | False | +0.00 | +1.67% | 2022-06-03 | -0.82% | 2022-06-09 |
 
 ![Score against the next session](charts/forward_1d.png)
 
@@ -384,56 +384,56 @@ A call counts when the absolute score is at least 0.20 and the next session has 
 | au-owen-advanced | main | False | 4 | 2 | +0.36% | -0.08 | +50.00% |
 | au-priya-quant | main | False | 10 | 7 | -0.42% | +0.46 | +70.00% |
 | au-sam-regular | main | False | 6 | 6 | +1.02% | +0.23 | +100.00% |
-| rahiakil-grokbot | main | False | 22890 | 1.171e+04 | +0.08% | +0.22 | +51.14% |
+| rahiakil-grokbot | main | False | 23773 | 1.215e+04 | +0.07% | +0.22 | +51.11% |
 
 ### Earlier main-branch reports
 
 These rows are on main, are not flagged synthetic, and are kept separate from the nightly batch.
 
-498592 usable main-branch sentiment rows. The first 40 are below. The rest stay in the graph.
+569303 usable main-branch sentiment rows. The first 40 are below. The rest stay in the graph.
 
 | ticker | sector | contributor | day | score | session_return | fwd_1d | fwd_5d | provisional |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | Health Care | rahiakil-grokbot | 2022-12-28 | +0.00 | -0.98% | +2.03% | +2.87% | False |
-| AAPL | Information Technology | rahiakil-grokbot | 2022-12-28 | +0.00 | -3.07% | +2.83% | -0.81% | False |
-| ABBV | Health Care | rahiakil-grokbot | 2022-12-28 | +0.00 | -0.47% | +0.20% | +0.78% | False |
-| ABNB | Consumer Discretionary | rahiakil-grokbot | 2022-12-28 | +0.03 | -1.20% | +3.32% | +6.33% | False |
-| ABT | Health Care | rahiakil-grokbot | 2022-12-28 | +0.00 | -0.68% | +2.30% | +2.75% | False |
-| ACGL | Financials | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.60% | +0.81% | +0.54% | False |
-| ACN | Information Technology | rahiakil-grokbot | 2022-12-28 | +0.00 | -0.83% | +2.00% | -0.05% | False |
-| ADBE | Information Technology | rahiakil-grokbot | 2022-12-28 | +0.00 | -2.02% | +2.82% | +0.03% | False |
-| ADI | Information Technology | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.18% | +2.31% | -0.37% | False |
-| ADM | Consumer Staples | rahiakil-grokbot | 2022-12-28 | +0.00 | -2.39% | -0.53% | -10.03% | False |
-| ADP | Industrials | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.32% | +1.16% | -1.77% | False |
-| ADSK | Information Technology | rahiakil-grokbot | 2022-12-28 | +0.00 | -2.36% | +3.42% | +0.09% | False |
-| AEE | Utilities | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.00% | +0.70% | -3.78% | False |
-| AEP | Utilities | rahiakil-grokbot | 2022-12-28 | +0.00 | -0.97% | +0.68% | -1.66% | False |
-| AFL | Financials | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.07% | +0.85% | +0.04% | False |
-| AIG | Financials | rahiakil-grokbot | 2022-12-28 | +0.00 | -0.69% | +1.18% | +0.99% | False |
-| AIZ | Financials | rahiakil-grokbot | 2022-12-28 | +0.00 | -0.49% | +2.15% | +1.77% | False |
-| AJG | Financials | rahiakil-grokbot | 2022-12-28 | +0.00 | -0.70% | +1.18% | -0.80% | False |
-| AKAM | Information Technology | rahiakil-grokbot | 2022-12-28 | +0.00 | +0.00% | +1.44% | +1.34% | False |
-| ALB | Materials | rahiakil-grokbot | 2022-12-28 | +0.00 | -0.06% | +1.60% | +2.14% | False |
-| ALGN | Health Care | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.47% | +5.24% | +9.05% | False |
-| ALL | Financials | rahiakil-grokbot | 2022-12-28 | +0.00 | -0.43% | +0.73% | +2.89% | False |
-| ALLE | Industrials | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.57% | +2.32% | +3.29% | False |
-| AMAT | Information Technology | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.16% | +3.09% | +3.92% | False |
-| AMCR | Materials | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.41% | +0.92% | +0.08% | False |
-| AMD | Information Technology | rahiakil-grokbot | 2022-12-28 | -0.07 | -1.11% | +3.60% | -0.38% | False |
-| AME | Industrials | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.26% | +1.45% | -0.27% | False |
-| AMGN | Health Care | rahiakil-grokbot | 2022-12-28 | +0.00 | -0.75% | +0.67% | +2.08% | False |
-| AMP | Financials | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.25% | +2.55% | +1.38% | False |
-| AMT | Real Estate | rahiakil-grokbot | 2022-12-28 | +0.00 | -0.38% | +2.68% | +0.97% | False |
-| AMZN | Consumer Discretionary | rahiakil-grokbot | 2022-12-28 | +0.07 | -1.47% | +2.88% | +1.59% | False |
-| ANET | Information Technology | rahiakil-grokbot | 2022-12-28 | +0.00 | +0.26% | +2.27% | -8.12% | False |
-| AON | Financials | rahiakil-grokbot | 2022-12-28 | +0.00 | -0.49% | +1.29% | +0.28% | False |
-| AOS | Industrials | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.56% | +1.57% | +4.60% | False |
-| APA | Energy | rahiakil-grokbot | 2022-12-28 | +0.00 | -5.16% | +1.62% | -7.57% | False |
-| APD | Materials | rahiakil-grokbot | 2022-12-28 | +0.00 | -0.82% | +0.57% | -2.02% | False |
-| APH | Information Technology | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.91% | +2.31% | +2.42% | False |
-| APO | Financials | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.40% | +1.68% | +0.69% | False |
-| APP | Communication Services | rahiakil-grokbot | 2022-12-28 | +0.00 | +1.08% | +10.96% | +4.79% | False |
-| APTV | Consumer Discretionary | rahiakil-grokbot | 2022-12-28 | +0.00 | -1.33% | +3.91% | +6.18% | False |
+| A | Health Care | rahiakil-grokbot | 2022-06-02 | +0.00 | +4.88% | -0.47% | -3.84% | False |
+| AAPL | Information Technology | rahiakil-grokbot | 2022-06-02 | +0.05 | +1.68% | -3.86% | -5.67% | False |
+| ABBV | Health Care | rahiakil-grokbot | 2022-06-02 | +0.00 | +0.50% | +0.29% | -0.90% | False |
+| ABNB | Consumer Discretionary | rahiakil-grokbot | 2022-06-02 | +0.18 | +3.89% | -1.18% | -4.57% | False |
+| ABT | Health Care | rahiakil-grokbot | 2022-06-02 | +0.00 | +2.11% | -0.80% | -4.08% | False |
+| ACGL | Financials | rahiakil-grokbot | 2022-06-02 | +0.00 | +1.50% | -1.58% | -3.50% | False |
+| ACN | Information Technology | rahiakil-grokbot | 2022-06-02 | +0.00 | +2.67% | -0.54% | -3.65% | False |
+| ADBE | Information Technology | rahiakil-grokbot | 2022-06-02 | +0.00 | +5.53% | -2.61% | -3.37% | False |
+| ADI | Information Technology | rahiakil-grokbot | 2022-06-02 | +0.00 | +2.71% | -2.36% | -4.51% | False |
+| ADM | Consumer Staples | rahiakil-grokbot | 2022-06-02 | +0.00 | +3.01% | -1.53% | -3.70% | False |
+| ADP | Industrials | rahiakil-grokbot | 2022-06-02 | +0.00 | +2.00% | -1.35% | -3.12% | False |
+| ADSK | Information Technology | rahiakil-grokbot | 2022-06-02 | +0.00 | +3.24% | -2.67% | -8.89% | False |
+| AEE | Utilities | rahiakil-grokbot | 2022-06-02 | +0.00 | -0.28% | -0.85% | -3.82% | False |
+| AEP | Utilities | rahiakil-grokbot | 2022-06-02 | +0.00 | +0.21% | -0.29% | -3.90% | False |
+| AFL | Financials | rahiakil-grokbot | 2022-06-02 | +0.00 | -0.20% | -1.46% | -3.79% | False |
+| AIG | Financials | rahiakil-grokbot | 2022-06-02 | +0.00 | +0.57% | -1.51% | -3.94% | False |
+| AIZ | Financials | rahiakil-grokbot | 2022-06-02 | +0.00 | +0.95% | +0.26% | -0.65% | False |
+| AJG | Financials | rahiakil-grokbot | 2022-06-02 | +0.00 | +2.73% | -1.31% | -4.51% | False |
+| AKAM | Information Technology | rahiakil-grokbot | 2022-06-02 | +0.00 | +1.59% | -1.85% | -2.84% | False |
+| ALB | Materials | rahiakil-grokbot | 2022-06-02 | +0.00 | +4.65% | -0.21% | -3.63% | False |
+| ALGN | Health Care | rahiakil-grokbot | 2022-06-02 | +0.00 | +7.43% | -3.96% | -7.84% | False |
+| ALL | Financials | rahiakil-grokbot | 2022-06-02 | +0.00 | +0.22% | -1.63% | -4.69% | False |
+| ALLE | Industrials | rahiakil-grokbot | 2022-06-02 | +0.00 | +2.03% | -2.34% | -4.89% | False |
+| AMAT | Information Technology | rahiakil-grokbot | 2022-06-02 | +0.00 | +2.51% | -2.02% | -8.60% | False |
+| AMCR | Materials | rahiakil-grokbot | 2022-06-02 | +0.00 | +1.97% | -0.45% | -2.08% | False |
+| AMD | Information Technology | rahiakil-grokbot | 2022-06-02 | +0.08 | +7.28% | -2.11% | -9.02% | False |
+| AME | Industrials | rahiakil-grokbot | 2022-06-02 | +0.00 | +2.31% | -0.65% | -3.39% | False |
+| AMGN | Health Care | rahiakil-grokbot | 2022-06-02 | +0.00 | -2.03% | +0.07% | -2.63% | False |
+| AMP | Financials | rahiakil-grokbot | 2022-06-02 | +0.00 | +1.91% | -1.55% | -3.60% | False |
+| AMT | Real Estate | rahiakil-grokbot | 2022-06-02 | +0.00 | +3.88% | +1.67% | -0.82% | False |
+| AMZN | Consumer Discretionary | rahiakil-grokbot | 2022-06-02 | +0.14 | +3.15% | -2.52% | -7.46% | False |
+| ANET | Information Technology | rahiakil-grokbot | 2022-06-02 | +0.00 | +4.40% | -2.80% | -7.28% | False |
+| AON | Financials | rahiakil-grokbot | 2022-06-02 | +0.00 | +2.97% | -3.61% | -7.01% | False |
+| AOS | Industrials | rahiakil-grokbot | 2022-06-02 | +0.00 | +1.19% | -0.52% | -0.57% | False |
+| APA | Energy | rahiakil-grokbot | 2022-06-02 | +0.00 | -0.31% | +1.75% | +5.41% | False |
+| APD | Materials | rahiakil-grokbot | 2022-06-02 | +0.00 | +3.84% | -0.23% | +0.30% | False |
+| APH | Information Technology | rahiakil-grokbot | 2022-06-02 | +0.00 | +3.90% | -1.53% | -3.95% | False |
+| APO | Financials | rahiakil-grokbot | 2022-06-02 | +0.00 | +1.32% | -1.28% | -3.19% | False |
+| APP | Communication Services | rahiakil-grokbot | 2022-06-02 | +0.00 | +6.89% | -3.71% | -1.59% | False |
+| APTV | Consumer Discretionary | rahiakil-grokbot | 2022-06-02 | +0.00 | +3.13% | -4.16% | -3.31% | False |
 
 ## Theme rules
 
@@ -456,12 +456,12 @@ A failed source is recorded here and left empty. The run does not substitute a g
 
 | kind | count |
 | --- | --- |
-| close_mismatch | 18 |
+| close_mismatch | 19 |
 | industry_unresolved | 26 |
 | market_source | 1 |
-| no_session_bar | 1549 |
+| no_session_bar | 1555 |
 | sector_mismatch | 1 |
-| sector_unresolved | 983 |
+| sector_unresolved | 984 |
 | username_mismatch | 1 |
 
 | kind | target | message | source |
@@ -482,6 +482,7 @@ A failed source is recorded here and left empty. The run does not substitute a g
 | close_mismatch | QCOM 2026-12-03 | Report close 166.0100 and yahoo_chart_v8 close 169.0300 differ by 1.8%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | QQQ 2026-12-03 | Report close 657.4700 and yahoo_chart_v8 close 672.1600 differ by 2.2%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | RTX 2026-11-25 | Report close 198.4800 and yahoo_chart_v8 close 196.1900 differ by 1.2%. Returns use the market bar. | yahoo_chart_v8 |
+| close_mismatch | SITM 2026-12-04 | Report close 424.3100 and yahoo_chart_v8 close 141.4365 differ by 200.0%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | SOFI 2026-11-25 | Report close 13.3700 and yahoo_chart_v8 close 13.0700 differ by 2.3%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | XOM 2026-11-25 | Report close 160.1800 and yahoo_chart_v8 close 158.0800 differ by 1.3%. Returns use the market bar. | yahoo_chart_v8 |
 | industry_unresolved | AAL | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
@@ -505,9 +506,8 @@ A failed source is recorded here and left empty. The run does not substitute a g
 | industry_unresolved | MSTR | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
 | industry_unresolved | PDD | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
 | industry_unresolved | PINS | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
-| industry_unresolved | QQQ | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
 
-2539 further issue row(s) are in the graph and in `ingest_log.json`.
+2547 further issue row(s) are in the graph and in `ingest_log.json`.
 
 ## Queries
 
