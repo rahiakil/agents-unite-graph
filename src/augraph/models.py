@@ -44,6 +44,7 @@ class ReportDoc:
     use_in_analysis: bool
     content_hash: str
     sources: list[SourceDoc] = field(default_factory=list)
+    format_source: str = "markdown"  # "markdown" or "jsonl"
 
 
 @dataclass

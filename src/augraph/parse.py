@@ -1,4 +1,9 @@
-"""Turn a ledger report markdown file and its sources JSON into records."""
+"""Turn a ledger report markdown file and its sources JSON into records.
+
+Supports both formats:
+- Old: data/DATE/TICKER/report.<user>.md + sources.<user>.json
+- New: data/TICKER/YEAR.jsonl (one JSON line per report with sources inline)
+"""
 
 from __future__ import annotations
 
@@ -255,29 +260,41 @@ def parse_report(
 
 
 def dedupe_reports(reports: list[ReportDoc], issues: list[Issue]) -> list[ReportDoc]:
-    """Prefer main when the same file body also sits on an open batch ref.
+    """Deduplicate reports, preferring main over batch refs and compacted over inbox.
 
+    When the same (date, ticker, user) appears in both JSONL (compacted) and markdown (inbox),
+    keep the JSONL version to avoid duplicates during the migration.
+    
     A different body on an open ref is kept and stays flagged provisional.
     """
-    grouped: dict[tuple[str, str, str, str], list[ReportDoc]] = {}
+    # First group by logical identity: (date, ticker, user)
+    by_identity: dict[tuple[str, str, str], list[ReportDoc]] = {}
     for report in reports:
-        key = (report.session_date.isoformat(), report.ticker, report.username, report.content_hash)
-        grouped.setdefault(key, []).append(report)
-
+        key = (report.session_date.isoformat(), report.ticker, report.username)
+        by_identity.setdefault(key, []).append(report)
+    
     kept: list[ReportDoc] = []
     dropped: list[tuple[str, str]] = []
-    for key, group in grouped.items():
-        mains = [item for item in group if item.source_kind == "main"]
-        if mains:
-            kept.append(mains[0])
-            for extra in group:
-                if extra is not mains[0]:
-                    dropped.append((extra.source_ref, extra.path))
-            continue
-        ordered = sorted(group, key=lambda item: (item.source_kind != "open_pr", item.source_ref))
-        kept.append(ordered[0])
-        for extra in ordered[1:]:
-            dropped.append((extra.source_ref, extra.path))
+    
+    for identity_key, group in by_identity.items():
+        # Further group by content hash
+        by_hash: dict[str, list[ReportDoc]] = {}
+        for report in group:
+            by_hash.setdefault(report.content_hash, []).append(report)
+        
+        # For each unique content hash, keep one copy
+        for hash_group in by_hash.values():
+            # Priority: main > batch, and JSONL (compacted) > markdown (inbox)
+            def priority(item: ReportDoc) -> tuple[int, int, str]:
+                is_main = 0 if item.source_kind == "main" else 1
+                is_jsonl = 0 if item.format_source == "jsonl" else 1
+                return (is_main, is_jsonl, item.source_ref)
+            
+            ordered = sorted(hash_group, key=priority)
+            kept.append(ordered[0])
+            for extra in ordered[1:]:
+                dropped.append((extra.source_ref, extra.path))
+    
     if dropped:
         by_ref: dict[str, int] = {}
         for source_ref, _path in dropped:
@@ -333,3 +350,131 @@ def local_sources_path(report_path: str) -> str | None:
         slug = name[len("report.") : -len(".md")]
         return str(path.with_name(f"sources.{slug}.json"))
     return None
+
+
+def parse_jsonl_record(
+    rec: dict,
+    *,
+    source_ref: str,
+    source_kind: str,
+    provisional: bool,
+    pr_number: int | None,
+    pr_url: str | None,
+    issues: list[Issue],
+    jsonl_path: str,
+) -> ReportDoc | None:
+    """Parse a compacted JSONL record into a ReportDoc.
+
+    The record should have: date, ticker, user, report_md, sources (array).
+    Optional: sentiment_score, frontmatter, commit, inbox_path.
+    """
+    try:
+        session = parse_iso_date(rec.get("date"))
+        ticker = str(rec.get("ticker", "")).upper()
+        username = str(rec.get("user", "")).strip()
+        report_md = str(rec.get("report_md", ""))
+        sources_list = rec.get("sources", [])
+
+        if not session or not ticker or not username or not report_md:
+            issues.append(
+                Issue(
+                    "bad_jsonl_record",
+                    jsonl_path,
+                    f"Record missing required fields (date={rec.get('date')}, ticker={ticker}, user={username}).",
+                    source_ref,
+                )
+            )
+            return None
+
+        meta, body = parse_frontmatter(report_md)
+        
+        raw_score = rec.get("sentiment_score")
+        if raw_score is None:
+            raw_score = _score_from(meta, body, "sentiment_score", _SCORE)
+        score = _bounded(float(raw_score) if raw_score is not None else None)
+        
+        if raw_score is not None and score is None:
+            issues.append(Issue("score_out_of_range", jsonl_path, f"sentiment_score {raw_score} is outside -1 to 1.", source_ref))
+        if score is None:
+            issues.append(Issue("missing_score", jsonl_path, f"No sentiment_score for {ticker} {session} {username}.", source_ref))
+
+        raw_lex = _score_from(meta, body, "lexicon_score", _LEXICON)
+        lexicon = _bounded(raw_lex)
+        if raw_lex is not None and lexicon is None:
+            issues.append(Issue("score_out_of_range", jsonl_path, f"lexicon_score {raw_lex} is outside -1 to 1.", source_ref))
+
+        rationale = collapse(section(body, "Sentiment") or section(body, "sentiment"))
+        rationale = re.sub(r"Sentiment score:\s*-?\d+(?:\.\d+)?\s*(\([^)]*\))?", "", rationale, flags=re.IGNORECASE).strip()
+
+        fields = _field_map(markdown_table(section(body, "Price Snapshot")))
+        close = parse_exact_number(fields["close"]) if "close" in fields else None
+        prev = parse_exact_number(fields["prev_close"]) if "prev_close" in fields else None
+        change_raw = fields.get("change_pct")
+        change = as_fraction(change_raw, parse_exact_number(change_raw)) if change_raw else None
+        volume_value = parse_exact_number(fields["volume"]) if "volume" in fields else None
+        volume = int(volume_value) if volume_value is not None and abs(volume_value - round(volume_value)) < 1e-6 else None
+
+        reason = synthetic_reason(report_md, meta, username)
+        synthetic = reason is not None
+        cohort = "batch" if source_ref.startswith("batch/") else "main"
+        content_hash = sha16(report_md)
+        
+        inbox_path = rec.get("inbox_path", f"data/{session.isoformat()}/{ticker}/report.{username}.md")
+        report_id = sha16(f"{source_ref}|{inbox_path}|{content_hash}")
+
+        source_docs: list[SourceDoc] = []
+        if not isinstance(sources_list, list):
+            issues.append(Issue("bad_sources", jsonl_path, f"sources field is not a list for {ticker} {session} {username}.", source_ref))
+        else:
+            for item in sources_list:
+                if not isinstance(item, dict):
+                    continue
+                url = str(item.get("url", "")).strip()
+                if not url:
+                    continue
+                sentiment = item.get("sentiment")
+                source_docs.append(
+                    SourceDoc(
+                        url=url,
+                        title=str(item.get("title", "")).strip(),
+                        snippet=str(item.get("snippet", "")).strip(),
+                        source_type=str(item.get("type", "other")).strip() or "other",
+                        item_sentiment=str(sentiment).strip() if sentiment else None,
+                    )
+                )
+            if not source_docs:
+                issues.append(Issue("missing_sources", jsonl_path, f"Empty sources array for {ticker} {session} {username}.", source_ref))
+
+        return ReportDoc(
+            report_id=report_id,
+            path=inbox_path,
+            ticker=ticker,
+            session_date=session,
+            username=username,
+            sentiment_score=score,
+            lexicon_score=lexicon,
+            score_source=meta.get("score_source") or rec.get("frontmatter", {}).get("score_source") or None,
+            rationale=rationale,
+            reported_close=close,
+            reported_prev_close=prev,
+            reported_change_pct=change,
+            reported_volume=volume,
+            harness=meta.get("harness") or rec.get("frontmatter", {}).get("harness") or None,
+            method=meta.get("method") or rec.get("frontmatter", {}).get("method") or None,
+            collected_at=meta.get("collected_at") or rec.get("frontmatter", {}).get("collected_at") or None,
+            source_ref=source_ref,
+            source_kind=source_kind,
+            provisional=provisional,
+            synthetic=synthetic,
+            synthetic_reason=reason,
+            pr_number=pr_number,
+            pr_url=pr_url,
+            cohort=cohort,
+            use_in_analysis=(not synthetic) and score is not None,
+            content_hash=content_hash,
+            sources=source_docs,
+            format_source="jsonl",
+        )
+    except Exception as exc:
+        issues.append(Issue("jsonl_parse_error", jsonl_path, f"Failed to parse JSONL record: {exc}", source_ref))
+        return None

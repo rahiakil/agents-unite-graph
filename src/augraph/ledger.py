@@ -3,6 +3,11 @@
 main is the merged ledger. Refs whose names start with batch/ are ingested too
 and flagged provisional. An open pull request on that ref is recorded when the
 GitHub API returns it.
+
+Supports both ledger formats:
+- Old: data/DATE/TICKER/report.<user>.md + sources.<user>.json
+- New: data/TICKER/YEAR.jsonl (compacted, one JSON line per report)
+- Mixed: Both formats present (new submissions in inbox, historical compacted)
 """
 
 from __future__ import annotations
@@ -20,7 +25,7 @@ import urllib.request
 from pathlib import Path
 
 from augraph.models import Issue, LedgerBundle, LedgerRef, ReportDoc
-from augraph.parse import dedupe_reports, local_sources_path, parse_report
+from augraph.parse import dedupe_reports, local_sources_path, parse_jsonl_record, parse_report
 from augraph.textutil import redact
 
 log = logging.getLogger("augraph.ledger")
@@ -124,12 +129,51 @@ def load_ledger(repo: str, cache: Path, issues: list[Issue]) -> LedgerBundle:
 
 
 def load_local(path: Path, issues: list[Issue]) -> LedgerBundle:
-    """Read a checkout that already contains data/ and optional tickers/."""
+    """Read a checkout that already contains data/ and optional tickers/.
+    
+    Supports both old (data/DATE/TICKER/report*.md) and new (data/TICKER/YEAR.jsonl) formats.
+    """
     reports: list[ReportDoc] = []
     root = path.resolve()
     data = root / "data"
     if not data.is_dir():
         raise LedgerAccessError(f"No data/ directory under {root}.")
+    
+    # Read new format: data/TICKER/YEAR.jsonl
+    for ticker_dir in sorted(data.iterdir()):
+        if not ticker_dir.is_dir() or ticker_dir.name.startswith("_"):
+            continue
+        # Check if this is a ticker directory (not a date directory)
+        if not ticker_dir.name[0].isdigit() or len(ticker_dir.name) != 10:  # Not YYYY-MM-DD
+            for jsonl_path in sorted(ticker_dir.glob("*.jsonl")):
+                stem = jsonl_path.stem
+                if not stem.isdigit() or len(stem) != 4:  # Not YYYY.jsonl
+                    continue
+                rel = jsonl_path.relative_to(root).as_posix()
+                content = jsonl_path.read_text(encoding="utf-8", errors="replace")
+                for line_num, line in enumerate(content.splitlines(), 1):
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        rec = json.loads(line)
+                    except json.JSONDecodeError as exc:
+                        issues.append(Issue("jsonl_parse", rel, f"Line {line_num}: invalid JSON ({exc}).", "local"))
+                        continue
+                    parsed = parse_jsonl_record(
+                        rec,
+                        source_ref="local",
+                        source_kind="main",
+                        provisional=False,
+                        pr_number=None,
+                        pr_url=None,
+                        issues=issues,
+                        jsonl_path=rel,
+                    )
+                    if parsed:
+                        reports.append(parsed)
+    
+    # Read old format: data/DATE/TICKER/report*.md
     for report_path in sorted(data.glob("*/*/report*.md")):
         rel = report_path.relative_to(root).as_posix()
         if report_path.name == "consensus.md":
@@ -154,6 +198,7 @@ def load_local(path: Path, issues: list[Issue]) -> LedgerBundle:
         )
         if parsed:
             reports.append(parsed)
+    
     universe: list[dict] = []
     universe_path = root / "tickers" / "universe.json"
     if universe_path.is_file():
@@ -179,10 +224,11 @@ def _clone(dest: Path, repo: str, token: str | None) -> None:
         shutil.rmtree(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     url = f"https://github.com/{repo}.git"
-    # No checkout: writing about 700k files to disk took about 4 minutes on the
-    # runner. Reports are read from git objects with cat-file instead.
+    # Blobless clone: downloads tree and commit objects but not blobs until needed.
+    # This avoids the full 8 GB checkout while still allowing fast tree listings.
+    # Reports are read from git objects with cat-file instead of writing to disk.
     proc = _git(
-        ["clone", "--depth", "1", "--no-checkout", "--origin", "origin", url, str(dest)],
+        ["clone", "--depth", "1", "--filter=blob:none", "--no-checkout", "--origin", "origin", url, str(dest)],
         cwd=dest.parent,
         token=token,
     )
@@ -226,12 +272,17 @@ def _fetch_refs(dest: Path, token: str | None, prs: dict[str, tuple[int, str]], 
 
 
 def _is_report_path(path: str) -> bool:
-    return (
-        path.startswith("data/")
-        and "/report" in path
-        and path.endswith(".md")
-        and not path.endswith("/consensus.md")
-    )
+    """Check if path is an old-format report or new-format JSONL file."""
+    if path.startswith("data/"):
+        # Old format: data/DATE/TICKER/report*.md
+        if "/report" in path and path.endswith(".md") and not path.endswith("/consensus.md"):
+            return True
+        # New format: data/TICKER/YEAR.jsonl
+        parts = path.split("/")
+        if len(parts) == 3 and parts[2].endswith(".jsonl"):
+            stem = parts[2][:-6]  # Remove .jsonl
+            return stem.isdigit() and len(stem) == 4  # YYYY.jsonl
+    return False
 
 
 def _read_reports(dest: Path, refs: list[LedgerRef], issues: list[Issue]) -> list[ReportDoc]:
@@ -241,11 +292,26 @@ def _read_reports(dest: Path, refs: list[LedgerRef], issues: list[Issue]) -> lis
         paths = _paths_for_ref(dest, git_ref, issues, ref.name)
         if paths is None:
             continue
-        log.info("reading %s report files from %s", len(paths), ref.name)
+        
+        # Separate JSONL and markdown paths
+        jsonl_paths = [p for p in paths if p.endswith(".jsonl")]
+        md_paths = [p for p in paths if p.endswith(".md")]
+        
+        log.info("reading %s JSONL files and %s markdown files from %s", len(jsonl_paths), len(md_paths), ref.name)
         started = time.perf_counter()
-        batch = _read_blobs(dest, git_ref, paths, ref, issues)
-        log.info("parsed %s reports from %s in %.1fs", len(batch), ref.name, time.perf_counter() - started)
-        found.extend(batch)
+        
+        # Read JSONL files
+        if jsonl_paths:
+            jsonl_batch = _read_jsonl_blobs(dest, git_ref, jsonl_paths, ref, issues)
+            found.extend(jsonl_batch)
+        
+        # Read markdown files
+        if md_paths:
+            md_batch = _read_blobs(dest, git_ref, md_paths, ref, issues)
+            found.extend(md_batch)
+        
+        log.info("parsed %s reports from %s in %.1fs", len(found) - len([r for r in found if r.source_ref != ref.name]) + sum(1 for r in found if r.source_ref == ref.name), ref.name, time.perf_counter() - started)
+    
     return dedupe_reports(found, issues)
 
 
@@ -351,6 +417,59 @@ def _read_batch_object(stdout) -> bytes | None:
     payload = stdout.read(size)
     stdout.read(1)
     return payload
+
+
+def _read_jsonl_blobs(dest: Path, git_ref: str, paths: list[str], ref: LedgerRef, issues: list[Issue]) -> list[ReportDoc]:
+    """Read compacted JSONL files from git and parse each line into a ReportDoc."""
+    if not paths:
+        return []
+    
+    found: list[ReportDoc] = []
+    proc = subprocess.Popen(
+        ["git", "cat-file", "--batch"],
+        cwd=dest,
+        env=_git_env(None),
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+    )
+    assert proc.stdin is not None and proc.stdout is not None
+    
+    for jsonl_path in paths:
+        proc.stdin.write(f"{git_ref}:{jsonl_path}\n".encode())
+        proc.stdin.flush()
+        raw = _read_batch_object(proc.stdout)
+        
+        if raw is None:
+            issues.append(Issue("ledger_blob", jsonl_path, f"Could not read {jsonl_path} from {ref.name}.", ref.name))
+            continue
+        
+        content = raw.decode("utf-8", errors="replace")
+        for line_num, line in enumerate(content.splitlines(), 1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError as exc:
+                issues.append(Issue("jsonl_parse", jsonl_path, f"Line {line_num}: invalid JSON ({exc}).", ref.name))
+                continue
+            
+            parsed = parse_jsonl_record(
+                rec,
+                source_ref=ref.name,
+                source_kind=ref.kind,
+                provisional=ref.provisional,
+                pr_number=ref.pr_number,
+                pr_url=ref.pr_url,
+                issues=issues,
+                jsonl_path=jsonl_path,
+            )
+            if parsed:
+                found.append(parsed)
+    
+    proc.stdin.close()
+    proc.wait()
+    return found
 
 
 def _parsed(path: str, text: str, sources_text: str | None, ref: LedgerRef, issues: list[Issue]) -> ReportDoc | None:
