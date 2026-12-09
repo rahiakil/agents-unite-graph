@@ -98,6 +98,34 @@ class LedgerRef:
 
 
 @dataclass
+class ReportTally:
+    """Counts the report writer needs after the report objects are released."""
+
+    reports: int = 0
+    batch: int = 0
+    main: int = 0
+    provisional: int = 0
+    synthetic: int = 0
+    usable: int = 0
+
+
+def tally_reports(reports: list[ReportDoc]) -> ReportTally:
+    tally = ReportTally(reports=len(reports))
+    for item in reports:
+        if item.cohort == "batch":
+            tally.batch += 1
+        elif item.cohort == "main":
+            tally.main += 1
+        if item.provisional:
+            tally.provisional += 1
+        if item.synthetic:
+            tally.synthetic += 1
+        if item.use_in_analysis:
+            tally.usable += 1
+    return tally
+
+
+@dataclass
 class LedgerBundle:
     repo: str
     auth_mode: str
@@ -106,3 +134,4 @@ class LedgerBundle:
     reports: list[ReportDoc]
     universe: list[dict]
     issues: list[Issue]
+    tally: ReportTally | None = None

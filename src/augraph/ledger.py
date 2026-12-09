@@ -117,6 +117,10 @@ def load_ledger(repo: str, cache: Path, issues: list[Issue]) -> LedgerBundle:
     reports = _read_reports(dest, refs, issues)
     universe = _read_universe(dest, issues)
     log.info("ledger %s via %s: %s reports across %s refs", repo, auth_mode, len(reports), len(refs))
+    # Reports are in memory. Drop the checkout before the graph file is written.
+    checkout_mb = _path_mb(dest)
+    shutil.rmtree(dest, ignore_errors=True)
+    log.info("removed ledger checkout (%.1f MB)", checkout_mb)
     return LedgerBundle(
         repo=repo,
         auth_mode=auth_mode,
@@ -216,6 +220,19 @@ def load_local(path: Path, issues: list[Issue]) -> LedgerBundle:
         universe=universe,
         issues=issues,
     )
+
+
+def _path_mb(path: Path) -> float:
+    total = 0
+    if not path.exists():
+        return 0.0
+    for root, _dirs, files in os.walk(path):
+        for name in files:
+            try:
+                total += (Path(root) / name).stat().st_size
+            except OSError:
+                continue
+    return total / (1024 * 1024)
 
 
 def _clone(dest: Path, repo: str, token: str | None) -> None:

@@ -23,9 +23,10 @@ from augraph.market import (
     fetch_sector_table,
     price_window,
 )
-from augraph.models import Issue
+from augraph.models import Issue, tally_reports
 from augraph.parse import compact_issues
 from augraph.report import write_report
+from augraph.resources import buffer_pool_bytes, log_resources, release_memory
 from augraph.schema import apply_schema
 
 log = logging.getLogger("augraph")
@@ -44,12 +45,15 @@ def allow_skip() -> bool:
 
 
 def _timed(label: str):
+    log_resources(f"before {label}")
     log.info("start %s", label)
     return time.perf_counter()
 
 
-def _finished(label: str, started: float) -> None:
+def _finished(label: str, started: float, *paths) -> None:
     log.info("finished %s in %.1fs", label, time.perf_counter() - started)
+    release_memory()
+    log_resources(f"after {label}", *paths)
 
 
 def run(settings: Settings) -> int:
@@ -107,34 +111,41 @@ def run(settings: Settings) -> int:
     market_meta["sector_url"] = SECTOR_URL if sector_table else None
     issues[:] = compact_issues(issues)
     _finished("price fetch", started)
-    log.info("fetched %s bars", len(bars))
+    n_bars = len(bars)
+    log.info("fetched %s bars", n_bars)
 
     started = _timed("graph load")
     db_path = out / "graph.lbdb"
     if db_path.exists():
         db_path.unlink()
-    database = lb.Database(str(db_path))
+    pool = buffer_pool_bytes()
+    log.info("ladybug buffer pool %s MB", pool // (1 << 20))
+    database = lb.Database(str(db_path), buffer_pool_size=pool)
     conn = lb.Connection(database)
     apply_schema(conn)
     load_reports(conn, bundle.reports, classifications, issues)
-    _finished("graph load", started)
+    bundle.tally = tally_reports(bundle.reports)
+    held = len(bundle.reports)
+    bundle.reports.clear()
+    log.info("released %s report objects after the graph load", held)
+    _finished("graph load", started, db_path)
     names = {symbol: row.name for symbol, row in classifications.items() if row.name}
     started = _timed("price load")
     load_prices(conn, bars, set(report_symbols), names)
-    _finished("price load", started)
+    _finished("price load", started, db_path)
     started = _timed("forward returns")
     attach_forward_returns(conn, bars, issues)
-    _finished("forward returns", started)
+    _finished("forward returns", started, db_path)
     started = _timed("relationships")
     summary = build_relationships(conn, bars)
-    _finished("relationships", started)
+    _finished("relationships", started, db_path)
     insert_issues(conn, issues)
 
     ladybug_version = version("ladybug")
     started = _timed("report")
     report_path = write_report(conn, out, bundle, summary, market_meta, issues, ladybug_version)
     _finished("report", started)
-    _write_log(out, bundle, summary, market_meta, issues, ladybug_version, len(bars))
+    _write_log(out, bundle, summary, market_meta, issues, ladybug_version, n_bars)
     log.info("wrote %s", report_path)
     print(f"Wrote {report_path}")
     print(f"Graph database: {db_path}")
@@ -142,6 +153,7 @@ def run(settings: Settings) -> int:
 
 
 def _write_log(out, bundle, summary, market_meta, issues: list[Issue], ladybug_version: str, n_bars: int) -> None:
+    tally = _tally(bundle)
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "ladybug": ladybug_version,
@@ -149,17 +161,26 @@ def _write_log(out, bundle, summary, market_meta, issues: list[Issue], ladybug_v
         "auth_mode": bundle.auth_mode,
         "private": bundle.private,
         "refs": [asdict(ref) for ref in bundle.refs],
-        "reports": len(bundle.reports),
-        "provisional_reports": sum(1 for item in bundle.reports if item.provisional),
-        "synthetic_reports": sum(1 for item in bundle.reports if item.synthetic),
+        "reports": tally.reports,
+        "provisional_reports": tally.provisional,
+        "synthetic_reports": tally.synthetic,
         "bars": n_bars,
         "window": summary.window,
         "median_rho": summary.median_rho,
+        "corr_pairs": summary.corr_pairs,
+        "corr_edges": summary.corr_edges,
+        "corr_min_abs": summary.corr_min_abs,
         "notes": summary.notes,
         "market": market_meta,
         "issues": [asdict(issue) for issue in _dedupe_issues(issues)],
     }
     (out / "ingest_log.json").write_text(json.dumps(payload, indent=2, default=str) + "\n", encoding="utf-8")
+
+
+def _tally(bundle):
+    if bundle.tally is not None:
+        return bundle.tally
+    return tally_reports(bundle.reports)
 
 
 def _dedupe_issues(issues: list[Issue]) -> list[Issue]:

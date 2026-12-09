@@ -11,9 +11,9 @@ from pathlib import Path
 import pandas as pd
 
 from augraph import __version__
-from augraph.analyze import AnalysisSummary
+from augraph.analyze import CORR_TAIL_HIGH, CORR_TAIL_LOW, AnalysisSummary
 from augraph.cypher import query_text, run_query
-from augraph.models import Issue, LedgerBundle
+from augraph.models import Issue, LedgerBundle, ReportTally, tally_reports
 from augraph.themes import RULES
 
 log = logging.getLogger("augraph.report")
@@ -201,24 +201,26 @@ def _market_status(meta: dict) -> str:
     return " ".join(parts)
 
 
+def _coverage_tally(bundle: LedgerBundle) -> ReportTally:
+    if bundle.tally is not None:
+        return bundle.tally
+    return tally_reports(bundle.reports)
+
+
 def _section_coverage(frame, bundle: LedgerBundle) -> list[str]:
-    reports = bundle.reports
-    batch = [item for item in reports if item.cohort == "batch"]
-    main = [item for item in reports if item.cohort == "main"]
-    synthetic = [item for item in reports if item.synthetic]
-    provisional = [item for item in reports if item.provisional]
+    tally = _coverage_tally(bundle)
     lines = [
         "## Coverage",
         "",
         _table(
             ["Item", "Count"],
             [
-                ["Reports loaded", len(reports)],
-                ["Batch cohort (open batch/ ref)", len(batch)],
-                ["Main cohort", len(main)],
-                ["Provisional (not on main)", len(provisional)],
-                ["Flagged synthetic and excluded from efficacy tables", len(synthetic)],
-                ["Usable sentiment rows", sum(1 for item in reports if item.use_in_analysis)],
+                ["Reports loaded", tally.reports],
+                ["Batch cohort (open batch/ ref)", tally.batch],
+                ["Main cohort", tally.main],
+                ["Provisional (not on main)", tally.provisional],
+                ["Flagged synthetic and excluded from efficacy tables", tally.synthetic],
+                ["Usable sentiment rows", tally.usable],
             ],
         ),
         "",
@@ -503,6 +505,12 @@ def _section_corr(corr, clusters, leads, summary: AnalysisSummary) -> list[str]:
         lines.append(
             f"Window `{summary.window}` uses adjusted-close daily returns, pairwise, with at least 30 overlapping sessions. Median pairwise correlation: {median}. Distance for clustering is 1 minus correlation, average linkage, cut at {summary.cluster_threshold:.2f}."
         )
+        if summary.corr_min_abs is not None and summary.corr_pairs:
+            lines.append(
+                f"Stored correlation edges: {summary.corr_edges} of {summary.corr_pairs} eligible pairs. "
+                f"Absolute rho below {summary.corr_min_abs:.2f} is omitted, except the {CORR_TAIL_HIGH} highest and the {CORR_TAIL_LOW} lowest. "
+                f"The median uses every eligible pair, and clusters use the full matrix."
+            )
     else:
         lines.append("No correlation window was written.")
     lines.append("")
