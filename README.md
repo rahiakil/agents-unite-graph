@@ -61,7 +61,9 @@ Defined in `schema/graph.cypher`.
 
 `Report.session_return` is the move from the previous close to the report-date close. `fwd_1d` and `fwd_5d` start at the report-date close and end one or five trading sessions later. Those fields sit on `Report` so the load can update them by primary key. Returns use adjusted closes from the market source. A report's own price table is stored for audit and is not the return series.
 
-`CORRELATED_WITH` is stored once per pair, with the symbol that sorts first as the source. `LEADS` points from the leader to the follower. The lag is 1, 2, or 5 sessions, whichever has the larger absolute correlation, and the edge is kept when that absolute value is at least 0.30 with at least 30 overlapping sessions.
+`CORRELATED_WITH` is stored once per pair, with the symbol that sorts first as the source. Every eligible pair is stored when there are 20,000 or fewer (about 200 symbols). Above that, the graph keeps pairs whose absolute correlation is at least 0.50, and it always keeps the 15 highest and the 10 lowest so those report tables still match the full matrix. The median is still the median of every eligible pair, and clusters are still cut from the full matrix. Eligible means at least 30 overlapping sessions in the 60-session window. The nightly report states how many pairs were stored when any were omitted.
+
+`LEADS` points from the leader to the follower. The lag is 1, 2, or 5 sessions, whichever has the larger absolute correlation, and the edge is kept when that absolute value is at least 0.30 with at least 30 overlapping sessions. That rule is unchanged.
 
 Theme rules are in `src/augraph/themes.py` and are copied into each report. A theme edge exists only when a source title matches a rule.
 
@@ -92,6 +94,8 @@ Token order is `AGENTS_UNITE_TOKEN`, then `GITHUB_TOKEN`, then an unauthenticate
 ## Nightly workflow
 
 `.github/workflows/nightly-graph.yml` runs at 07:00 UTC Tuesday through Saturday, and on manual dispatch. It rebuilds the graph, uploads `reports/nightly` as the `agents-unite-graph-report` artifact, and commits `report.md`, `ingest_log.json`, and `charts/` when a report was produced. The database file stays out of git. The job stops after 60 minutes, so a stuck rebuild does not run until the Actions six hour limit.
+
+The workflow logs `free` and `df` before the rebuild and again afterward. The rebuild itself logs RSS, available memory, and free disk before and after each stage (ledger, classifications, prices, graph load, forward returns, relationships, report). Ladybug's buffer pool is capped at 4 GB, or one quarter of RAM when that is smaller, and at least 1 GB. The library default is about 80% of RAM. On a 16 GB `ubuntu-latest` runner that left no room for the report objects once the ledger passed about 600k reports, and the runner was killed with a shutdown signal after the correlation copy (runs 48086783951 and 48139230908). After the graph load, the process drops the in-memory report objects and keeps only the coverage counts. After the ledger is parsed, the checkout is deleted so that disk is free for the database file.
 
 ### What the owner configures
 

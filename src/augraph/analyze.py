@@ -19,6 +19,7 @@ import pandas as pd
 
 from augraph.bulk import copy_frame, load_frame, rollback as _rollback
 from augraph.models import Bar, Issue
+from augraph.resources import release_memory
 
 log = logging.getLogger("augraph.analyze")
 
@@ -29,6 +30,22 @@ LEAD_MIN_ABS = 0.30
 CLUSTER_DISTANCE = 0.55
 CORR_METHOD = "pearson_adj_close"
 BENCHMARKS = {"SPY"}
+# Row block for the n-by-n products. A full 1508-by-1508 cross product is
+# small, but each call allocates several of those matrices, and the symbol
+# count keeps growing with the ledger.
+CORR_BLOCK = 256
+# Above this many eligible pairs, weak correlations are not stored.
+# 20_000 pairs is about 200 symbols. The nightly universe is past 1,500.
+CORR_STORE_ALL_BELOW = 20_000
+CORR_KEEP_ABS = 0.50
+# The report prints these tails from the full matrix. Always store them,
+# even when they fall below CORR_KEEP_ABS, so the highest and lowest tables
+# stay the same as a full pair store.
+CORR_TAIL_HIGH = 15
+CORR_TAIL_LOW = 10
+# Bound the frame passed to one COPY. Successive copies into an empty
+# CORRELATED_WITH table stay under a second each at this size.
+EDGE_WRITE_CHUNK = 200_000
 
 
 @dataclass
@@ -40,6 +57,11 @@ class AnalysisSummary:
     median_rho: float | None = None
     cluster_threshold: float = CLUSTER_DISTANCE
     notes: list[str] = field(default_factory=list)
+    # corr_pairs counts every eligible pair. corr_edges is how many were stored.
+    # corr_min_abs is set only when at least one eligible pair was omitted.
+    corr_pairs: int = 0
+    corr_edges: int = 0
+    corr_min_abs: float | None = None
 
 
 def bar_price(bar: Bar) -> float | None:
@@ -333,17 +355,26 @@ def _note_close_mismatch(view: dict | None, symbol: str, session: date | None, r
 
 
 def build_relationships(conn, bars: list[Bar]) -> AnalysisSummary:
+    """Write correlation, lead/lag, and cluster edges.
+
+    The bars list is cleared after returns are reduced to a session matrix,
+    so the Bar objects can be freed before the edge writes.
+    """
     summary = AnalysisSummary()
     grouped: dict[str, list[Bar]] = defaultdict(list)
     for bar in bars:
         grouped[bar.symbol].append(bar)
     series = {symbol: return_on(rows) for symbol, rows in grouped.items()}
+    del grouped
+    _drop_bars(bars)
     calendar = _calendar(series)
     if len(calendar) < MIN_OBS:
         summary.notes.append(
             f"Price history has {len(calendar)} return sessions. Correlation and lead/lag need {MIN_OBS}, so those edges were not written."
         )
         summary.sessions = len(calendar)
+        series.clear()
+        release_memory()
         return summary
     window_dates = calendar[-WINDOW:]
     end = window_dates[-1]
@@ -360,58 +391,139 @@ def build_relationships(conn, bars: list[Bar]) -> AnalysisSummary:
         if present >= MIN_OBS:
             usable.append(symbol)
             matrix_rows.append(row)
+    series.clear()
+    release_memory()
     summary.symbols = sorted(usable)
     if len(usable) < 2:
         summary.notes.append("Fewer than two symbols have a long enough price window, so correlation edges were not written.")
         return summary
 
     data = np.array(matrix_rows, dtype=float)
+    del matrix_rows
     log.info("correlating %s symbols over %s sessions", len(usable), len(window_dates))
     rho, counts = _pairwise_corr(data)
     upper = np.triu_indices(len(usable), k=1)
     pair_rho = rho[upper]
     pair_n = counts[upper]
-    keep = np.isfinite(pair_rho)
-    kept_rho = pair_rho[keep]
-    if kept_rho.size:
-        summary.median_rho = float(np.median(kept_rho))
+    finite = np.isfinite(pair_rho)
+    finite_rho = pair_rho[finite]
+    summary.corr_pairs = int(finite_rho.size)
+    if finite_rho.size:
+        summary.median_rho = float(np.median(finite_rho))
+    keep = correlation_keep_mask(pair_rho)
+    summary.corr_edges = int(keep.sum())
+    omitted = summary.corr_pairs - summary.corr_edges
+    if omitted > 0:
+        summary.corr_min_abs = CORR_KEEP_ABS
+        summary.notes.append(
+            f"Stored {summary.corr_edges} of {summary.corr_pairs} eligible correlation pairs. "
+            f"Pairs with absolute rho below {CORR_KEEP_ABS:.2f} are omitted, "
+            f"except the {CORR_TAIL_HIGH} highest and {CORR_TAIL_LOW} lowest. "
+            f"The median uses every eligible pair. Clusters use the full matrix."
+        )
+    log.info(
+        "keeping %s of %s correlation pairs",
+        summary.corr_edges,
+        summary.corr_pairs,
+    )
     left_idx = upper[0][keep]
     right_idx = upper[1][keep]
-    edge_from: list[str] = []
-    edge_to: list[str] = []
-    edge_rho: list[float] = []
-    edge_n: list[int] = []
-    for i, j, value, n_obs in zip(left_idx, right_idx, kept_rho, pair_n[keep]):
-        left = usable[int(i)]
-        right = usable[int(j)]
-        source, target = (left, right) if left < right else (right, left)
-        edge_from.append(source)
-        edge_to.append(target)
-        edge_rho.append(float(value))
-        edge_n.append(int(n_obs))
+    edge_from, edge_to = _ordered_symbols(usable, left_idx, right_idx)
+    edge_rho = pair_rho[keep]
+    edge_n = np.asarray(pair_n[keep], dtype=np.int64)
 
     conn.execute("BEGIN TRANSACTION")
     try:
-        log.info("writing %s correlation edges", len(edge_from))
-        copy_frame(
+        _copy_chunks(
             conn,
             "CORRELATED_WITH",
-            pd.DataFrame({
+            ["from", "to", "window", "rho", "n", "method"],
+            {
                 "from": edge_from,
                 "to": edge_to,
-                "window": [window] * len(edge_from),
+                "window": window,
                 "rho": edge_rho,
                 "n": edge_n,
-                "method": [CORR_METHOD] * len(edge_from),
-            }),
+                "method": CORR_METHOD,
+            },
         )
-        _lead_edges(conn, usable, data, window)
+        del edge_from, edge_to, edge_rho, edge_n, left_idx, right_idx, keep, pair_rho, pair_n
         _clusters(conn, usable, rho, window, summary)
+        del rho, counts
+        _lead_edges(conn, usable, data, window)
+        del data
         conn.execute("COMMIT")
     except Exception:
         _rollback(conn)
         raise
+    release_memory()
     return summary
+
+
+def _drop_bars(bars: list[Bar]) -> None:
+    if hasattr(bars, "clear"):
+        bars.clear()
+
+
+def correlation_keep_mask(pair_rho: np.ndarray) -> np.ndarray:
+    """Pairs to store, aligned with the upper triangle of the correlation matrix.
+
+    Finite values are eligible (at least ``MIN_OBS`` overlapping sessions).
+    When there are ``CORR_STORE_ALL_BELOW`` or fewer eligible pairs, every
+    eligible pair is stored. Above that, store pairs with absolute rho of at
+    least ``CORR_KEEP_ABS``, and always the highest ``CORR_TAIL_HIGH`` and
+    lowest ``CORR_TAIL_LOW`` eligible pairs.
+    """
+    finite = np.isfinite(pair_rho)
+    eligible = int(finite.sum())
+    if eligible == 0:
+        return np.zeros(pair_rho.shape, dtype=bool)
+    if eligible <= CORR_STORE_ALL_BELOW:
+        return finite
+    keep = finite & (np.abs(pair_rho) >= CORR_KEEP_ABS)
+    eligible_idx = np.flatnonzero(finite)
+    order = eligible_idx[np.argsort(pair_rho[eligible_idx], kind="mergesort")]
+    low_n = min(CORR_TAIL_LOW, int(order.size))
+    high_n = min(CORR_TAIL_HIGH, int(order.size))
+    if low_n:
+        keep[order[:low_n]] = True
+    if high_n:
+        keep[order[-high_n:]] = True
+    return keep
+
+
+def _ordered_symbols(symbols: list[str], left_idx: np.ndarray, right_idx: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Point each undirected pair from the symbol that sorts first."""
+    table = np.asarray(symbols, dtype=object)
+    src = table[left_idx]
+    dst = table[right_idx]
+    swap = src > dst
+    return np.where(swap, dst, src), np.where(swap, src, dst)
+
+
+def _copy_chunks(conn, table: str, order: list[str], columns: dict) -> None:
+    """COPY rows in chunks. ``order`` is the table's column order.
+
+    Ladybug matches COPY columns by position. Scalars are repeated for the
+    chunk. Arrays are sliced.
+    """
+    total = 0
+    for value in columns.values():
+        if isinstance(value, np.ndarray):
+            total = len(value)
+            break
+    if total == 0:
+        log.info("writing 0 %s edges", table)
+        return
+    log.info("writing %s %s edges", total, table)
+    for start in range(0, total, EDGE_WRITE_CHUNK):
+        end = min(start + EDGE_WRITE_CHUNK, total)
+        frame = {}
+        for name in order:
+            value = columns[name]
+            frame[name] = value[start:end] if isinstance(value, np.ndarray) else value
+        copy_frame(conn, table, pd.DataFrame(frame))
+        del frame
 
 
 def _lead_edges(conn, symbols: list[str], data: np.ndarray, window: str) -> None:
@@ -426,31 +538,41 @@ def _lead_edges(conn, symbols: list[str], data: np.ndarray, window: str) -> None
     for lag in LEAD_LAGS:
         if lag >= data.shape[1]:
             continue
-        rho, counts = _cross_corr(data[:, :-lag], data[:, lag:])
-        take = (counts >= MIN_OBS) & np.isfinite(rho) & (np.abs(rho) >= LEAD_MIN_ABS) & (np.abs(rho) > best_abs)
-        np.fill_diagonal(take, False)
-        best_abs = np.where(take, np.abs(rho), best_abs)
-        best_rho = np.where(take, rho, best_rho)
-        best_lag = np.where(take, lag, best_lag)
-        best_n = np.where(take, counts, best_n)
-        chosen = chosen | take
+        left = data[:, :-lag]
+        right = data[:, lag:]
+        for start in range(0, size, CORR_BLOCK):
+            end = min(start + CORR_BLOCK, size)
+            rho, counts = _cross_corr(left[start:end], right)
+            take = (counts >= MIN_OBS) & np.isfinite(rho) & (np.abs(rho) >= LEAD_MIN_ABS) & (np.abs(rho) > best_abs[start:end])
+            for offset, row in enumerate(range(start, end)):
+                take[offset, row] = False
+            block = slice(start, end)
+            best_abs[block] = np.where(take, np.abs(rho), best_abs[block])
+            best_rho[block] = np.where(take, rho, best_rho[block])
+            best_lag[block] = np.where(take, lag, best_lag[block])
+            best_n[block] = np.where(take, counts, best_n[block])
+            chosen[block] = chosen[block] | take
+            del rho, counts, take
     leaders, followers = np.nonzero(chosen)
     if len(leaders) == 0:
         log.info("no lead/lag edges cleared %.2f", LEAD_MIN_ABS)
         return
-    log.info("writing %s lead/lag edges", len(leaders))
-    copy_frame(
+    table = np.asarray(symbols, dtype=object)
+    columns = {
+        "from": table[leaders],
+        "to": table[followers],
+        "lag": best_lag[leaders, followers].astype(np.int64, copy=False),
+        "strength": best_rho[leaders, followers],
+        "n": best_n[leaders, followers].astype(np.int64, copy=False),
+    }
+    del best_abs, best_rho, best_lag, best_n, chosen, leaders, followers
+    columns["window"] = window
+    columns["method"] = "pearson_lead"
+    _copy_chunks(
         conn,
         "LEADS",
-        pd.DataFrame({
-            "from": [symbols[int(i)] for i in leaders],
-            "to": [symbols[int(j)] for j in followers],
-            "lag": [int(best_lag[i, j]) for i, j in zip(leaders, followers)],
-            "strength": [float(best_rho[i, j]) for i, j in zip(leaders, followers)],
-            "n": [int(best_n[i, j]) for i, j in zip(leaders, followers)],
-            "window": [window] * len(leaders),
-            "method": ["pearson_lead"] * len(leaders),
-        }),
+        ["from", "to", "lag", "strength", "n", "window", "method"],
+        columns,
     )
 
 
@@ -515,9 +637,22 @@ def _clusters(conn, symbols: list[str], rho: np.ndarray, window: str, summary: A
 def _pairwise_corr(data: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Pearson r and overlapping counts for every row pair.
 
-    NaNs are dropped per pair. The diagonal of rho is 1.
+    NaNs are dropped per pair. The diagonal of rho is 1. Products are taken
+    in row blocks so the temporary matrices stay at ``CORR_BLOCK`` rows.
     """
-    return _cross_corr(data, data, diagonal=1.0)
+    n = data.shape[0]
+    rho = np.full((n, n), np.nan, dtype=np.float64)
+    counts = np.zeros((n, n), dtype=np.float64)
+    if n == 0:
+        return rho, counts
+    for start in range(0, n, CORR_BLOCK):
+        end = min(start + CORR_BLOCK, n)
+        part_rho, part_counts = _cross_corr(data[start:end], data)
+        rho[start:end] = part_rho
+        counts[start:end] = part_counts
+        del part_rho, part_counts
+    np.fill_diagonal(rho, 1.0)
+    return rho, counts
 
 
 def _cross_corr(left: np.ndarray, right: np.ndarray, diagonal: float | None = None) -> tuple[np.ndarray, np.ndarray]:

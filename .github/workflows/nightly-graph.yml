@@ -28,12 +28,23 @@ jobs:
       - name: Install
         run: pip install -e .
 
+      - name: Log runner memory and disk
+        run: |
+          free -h
+          df -h
+
       - name: Rebuild the graph and write the report
         env:
           PYTHONUNBUFFERED: "1"
           AGENTS_UNITE_TOKEN: ${{ secrets.AGENTS_UNITE_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m augraph run --out reports/nightly
+
+      - name: Log runner memory and disk after the rebuild
+        if: always()
+        run: |
+          free -h
+          df -h
 
       - name: Show the skip notice
         if: hashFiles('reports/nightly/SKIPPED.txt') != ''
