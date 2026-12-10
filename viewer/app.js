@@ -36,6 +36,7 @@ async function loadData() {
                 Window: ${metadata.window || 'N/A'}. Generated: ${metadata.generated_at || 'N/A'}.`;
         }
 
+        populateStatsStrip();
         populateSectorFilter();
         initializeViews();
     } catch (error) {
@@ -48,6 +49,37 @@ async function loadData() {
             </div>
         `;
     }
+}
+
+function populateStatsStrip() {
+    const strip = document.getElementById('stats-strip');
+    const totalReports = appData.dailyMarket.reduce((sum, d) => sum + d.report_count, 0);
+    const totalTickers = appData.tickers.length;
+    const dateRange = appData.metadata.date_range;
+    const lastUpdated = appData.metadata.generated_at;
+    
+    strip.innerHTML = `
+        <div class="stat-box">
+            <div class="stat-value">${totalReports.toLocaleString()}</div>
+            <div class="stat-label">Reports</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">${totalTickers}</div>
+            <div class="stat-label">Tickers</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">${dateRange.start || 'N/A'}</div>
+            <div class="stat-label">From</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">${dateRange.end || 'N/A'}</div>
+            <div class="stat-label">To</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">${lastUpdated || 'N/A'}</div>
+            <div class="stat-label">Updated</div>
+        </div>
+    `;
 }
 
 function populateSectorFilter() {
@@ -65,6 +97,7 @@ function populateSectorFilter() {
 function initializeViews() {
     initNetwork(appData);
     initHeatmap(appData);
+    initChord();
     initLeadLag(appData);
     initTimeSeries(appData);
     initMarket(appData);
@@ -88,6 +121,8 @@ function setupNavigation() {
                 updateNetwork();
             } else if (targetView === 'heatmap') {
                 updateHeatmap();
+            } else if (targetView === 'chord') {
+                updateChord();
             } else if (targetView === 'leadlag') {
                 updateLeadLag();
             } else if (targetView === 'timeseries') {
