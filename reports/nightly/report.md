@@ -1,6 +1,6 @@
 # Agents Unite graph report
 
-Generated 2026-12-09 22:12 UTC by agents-unite-graph 0.1.0 on Ladybug 0.22.3.
+Generated 2026-12-10 15:12 UTC by agents-unite-graph 0.1.0 on Ladybug 0.22.3.
 
 Ledger: `rahiakil/agents-unite` (public), read with `unauthenticated`.
 
@@ -10,32 +10,32 @@ Post-close headlines describe the session that just finished. The forecast targe
 
 | Ref | Kind | Provisional | Pull request | Commit |
 | --- | --- | --- | --- | --- |
-| main | main | no |  | 5d39e5105378 |
+| main | main | no |  | f1fb85d4597d |
 
-Price window requested: 2021-06-17 to 2026-12-10. Yahoo chart bars loaded for 1513 symbol(s). Stooq: Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq.
+Price window requested: 2021-06-17 to 2026-12-11. Yahoo chart bars loaded for 1513 symbol(s). Stooq: Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq.
 
 Focus session for the batch tables: **NaT**.
 
 ## Analysis notes
 
-- Stored 109884 of 1136278 eligible correlation pairs. Pairs with absolute rho below 0.50 are omitted, except the 15 highest and 10 lowest. The median uses every eligible pair. Clusters use the full matrix.
+- Stored 115158 of 1136278 eligible correlation pairs. Pairs with absolute rho below 0.50 are omitted, except the 15 highest and 10 lowest. The median uses every eligible pair. Clusters use the full matrix.
 
 ## Coverage
 
 | Item | Count |
 | --- | --- |
-| Reports loaded | 624877 |
+| Reports loaded | 624895 |
 | Batch cohort (open batch/ ref) | 0 |
-| Main cohort | 624877 |
+| Main cohort | 624895 |
 | Provisional (not on main) | 0 |
 | Flagged synthetic and excluded from efficacy tables | 6 |
-| Usable sentiment rows | 624871 |
+| Usable sentiment rows | 624889 |
 
 Graph counts from `queries/coverage.cypher`:
 
 | tickers | sentiment_edges |
 | --- | --- |
-| 1595 | 624877 |
+| 1595 | 624895 |
 
 ## Batch sentiment
 
@@ -53,26 +53,26 @@ The query links a theme in one sector to the same theme in a different sector on
 
 | from_sector | to_sector | theme | first_day | later_day | ticker_pairs |
 | --- | --- | --- | --- | --- | --- |
-| Financials | Industrials | Regulation | 2022-02-23 | 2026-12-03 | 6460 |
-| Financials | Industrials | Regulation | 2022-02-23 | 2026-12-04 | 6460 |
-| Financials | Industrials | Regulation | 2022-02-23 | 2026-12-07 | 6460 |
-| Financials | Industrials | Regulation | 2022-03-09 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2022-03-09 | 2026-12-01 | 6460 |
-| Financials | Industrials | Regulation | 2022-03-09 | 2026-12-02 | 6460 |
-| Financials | Industrials | Regulation | 2022-03-09 | 2026-12-03 | 6460 |
-| Financials | Industrials | Regulation | 2022-03-09 | 2026-12-04 | 6460 |
-| Financials | Industrials | Regulation | 2022-03-09 | 2026-12-07 | 6460 |
-| Financials | Industrials | Regulation | 2022-03-09 | 2026-12-08 | 6460 |
-| Financials | Industrials | Regulation | 2022-03-18 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2022-03-18 | 2026-12-01 | 6460 |
-| Financials | Industrials | Regulation | 2022-03-18 | 2026-12-02 | 6460 |
-| Financials | Industrials | Regulation | 2022-03-18 | 2026-12-03 | 6460 |
-| Financials | Industrials | Regulation | 2022-03-18 | 2026-12-04 | 6460 |
-| Financials | Industrials | Regulation | 2022-03-18 | 2026-12-07 | 6460 |
-| Financials | Industrials | Regulation | 2022-03-18 | 2026-12-08 | 6460 |
-| Financials | Industrials | Regulation | 2022-05-02 | 2026-12-08 | 6460 |
-| Financials | Industrials | Regulation | 2022-06-03 | 2026-12-04 | 6460 |
-| Financials | Industrials | Regulation | 2022-06-03 | 2026-12-07 | 6460 |
+| Financials | Industrials | Regulation | 2022-01-06 | 2026-12-03 | 6460 |
+| Financials | Industrials | Regulation | 2022-01-06 | 2026-12-04 | 6460 |
+| Financials | Industrials | Regulation | 2022-01-06 | 2026-12-07 | 6460 |
+| Financials | Industrials | Regulation | 2022-01-06 | 2026-12-08 | 6460 |
+| Financials | Industrials | Regulation | 2022-06-16 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2022-06-16 | 2026-12-04 | 6460 |
+| Financials | Industrials | Regulation | 2022-06-16 | 2026-12-07 | 6460 |
+| Financials | Industrials | Regulation | 2022-06-16 | 2026-12-08 | 6460 |
+| Financials | Industrials | Regulation | 2022-08-02 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2022-08-22 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2022-08-22 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2022-08-22 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2022-08-22 | 2026-12-03 | 6460 |
+| Financials | Industrials | Regulation | 2022-08-22 | 2026-12-04 | 6460 |
+| Financials | Industrials | Regulation | 2022-09-07 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2022-09-07 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2022-09-07 | 2026-12-03 | 6460 |
+| Financials | Industrials | Regulation | 2022-09-07 | 2026-12-04 | 6460 |
+| Financials | Industrials | Regulation | 2022-09-07 | 2026-12-07 | 6460 |
+| Financials | Industrials | Regulation | 2022-09-07 | 2026-12-08 | 6460 |
 
 ## Co-mentions
 
@@ -82,8 +82,8 @@ No co-mentions on the focus session.
 
 ## Return correlation and lead/lag
 
-Window `60d_ending_2026-12-09` uses adjusted-close daily returns, pairwise, with at least 30 overlapping sessions. Median pairwise correlation: +0.21. Distance for clustering is 1 minus correlation, average linkage, cut at 0.55.
-Stored correlation edges: 109884 of 1136278 eligible pairs. Absolute rho below 0.50 is omitted, except the 15 highest and the 10 lowest. The median uses every eligible pair, and clusters use the full matrix.
+Window `60d_ending_2026-12-10` uses adjusted-close daily returns, pairwise, with at least 30 overlapping sessions. Median pairwise correlation: +0.22. Distance for clustering is 1 minus correlation, average linkage, cut at 0.55.
+Stored correlation edges: 115158 of 1136278 eligible pairs. Absolute rho below 0.50 is omitted, except the 15 highest and the 10 lowest. The median uses every eligible pair, and clusters use the full matrix.
 
 SPY is included as a benchmark when its bars were fetched. It is labeled `benchmark` and it is not a ledger sentiment row.
 
@@ -91,36 +91,36 @@ SPY is included as a benchmark when its bars were fetched. It is labeled `benchm
 
 | left_symbol | right_symbol | rho | n | window | method |
 | --- | --- | --- | --- | --- | --- |
-| GOOG | GOOGL | +1.00 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| CRBG | EQH | +0.99 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| AWK | WTRG | +0.99 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| UA | UAA | +0.99 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| FOX | FOXA | +0.99 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| NWS | NWSA | +0.98 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| BCO | NATL | +0.98 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| CENT | CENTA | +0.98 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| STX | WDC | +0.98 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| D | NEE | +0.97 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| ARW | AVT | +0.96 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| AMAT | LRCX | +0.96 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| QQQ | SPY | +0.96 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| DAL | UAL | +0.96 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| ACLS | VECO | +0.96 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
+| GOOG | GOOGL | +1.00 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| CRBG | EQH | +0.99 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| AWK | WTRG | +0.99 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| UA | UAA | +0.99 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| FOX | FOXA | +0.99 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| NWS | NWSA | +0.98 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| BCO | NATL | +0.98 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| CENT | CENTA | +0.98 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| STX | WDC | +0.97 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| D | NEE | +0.97 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| ARW | AVT | +0.97 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| AMAT | LRCX | +0.96 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| DAL | UAL | +0.96 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| QQQ | SPY | +0.96 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| ACLS | VECO | +0.96 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
 
 ### Lowest correlations
 
 | left_symbol | right_symbol | rho | n | window | method |
 | --- | --- | --- | --- | --- | --- |
-| AWK | TTMI | -0.69 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| TTMI | WTRG | -0.70 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| GIS | VIAV | -0.70 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| ADMA | VCYT | -0.70 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| ECPG | VCYT | -0.70 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| GIS | KEYS | -0.71 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| EPAM | VCYT | -0.72 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| FORM | GIS | -0.72 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| ADT | NOW | -0.73 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
-| GIS | TTMI | -0.74 | 60 | 60d_ending_2026-12-09 | pearson_adj_close |
+| GIS | NVT | -0.69 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| TTMI | WTRG | -0.69 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| COHU | GIS | -0.69 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| ECPG | VCYT | -0.70 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| GIS | VIAV | -0.70 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| GIS | KEYS | -0.71 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| FORM | GIS | -0.72 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| ADT | NOW | -0.73 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| EPAM | VCYT | -0.73 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
+| GIS | TTMI | -0.74 | 60 | 60d_ending_2026-12-10 | pearson_adj_close |
 
 ![Correlation clusters](charts/correlation.png)
 
@@ -128,199 +128,186 @@ SPY is included as a benchmark when its bars were fetched. It is labeled `benchm
 
 | Cluster | Size | Members |
 | --- | --- | --- |
-| C01 | 317 | AAT, ABCB, ADC, AGNC, AGO, AHR, AIZ, AKR, ALGN, ALLE, ALLY, AMCR, AMH, AMP, AOS, APO, ARE, ARES, ARR, ASB, ASO, ATR, AUB, AVNT, AVY, AWI, AX, AXP, BAC, BALL, BANC, BANF, BANR, BBT, BBY, BC, BEN, BFS, BKU, BLK, BMI, BNL, BNY, BOH, BRX, BX, BXMT, BXP, C, CASH, CATY, CBU, CCK, CCS, CDP, CFFN, CFG, CFR, CG, CHCO, CLX, COLB, COLM, CPF, CPT, CRBG, CRH, CRI, CSL, CSR, CTRE, CUBE, CURB, CUZ, CVBF, CWK, DCOM, DEA, DECK, DEI, DFH, DHI, DOC, DORM, EBC, ECL, EFC, EGBN, EGP, ELS, EPR, EPRT, EQH, ESS, EVR, EWBC, EXP, EXR, FBIN, FBK, FBNC, FBP, FBRT, FCF, FCPT, FFBC, FFIN, FHB, FHI, FHN, FIBK, FITB, FNB, FND, FRT, FULT, GBCI, GIII, GLPI, GNL, GRBK, GS, GTY, HAFC, HBAN, HCSG, HD, HFWA, HIW, HLI, HLNE, HNI, HOMB, HOPE, HR, HSIC, HTH, IBOC, IBP, INDB, INVH, IRT, IVT, IVZ, IWM, JEF, JHX, JPM, JXN, KBH, KEY, KIM, KKR, KRC, KRG, KTB, LAZ, LEN, LGIH, LKFN, LNC, LOW, LPX, LTC, LULU, LZB, MAA, MAC, MAS, MBC, MBIN, MC, MCD, MD, MET, MHK, MHO, MKC, MLKN, MLM, MMM, MRP, MS, MTB, MTH, MZTI, NBHC, NBTB, NDAQ, NHI, NIC, NKE, NLY, NNN, NTRS, NTST, NVR, NVST, NWBI, NX, O, OC, OFG, OHI, OMC, ONB, OTIS, OZK, PATK, PB, PECO, PFBC, PFG, PFGC, PFS, PHM, PII, PIPR, PJT, PLD, PMT, PNC, PNFP, POOL, POST, PPG, PRG, PRI, PRK, PRU, PSA, PVH, PZZA, R, RBA, REG, REYN, RF, RH, RITM, RJF, RNST, RPM, SBCF, SBRA, SBSI, SBUX, SF, SFBS, SFNC, SGI, SHW, SKT, SKY, SLG, SLGN, SMG, SON, SPG, SSB, SSD, STAG, STBA, STT, STWD, SUI, SWK, TFC, TFIN, THO, TMP, TOL, TREX, TRMK, TRNO, TROW, TRST, TSCO, UA, UAA, UBSI, UCB, UDR, UE, UFPI, ULTA, UMBF, UPBD, USB, USFD, VCTR, VFC, VICI, VLY, VMC, VMRK, VNO, VOYA, VTR, WABC, WAFD, WAL, WD, WDFC, WELL, WFC, WGO, WHR, WPC, WSBC, WSFS, WTFC, WWW, WY, XRAY, YUM, ZION |
-| C02 | 229 | AA, AAMI, AAON, ACLS, ACMR, ADEA, ADI, AEIS, AGX, AIT, ALAB, ALGM, AMAT, AMD, AME, AMG, AMKR, ANET, AOSL, APG, APH, ARM, ARMK, AROC, ARW, ASML, ATI, AVGO, AVT, AZZ, BDC, BE, BHE, BWA, BWXT, CAT, CDNS, CEG, CENX, CGNX, CIEN, CLF, CLSK, CMC, CMI, COHR, COHU, COIN, CR, CRS, CRWV, CSCO, CTS, CW, DAN, DCI, DDOG, DELL, DGII, DIOD, DLR, DNOW, DOCN, DOV, DXPE, DY, ECG, ECHO, EME, EMR, ENS, ENTG, EQIX, ESE, ESI, ETN, FCX, FELE, FIX, FLEX, FLR, FLS, FN, FORM, FSS, GEV, GLW, GNRC, GTES, GVA, HLIT, HOOD, HPE, HRMY, HUBB, HWM, HXL, IBKR, ICHR, IESC, IEX, INTC, IPGP, IR, IRDM, IRM, ITT, JBL, JCI, KEYS, KGS, KLAC, KLIC, KMT, KN, KTOS, LBRT, LECO, LEU, LFUS, LITE, LRCX, LSCC, LUMN, MARA, MCHP, MIR, MKSI, MLI, MOG.A, MP, MPWR, MRCY, MRVL, MSTR, MTRN, MTSI, MTUS, MTZ, MU, MXL, MYRG, NBIS, NDSN, NGVT, NOVT, NPO, NRG, NTAP, NTNX, NUE, NVDA, NVT, NXPI, ON, ONTO, ORCL, P, PDFS, PENG, PH, PI, PLTR, PLXS, POWI, POWL, PRIM, PRLB, PWR, Q, QCOM, QQQ, RAL, RBC, RKLB, RMBS, ROG, ROK, RRX, RS, SANM, SEI, SITM, SLAB, SMCI, SMTC, SNDK, SNPS, SNX, SOLS, SPCX, SPXC, SPY, ST, STLD, STRL, STX, SXI, TDY, TEL, TER, TKR, TLN, TPC, TSLA, TSM, TT, TTMI, TWLO, TXN, UCTT, URI, UTI, VECO, VIAV, VICR, VMI, VRT, VSAT, VSH, VST, WAB, WCC, WDC, WS, WSC, WT, WTS, WWD |
-| C03 | 68 | ACGL, ACN, ADP, AFG, AFL, AIG, AJG, ALL, AON, AWK, BF.B, BRO, CAG, CB, CCEP, CHD, CINF, CL, CNXC, COST, CPB, CSGP, CTSH, CWST, EFX, EG, ERIE, EXLS, EXPO, FIZZ, G, GIS, HIG, HRB, HSY, KDP, KFY, KHC, KMB, KNSL, KO, L, MDLZ, MMS, MNST, MRSH, ORI, PAYX, PCTY, PEP, PG, PGR, RLI, RNR, ROP, RSG, RYAN, SJM, STZ, THG, TRU, TRV, TYL, WM, WMT, WRB, WTRG, WTW |
-| C04 | 56 | ADNT, AGCO, AIN, ALG, ALSN, ALV, APTV, ASTE, AXTA, AYI, BCC, CALY, CARR, CNH, CNO, CRUS, CSW, CXT, DD, DE, EMN, EPAC, FAST, FERG, FTV, FUL, GATX, GBX, GFF, GNTX, GWW, HON, IDCC, ITW, J, KAI, KNF, KWR, LEA, LNN, MDU, MTX, OSIS, OSK, PCAR, PHIN, RL, ROAD, ROCK, SCL, SHOO, TEX, TNC, TRN, WMS, WOR |
-| C05 | 50 | AM, APA, AR, BKR, CHRD, CNX, COP, CRC, CRGY, CRK, CVX, DTM, DVN, EOG, EQT, EXE, FANG, FTI, GPOR, HAL, HP, INVX, KMI, KNTK, MGY, MTDR, MUR, NE, NFG, NOG, NOV, OII, OKE, OVV, OXY, PR, PTEN, RES, RRC, SLB, SM, TALO, TDW, TRGP, VNOM, VTOL, WFRD, WHD, WMB, XOM |
-| C06 | 42 | AEE, AEP, ATO, AVA, AWR, CMS, CNP, CPK, CWT, D, DTE, DUK, ED, ES, ETR, EVRG, EXC, FE, FTDR, HTO, IDA, JBGS, LNT, MGEE, MSEX, NEE, NI, NJR, NWN, OGE, OGS, PEG, PNW, POR, PPL, SO, SR, SRE, SWX, UTL, WEC, XEL |
-| C07 | 34 | AAL, ALGT, ALK, CAVA, CBRE, CCL, CNS, CVNA, CWEN, DAL, DASH, FOUR, FOXF, HASI, IIPR, JBLU, JOE, KMX, LUV, MMI, NCLH, PTON, PYPL, RCL, SN, SOFI, TKO, TOST, TTC, UAL, UBER, USLM, VRTS, XYZ |
-| C08 | 29 | ABT, AHCO, BDX, CDW, CNM, CNMD, CON, COO, CRVL, DUOL, GEHC, HCA, ISRG, JKHY, KD, LIVN, LMAT, LYFT, MMSI, OMCL, PODD, STE, SYK, TFX, THC, UFPT, UHS, YOU, ZBH |
-| C09 | 27 | ADBE, AGYS, BLKB, BOX, CRM, CXM, DBX, DOCS, DOCU, DXC, EFOR, GWRE, HQY, HSTM, HUBS, IT, LZ, MANH, PATH, PAYC, PBI, PEGA, SPSC, TRI, VEEV, WAY, WDAY |
-| C10 | 23 | ADSK, APPF, BR, BSY, CHTR, CMCSA, CME, CPRT, EVTC, FDS, GDDY, ICE, INTU, MA, MCO, MORN, MSCI, NXST, QTWO, SPGI, UPWK, V, VYX |
-| C11 | 20 | BROS, CNXN, CVSA, DAVE, GTM, INVA, LOPE, MELI, NTCT, NWS, NWSA, PAHC, PBH, PRDO, RELY, SCSC, STRA, TRIP, VCYT, ZTS |
+| C01 | 268 | AAT, ABCB, ADNT, AGNC, ALGN, ALLY, ALV, AMCR, AMP, AOS, APAM, APO, APTV, ARE, ARES, ARR, ASB, ASO, AUB, AVNT, AVY, AWI, AX, AXP, AXTA, BAC, BANC, BANF, BANR, BBT, BC, BCC, BEN, BFH, BKU, BLK, BNY, BOH, BX, BXMT, BXP, C, CALY, CASH, CATY, CBRE, CBSH, CBT, CBU, CCS, CFFN, CFG, CFR, CG, CHCO, CNM, CNS, COF, COLB, CPF, CRBG, CRH, CRI, CSL, CUBI, CUZ, CVBF, CWK, CXT, DCOM, DEA, DECK, DEI, DFH, DHI, DORM, DRI, EBC, ECL, EFC, EMN, EQH, ETSY, EVR, EWBC, EXP, FBIN, FBK, FBNC, FBP, FBRT, FCF, FFBC, FFIN, FHB, FHI, FHN, FIBK, FITB, FNB, FND, FTV, FUL, FULT, GBCI, GIII, GNTX, GRBK, GS, HAFC, HBAN, HD, HFWA, HIW, HLI, HLNE, HNI, HOMB, HOPE, HSIC, HTH, IBOC, IBP, INDB, IP, ITW, IVZ, IWM, JEF, JHX, JOE, JPM, JXN, KAI, KBH, KEY, KKR, KMX, KNF, KRC, KTB, LAZ, LEA, LEN, LGIH, LKFN, LNC, LOW, LPX, LULU, LZB, MAS, MBC, MBIN, MC, MET, MHK, MHO, MLKN, MLM, MMM, MRP, MS, MSA, MTB, MTH, MTX, NBHC, NBTB, NIC, NKE, NLY, NTRS, NVR, NVST, NWBI, NX, OC, OFG, ONB, OTTR, OZK, PATK, PB, PFBC, PFG, PFS, PHM, PII, PIPR, PJT, PKG, PMT, PNC, PNFP, PPG, PRK, PRU, PVH, PZZA, RF, RH, RITM, RJF, RNST, RPM, SBCF, SBSI, SBUX, SCL, SF, SFBS, SFNC, SGI, SHW, SKY, SLG, SMG, SN, SON, SSB, SSD, STBA, STT, STWD, SW, SWK, SYF, TFC, TFIN, THO, TKO, TMP, TOL, TREX, TRMK, TROW, TRST, TTC, TXRH, UA, UAA, UBSI, UCB, UFPI, UMBF, USB, VCTR, VFC, VLY, VMC, VNO, VOYA, VRTS, WABC, WAFD, WAL, WD, WFC, WGO, WHR, WSBC, WSFS, WTFC, WWW, XRAY, YETI, ZION |
+| C02 | 224 | AA, AAMI, AAON, ACLS, ACMR, ADEA, ADI, AEIS, AGX, AIT, ALAB, ALGM, AMAT, AMD, AME, AMG, AMKR, ANET, AOSL, APH, ARM, ARMK, AROC, ARW, ASML, ATI, AVGO, AVT, AZZ, BDC, BE, BHE, BWA, BWXT, CAT, CDNS, CEG, CENX, CGNX, CIEN, CLF, CLSK, CMC, CMI, COHR, COHU, COIN, CR, CRS, CRWV, CSCO, CTS, CW, DAN, DCI, DDOG, DELL, DGII, DIOD, DLR, DNOW, DOCN, DOV, DXPE, DY, ECG, ECHO, EME, EMR, ENS, ENTG, EQIX, ESE, ESI, ETN, FCX, FIX, FLEX, FLR, FLS, FN, FORM, GEV, GLW, GNRC, GTES, HLIT, HOOD, HPE, HRMY, HUBB, HWM, IBKR, ICHR, IESC, IEX, INTC, IPGP, IR, IRDM, IRM, ITT, JBL, JCI, KEYS, KGS, KLAC, KLIC, KMT, KN, KTOS, LBRT, LECO, LEU, LFUS, LITE, LRCX, LSCC, LUMN, MARA, MCHP, MIR, MKSI, MLI, MOG.A, MP, MPWR, MRCY, MRVL, MSTR, MTRN, MTSI, MTUS, MTZ, MU, MXL, MYRG, NBIS, NDSN, NGVT, NOVT, NPO, NRG, NTAP, NTNX, NUE, NVDA, NVT, NXPI, ON, ONTO, ORCL, P, PDFS, PENG, PH, PI, PLTR, PLXS, POWI, POWL, PRIM, PRLB, PWR, Q, QCOM, QQQ, RAL, RBC, RKLB, RMBS, ROG, ROK, RRX, RS, SANM, SEI, SITM, SLAB, SMCI, SMTC, SNDK, SNPS, SNX, SOLS, SPCX, SPXC, SPY, ST, STLD, STRL, STX, SXI, TDY, TEL, TER, THRM, TKR, TLN, TPC, TSLA, TSM, TT, TTMI, TWLO, TXN, UCTT, URI, UTI, VECO, VIAV, VICR, VMI, VRT, VSAT, VSH, VST, WAB, WCC, WDC, WS, WSC, WT, WWD |
+| C03 | 169 | ACGL, ACN, ADC, ADP, AEE, AFG, AFL, AGO, AHR, AIG, AJG, AKR, ALL, ALLE, AMH, AON, ATO, ATR, AVA, AWK, AWR, BALL, BF.B, BFS, BMI, BRO, BRX, CAG, CB, CCEP, CCK, CHD, CINF, CL, CMS, CNXC, COLM, COST, CPB, CPK, CPT, CSGP, CSR, CTRE, CTSH, CUBE, CURB, CWST, CWT, D, DOC, DTE, DUK, ED, EFX, EG, EGBN, ELS, EPR, EPRT, ERIE, ES, ESS, ETR, EVRG, EXC, EXLS, EXPO, EXR, FCPT, FE, FIZZ, FRT, G, GIS, GLPI, GTY, HCSG, HIG, HR, HSY, IDA, INVH, IRT, IVT, JBGS, KDP, KFY, KHC, KIM, KNSL, KO, KRG, L, LNT, LTC, MAA, MAC, MDLZ, MDT, MGEE, MKC, MRSH, MSEX, NDAQ, NEE, NHI, NI, NJR, NNN, NTST, NWN, O, OGE, OGS, OHI, ORI, OTIS, PAYX, PCTY, PECO, PEG, PEP, PG, PGR, POOL, POST, PPL, PSA, R, REG, REYN, RLI, RNR, ROL, ROP, RSG, RYAN, SBRA, SJM, SKT, SLGN, SO, SPG, SR, STZ, SUI, THG, TRU, TRV, TSCO, TYL, UDR, UE, UTL, VICI, VMRK, VTR, WDFC, WEC, WELL, WM, WMT, WPC, WRB, WTRG, WTW, WY, XEL |
+| C04 | 46 | AM, APA, BKR, CHRD, COP, CRC, CRGY, CVX, DOW, DTM, DVN, EOG, FANG, FTI, HAL, HP, INSW, INVX, KMI, KNTK, LPG, LYB, MGY, MTDR, MUR, NE, NOG, NOV, OII, OKE, OVV, OXY, PR, PTEN, RES, SLB, SM, TALO, TDW, TRGP, VNOM, VTOL, WFRD, WHD, WMB, XOM |
+| C05 | 41 | AGCO, AIN, AIR, ALG, ALSN, APG, ASTE, ATMU, AYI, CARR, CNH, CNO, CRUS, CSW, DE, ESAB, FELE, FERG, FSS, GE, GFF, GVA, HON, IDCC, J, KWR, LNN, MDU, OSIS, OSK, PRSU, RL, ROAD, ROCK, SARO, SHOO, TDG, TEX, VSEC, WMS, WOR |
+| C06 | 38 | ABT, AHCO, BDX, BKNG, CARG, CDW, CNMD, CON, COO, CRVL, DUOL, EW, EXPE, GEHC, HCA, ISRG, JKHY, KD, KMB, LIVN, LMAT, LYFT, MCD, MD, OMCL, PFGC, PODD, STE, SYK, TFX, THC, UFPT, UHS, USFD, YELP, YOU, YUM, ZBH |
+| C07 | 23 | ADSK, APPF, BSY, CME, DOCS, EVTC, FDS, GDDY, HQY, ICE, INTU, MA, MCO, MORN, MSCI, OMC, QTWO, SPGI, UPWK, V, VEEV, VYX, WAY |
+| C08 | 22 | ADBE, AGYS, BLKB, BOX, CRM, CXM, DBX, DOCU, DXC, EFOR, GWRE, HSTM, HUBS, IT, LZ, MANH, PATH, PAYC, PBI, PEGA, TRI, WDAY |
+| C09 | 21 | BROS, CNXN, CVSA, GTM, INVA, LOPE, LRN, NSIT, NTCT, NWS, NWSA, PAHC, PBH, PLUS, PRDO, RELY, SCSC, STRA, TRIP, VCYT, ZTS |
+| C10 | 20 | ADT, BOOT, CHDN, CROX, CZR, DFIN, EPAC, FCN, GATX, GBX, GEN, GKOS, KMPR, MGM, PHIN, PRG, RBA, TRN, TXT, UPBD |
+| C11 | 20 | AAL, ALGT, ALK, CCL, CWEN, DAL, FER, FOXF, HASI, HWKN, IIPR, ITRI, JBLU, LUV, NCLH, PNR, RCL, SOFI, UAL, USLM |
 | C12 | 19 | A, AVTR, BIO, BRKR, CERT, CRL, DHR, FTRE, ILMN, IQV, MEDP, MTD, NEO, NEOG, RGEN, RVTY, SDGR, TMO, WAT |
-| C13 | 19 | APD, ARCB, CHRW, CSX, FDX, GXO, HTLD, HUBG, JBHT, KNX, MRTN, NSC, ODFL, SAIA, SNDR, UNP, UPS, WERN, XPO |
-| C14 | 18 | ABBV, AMGN, BMRN, BMY, CI, DG, DLTR, EPC, GILD, GO, INCY, JNJ, LLY, MRK, PFE, TGT, VRTX, WINA |
-| C15 | 14 | APLE, CHH, DRH, H, HLT, HST, MAR, PEB, PK, RHP, SHO, TNL, WH, XHR |
-| C16 | 14 | AGNT, ALRM, AMN, AORT, ARLO, AXON, BL, DKNG, GMED, HALO, INGR, KOP, TILE, ZD |
-| C17 | 12 | APP, COTY, CPAY, DLX, ENOV, HMN, IPAR, PRVA, RYN, USPH, VCEL, VNT |
-| C18 | 11 | BCO, BSX, DBD, GRMN, LII, LSTR, NATL, PEN, RUSHA, WSO, ZWS |
-| C19 | 11 | BKNG, CARG, DIS, DPZ, EXPE, LYV, NFLX, SIRI, VSNT, WMG, YELP |
-| C20 | 10 | AKAM, ATEN, CRWD, CVLT, EXTR, FTNT, MFP, OKTA, PANW, QLYS |
-| C21 | 10 | ABR, ADAM, BFAM, CACC, RDDT, RMD, SKYW, SXT, TBBK, VRRM |
-| C22 | 10 | ADT, BOOT, CHDN, CROX, CZR, DFIN, FCN, GKOS, KMPR, TXT |
-| C23 | 9 | ANDE, CVI, DAR, DINO, MPC, PARR, PBF, PSX, VLO |
-| C24 | 9 | CALX, CBT, DT, MSA, OTTR, SHC, SHOP, SYY, ZBRA |
-| C25 | 9 | CHE, EAT, ENSG, HAYW, JLL, LCII, OSW, SMPL, WEN |
-| C26 | 9 | ACT, ESNT, FAF, FNF, GNW, MTG, NMIH, RDN, STC |
-| C27 | 9 | AEO, BKE, BURL, FIVE, GAP, M, OLLI, ROST, TJX |
-| C28 | 8 | CACI, GD, HII, LHX, LMT, NOC, RTX, VVX |
-| C29 | 8 | EZPW, FCFS, FR, GGG, KALU, MSM, SEIC, SNA |
-| C30 | 7 | CVS, FIS, IOSP, MCY, TRMB, UFCS, UNM |
-| C31 | 7 | ALB, CDE, GLD, HL, MOS, NEM, RGLD |
-| C32 | 7 | CVCO, FDXF, GPN, HGV, REGN, SMP, VLTO |
-| C33 | 7 | APAM, BJRI, CAKE, DRI, SBH, TXRH, YETI |
-| C34 | 7 | AIR, ATMU, ESAB, GE, SARO, TDG, VSEC |
-| C35 | 7 | ALNY, BAX, JBSS, NOW, NSP, SCI, SFM |
-| C36 | 6 | ABNB, ELAN, KRMN, SLVM, STEP, TMDX |
-| C37 | 6 | KRYS, PTGX, ROIV, TGTX, VIR, XNCR |
-| C38 | 6 | LAMR, LQDT, OUT, SNEX, UGI, WSM |
-| C39 | 6 | ABG, AN, GPI, LAD, SAFE, SAH |
-| C40 | 6 | FLG, GL, LKQ, SLM, TR, VC |
-| C41 | 6 | ADMA, ECPG, EPAM, PGNY, PLMR, VRSK |
-| C42 | 5 | BAH, KBR, LDOS, PSN, SAIC |
-| C43 | 5 | ALKS, ARWR, CYTK, RCUS, SRPT |
-| C44 | 5 | ENPH, FSLR, NXT, RUN, SEDG |
-| C45 | 5 | CNC, ELV, HUM, MOH, UNH |
-| C46 | 5 | AAP, ACI, AZO, OI, ORLY |
-| C47 | 5 | BJ, EHC, KR, MO, PM |
-| C48 | 5 | FER, HWKN, ITRI, PNR, THRM |
-| C49 | 5 | BYD, HOG, MCRI, PENN, RRR |
-| C50 | 4 | AESI, EXPD, KEX, TPL |
-| C51 | 4 | EXEL, JAZZ, NBIX, PTCT |
-| C52 | 4 | AVAV, CHWY, PRSU, VAC |
-| C53 | 4 | AZTA, CRSR, REZI, SONO |
-| C54 | 4 | AMR, BTU, CNR, HCC |
-| C55 | 4 | FISV, FOX, FOXA, GPK |
-| C56 | 4 | CART, CUBI, RHI, SIGI |
-| C57 | 4 | GOLF, IFF, OPLN, WLK |
-| C58 | 4 | DMC, EL, ICUI, LRN |
-| C59 | 4 | CAH, COR, MCK, NHC |
-| C60 | 4 | FRPT, LW, NWL, TDS |
-| C61 | 4 | EEFT, MWA, TPR, WU |
-| C62 | 4 | ACHC, EW, JBTM, MIDD |
-| C63 | 4 | AMTM, ANF, DKS, KSS |
-| C64 | 4 | GEF, IP, PKG, SW |
-| C65 | 4 | IDXX, LVS, SOLV, WYNN |
-| C66 | 3 | PTC, RXO, VYLR |
-| C67 | 3 | CF, DOW, LYB |
-| C68 | 3 | AMPH, AMRX, LGND |
-| C69 | 3 | CC, CE, SWKS |
-| C70 | 3 | BRC, ORA, PLAB |
-| C71 | 3 | NSIT, NSSC, PLUS |
-| C72 | 3 | DCH, VGNT, VIRT |
-| C73 | 3 | ADM, BG, HPQ |
-| C74 | 3 | AMT, CCI, SBAC |
-| C75 | 3 | T, TMUS, VZ |
-| C76 | 3 | ACM, BILL, ENR |
-| C77 | 3 | DXCM, HRL, VSXY |
-| C78 | 3 | BFH, COF, SYF |
-| C79 | 3 | ADIG, CTVA, HWC |
-| C80 | 3 | FIVN, RNG, VSTS |
-| C81 | 3 | IBM, NABL, TDC |
-| C82 | 3 | CENT, CENTA, MDT |
-| C83 | 3 | ASTH, DVA, STAA |
-| C84 | 3 | APOG, NXRT, OPCH |
-| C85 | 3 | EYE, MBGL, TTEK |
-| C86 | 3 | GEN, MGM, ROL |
-| C87 | 3 | ABM, BRK.B, RGA |
-| C88 | 3 | F, GM, GPC |
-| C89 | 3 | GSHD, QNST, TRUP |
-| C90 | 3 | CHYM, PLNT, SEZL |
-| C91 | 3 | FUN, PRKS, WRBY |
-| C92 | 3 | AMZN, GOOG, GOOGL |
-| C100 | 2 | MRNA, MSGK |
-| C101 | 2 | META, ULS |
-| C102 | 2 | CLH, NEU |
-| C103 | 2 | HONA, OLED |
-| C104 | 2 | ANIP, VRSN |
-| C105 | 2 | EIX, PCG |
-| C106 | 2 | PPC, TSN |
-| C107 | 2 | EBAY, HAE |
-| C108 | 2 | FMC, MAN |
-| C109 | 2 | ADUS, SPNT |
-| C110 | 2 | AMSF, EIG |
-| C111 | 2 | ENVA, WRLD |
-| C112 | 2 | UNFI, WLY |
-| C113 | 2 | AAPL, MSFT |
-| C114 | 2 | FG, HE |
-| C115 | 2 | FA, WEX |
-| C116 | 2 | ETSY, PINS |
-| C117 | 2 | CTAS, UNF |
-| C118 | 2 | BA, XYL |
-| C119 | 2 | BGC, PSMT |
-| C120 | 2 | CCOI, SHEN |
-| C121 | 2 | DGX, LH |
-| C122 | 2 | BBWI, URBN |
-| C123 | 2 | CBSH, PRGS |
-| C124 | 2 | LIN, RDNT |
-| C125 | 2 | ACIW, DLB |
-| C126 | 2 | FLO, JJSF |
-| C127 | 2 | ASH, MTN |
-| C128 | 2 | CAR, CMG |
-| C129 | 2 | SHAK, WING |
-| C130 | 2 | IART, SIG |
-| C131 | 2 | BCPC, REXR |
-| C132 | 2 | CASY, MUSA |
-| C93 | 2 | INSW, LPG |
-| C94 | 2 | CELH, ELF |
-| C95 | 2 | AMC, SUPN |
-| C96 | 2 | PRGO, VTRS |
-| C97 | 2 | CXW, GEO |
-| C98 | 2 | HIMS, LIF |
-| C99 | 2 | BIIB, FFIV |
-| C133 | 1 | SCHL |
-| C134 | 1 | UTHR |
-| C135 | 1 | NYT |
-| C136 | 1 | MATX |
-| C137 | 1 | REX |
-| C138 | 1 | SKYD |
-| C139 | 1 | SPHR |
-| C140 | 1 | CORT |
-| C141 | 1 | WST |
-| C142 | 1 | GT |
-| C143 | 1 | NPK |
-| C144 | 1 | OGN |
-| C145 | 1 | SYNA |
-| C146 | 1 | PAYO |
-| C147 | 1 | ACAD |
-| C148 | 1 | TTWO |
-| C149 | 1 | PDD |
-| C150 | 1 | VVV |
-| C151 | 1 | NAVI |
-| C152 | 1 | UNIT |
-| C153 | 1 | SABR |
-| C154 | 1 | TXNM |
-| C155 | 1 | FICO |
-| C156 | 1 | PAG |
-| C157 | 1 | COCO |
-| C158 | 1 | GME |
-| C159 | 1 | BTSG |
-| C160 | 1 | MKTX |
-| C161 | 1 | LNTH |
-| C162 | 1 | LTH |
-| C163 | 1 | CALM |
-| C164 | 1 | WKC |
-| C165 | 1 | ALHC |
-| C166 | 1 | RSI |
-| C167 | 1 | CNK |
-| C168 | 1 | HZN |
-| C169 | 1 | CBRL |
-| C170 | 1 | MATW |
-| C171 | 1 | SCHW |
-| C172 | 1 | BHF |
-| C173 | 1 | HAS |
-| C174 | 1 | MTCH |
-| C175 | 1 | HCI |
-| C176 | 1 | MAT |
-| C177 | 1 | LAUR |
-| C178 | 1 | QDEL |
-| C179 | 1 | TNDM |
-| C180 | 1 | XPEL |
-| C181 | 1 | LFST |
-| C182 | 1 | LQDA |
-| C183 | 1 | GHC |
-| C184 | 1 | SAFT |
-| C185 | 1 | PPLI |
-| C186 | 1 | INSP |
-| C187 | 1 | MSI |
-| C188 | 1 | UVV |
-| C189 | 1 | COKE |
-| C190 | 1 | COLL |
-| C191 | 1 | MPT |
-| C192 | 1 | CHEF |
-| C193 | 1 | CBOE |
+| C13 | 18 | ARCB, CHRW, HTLD, HUBG, JBHT, KNX, LSTR, MRTN, ODFL, PCAR, RUSHA, SAFT, SAIA, SNDR, WERN, WTS, XPO, ZWS |
+| C14 | 16 | APLE, CHH, DRH, H, HLT, HST, LAMR, MAR, OUT, PEB, PK, RHP, SHO, TNL, WH, XHR |
+| C15 | 15 | AMTM, ANF, BBY, DG, DKS, DLTR, EPC, FIVE, GO, ICUI, KSS, OLLI, SBH, TGT, ULTA |
+| C16 | 13 | ABBV, AMGN, BMRN, BMY, CI, GILD, INCY, JNJ, LLY, MRK, PFE, VRTX, WINA |
+| C17 | 13 | AGNT, ALRM, AMN, AORT, ARLO, AXON, BL, DKNG, GMED, HALO, KOP, TILE, ZD |
+| C18 | 12 | ABM, APD, CSX, FDX, GPC, GXO, LIN, MZTI, NSC, RDNT, UNP, UPS |
+| C19 | 11 | APP, COTY, DLX, ENOV, HMN, IPAR, PRVA, RYN, USPH, VCEL, VNT |
+| C20 | 11 | CVNA, DASH, DAVE, FOUR, MELI, MMI, PINS, PYPL, TOST, UBER, XYZ |
+| C21 | 10 | ABR, ADAM, BFAM, CACC, HPQ, RDDT, RMD, SKYW, SXT, TBBK |
+| C22 | 10 | DIS, FISV, FOX, FOXA, GPK, LYV, NFLX, NXST, SIRI, VSNT |
+| C23 | 10 | AKAM, ATEN, CRWD, CVLT, EXTR, FTNT, MFP, OKTA, PANW, QLYS |
+| C24 | 9 | CPAY, EEFT, FTDR, JBTM, MIDD, MWA, PTON, TPR, WU |
+| C25 | 9 | ACT, ESNT, FAF, FNF, GNW, MTG, NMIH, RDN, STC |
+| C26 | 9 | CHE, EAT, ENSG, HAYW, JLL, LCII, OSW, SMPL, WEN |
+| C27 | 9 | AEO, BBWI, BKE, BURL, GAP, M, ROST, TJX, URBN |
+| C28 | 9 | EZPW, FCFS, FR, GGG, HXL, KALU, MSM, SEIC, SNA |
+| C29 | 8 | CACI, GD, HII, LHX, LMT, NOC, RTX, VVX |
+| C30 | 8 | AIZ, FLG, GL, LKQ, PRI, RGA, SLM, TR |
+| C31 | 8 | BNL, BYD, GOLF, HOG, MCRI, PENN, RRR, SAFE |
+| C32 | 8 | BCO, BSX, DBD, GRMN, LII, NATL, PEN, WSO |
+| C33 | 8 | CVI, DAR, DINO, MPC, PARR, PBF, PSX, VLO |
+| C34 | 8 | AR, CNX, CRK, EQT, EXE, GPOR, NFG, RRC |
+| C35 | 8 | ALKS, ARWR, CYTK, KRYS, PTGX, RCUS, SRPT, TGTX |
+| C36 | 7 | CVCO, FDXF, GPN, HGV, REGN, SMP, VLTO |
+| C37 | 7 | BCPC, CDP, EGP, PLD, REXR, STAG, TRNO |
+| C38 | 7 | ALNY, BAX, JBSS, NOW, NSP, SCI, SFM |
+| C39 | 7 | CVS, FIS, IOSP, MCY, TRMB, UFCS, UNM |
+| C40 | 7 | DD, EXEL, JAZZ, NBIX, PTCT, TNC, ULS |
+| C41 | 7 | ALB, CDE, GLD, HL, MOS, NEM, RGLD |
+| C42 | 7 | CALX, DT, MTCH, SHC, SHOP, SYY, ZBRA |
+| C43 | 6 | BAH, IBM, KBR, LDOS, PSN, SAIC |
+| C44 | 5 | CNC, ELV, HUM, MOH, UNH |
+| C45 | 5 | AEP, CNP, PNW, SRE, SWX |
+| C46 | 5 | EBAY, HRB, MMS, MNST, WMG |
+| C47 | 5 | AAP, ACI, AZO, OI, ORLY |
+| C48 | 5 | BJ, EHC, KR, MO, PM |
+| C49 | 5 | BRK.B, CAH, COR, GHC, MCK |
+| C50 | 5 | ABG, AN, GPI, LAD, SAH |
+| C51 | 5 | ELAN, KRMN, SLVM, STEP, TMDX |
+| C52 | 5 | DCH, HONA, OLED, VGNT, VIRT |
+| C53 | 5 | ENPH, FSLR, NXT, RUN, SEDG |
+| C54 | 5 | FIVN, NABL, RNG, TDC, VSTS |
+| C55 | 4 | EPAM, PGNY, PLMR, VRSK |
+| C56 | 4 | IFF, INGR, OPLN, WLK |
+| C57 | 4 | BR, CHTR, CMCSA, CPRT |
+| C58 | 4 | FRPT, LW, NWL, TDS |
+| C59 | 4 | LQDT, SNEX, UGI, WSM |
+| C60 | 4 | IDXX, LVS, SOLV, WYNN |
+| C61 | 4 | AESI, EXPD, KEX, TPL |
+| C62 | 4 | AZTA, CRSR, REZI, SONO |
+| C63 | 4 | AMR, BTU, CNR, HCC |
+| C64 | 3 | CART, RHI, SIGI |
+| C65 | 3 | AMT, CCI, SBAC |
+| C66 | 3 | ACM, BILL, ENR |
+| C67 | 3 | ADMA, COLL, ECPG |
+| C68 | 3 | FUN, PRKS, WRBY |
+| C69 | 3 | DXCM, HRL, VSXY |
+| C70 | 3 | T, TMUS, VZ |
+| C71 | 3 | CENT, CENTA, HAS |
+| C72 | 3 | ADIG, CTVA, HWC |
+| C73 | 3 | APOG, NXRT, OPCH |
+| C74 | 3 | ASTH, DVA, STAA |
+| C75 | 3 | CTAS, SPSC, UNF |
+| C76 | 3 | GSHD, QNST, TRUP |
+| C77 | 3 | CAVA, SHAK, WING |
+| C78 | 3 | EYE, GNL, UVV |
+| C79 | 3 | CLX, DMC, PPLI |
+| C80 | 3 | AMZN, GOOG, GOOGL |
+| C81 | 3 | PTC, RXO, VYLR |
+| C82 | 3 | ABNB, CHYM, NYT |
+| C83 | 3 | CELH, EL, ELF |
+| C84 | 3 | ROIV, VIR, XNCR |
+| C85 | 3 | AMPH, AMRX, LGND |
+| C86 | 3 | AVAV, CHWY, VAC |
+| C87 | 3 | BRC, ORA, PLAB |
+| C88 | 3 | CC, CE, SWKS |
+| C89 | 3 | BJRI, CAKE, CBRL |
+| C100 | 2 | FMC, MAN |
+| C101 | 2 | HCI, MAT |
+| C102 | 2 | FG, HE |
+| C103 | 2 | EIX, PCG |
+| C104 | 2 | HTO, POR |
+| C105 | 2 | ADUS, SPNT |
+| C106 | 2 | ASH, MTN |
+| C107 | 2 | PRGO, VTRS |
+| C108 | 2 | BA, XYL |
+| C109 | 2 | MBGL, TTEK |
+| C110 | 2 | ACIW, DLB |
+| C111 | 2 | FA, WEX |
+| C112 | 2 | DGX, LH |
+| C113 | 2 | IART, SIG |
+| C114 | 2 | CAR, CMG |
+| C115 | 2 | FAST, GWW |
+| C116 | 2 | FLO, JJSF |
+| C117 | 2 | F, GM |
+| C118 | 2 | CASY, MUSA |
+| C119 | 2 | ADM, BG |
+| C120 | 2 | ANDE, CF |
+| C121 | 2 | CXW, GEO |
+| C122 | 2 | AMC, SUPN |
+| C123 | 2 | HIMS, LIF |
+| C124 | 2 | LNTH, VC |
+| C125 | 2 | MRNA, MSGK |
+| C126 | 2 | CLH, NEU |
+| C127 | 2 | GEF, NPK |
+| C128 | 2 | BIIB, FFIV |
+| C129 | 2 | ANIP, VRSN |
+| C130 | 2 | BGC, PSMT |
+| C131 | 2 | CCOI, SHEN |
+| C90 | 2 | PDD, VVV |
+| C91 | 2 | COCO, HAE |
+| C92 | 2 | ALHC, RSI |
+| C93 | 2 | ENVA, WRLD |
+| C94 | 2 | AMSF, EIG |
+| C95 | 2 | PPC, TSN |
+| C96 | 2 | PLNT, SEZL |
+| C97 | 2 | UNFI, WLY |
+| C98 | 2 | AAPL, MSFT |
+| C99 | 2 | MMSI, TNDM |
+| C132 | 1 | CBOE |
+| C133 | 1 | NAVI |
+| C134 | 1 | UNIT |
+| C135 | 1 | FICO |
+| C136 | 1 | PAG |
+| C137 | 1 | VRRM |
+| C138 | 1 | ACHC |
+| C139 | 1 | LFST |
+| C140 | 1 | INSP |
+| C141 | 1 | MSI |
+| C142 | 1 | CNK |
+| C143 | 1 | META |
+| C144 | 1 | SCHW |
+| C145 | 1 | BHF |
+| C146 | 1 | XPEL |
+| C147 | 1 | HZN |
+| C148 | 1 | LQDA |
+| C149 | 1 | CALM |
+| C150 | 1 | PRGS |
+| C151 | 1 | COKE |
+| C152 | 1 | QDEL |
+| C153 | 1 | NHC |
+| C154 | 1 | DPZ |
+| C155 | 1 | TXNM |
+| C156 | 1 | ACAD |
+| C157 | 1 | TTWO |
+| C158 | 1 | LTH |
+| C159 | 1 | MKTX |
+| C160 | 1 | MPT |
+| C161 | 1 | CHEF |
+| C162 | 1 | PAYO |
+| C163 | 1 | SYNA |
+| C164 | 1 | MATX |
+| C165 | 1 | SPHR |
+| C166 | 1 | CORT |
+| C167 | 1 | BTSG |
+| C168 | 1 | WST |
+| C169 | 1 | GME |
+| C170 | 1 | SABR |
+| C171 | 1 | NSSC |
+| C172 | 1 | GT |
+| C173 | 1 | WKC |
+| C174 | 1 | SCHL |
+| C175 | 1 | LAUR |
+| C176 | 1 | UTHR |
+| C177 | 1 | MATW |
+| C178 | 1 | SKYD |
+| C179 | 1 | REX |
+| C180 | 1 | OGN |
 
 ### Lead / lag
 
@@ -328,27 +315,27 @@ A row means the leader's return at time t has Pearson correlation `strength` wit
 
 | leader | follower | lag | strength | n | window |
 | --- | --- | --- | --- | --- | --- |
-| PTC | OPCH | 1 | +0.95 | 59 | 60d_ending_2026-12-09 |
-| EGBN | ADT | 5 | +0.83 | 55 | 60d_ending_2026-12-09 |
-| RXO | OPCH | 1 | +0.83 | 59 | 60d_ending_2026-12-09 |
-| ADT | VCYT | 5 | -0.81 | 55 | 60d_ending_2026-12-09 |
-| OPCH | HAE | 2 | +0.80 | 58 | 60d_ending_2026-12-09 |
-| ADT | ECPG | 5 | +0.80 | 55 | 60d_ending_2026-12-09 |
-| LIVN | VCYT | 1 | -0.79 | 59 | 60d_ending_2026-12-09 |
-| PAG | EGBN | 5 | +0.79 | 55 | 60d_ending_2026-12-09 |
-| ADT | IDXX | 2 | +0.78 | 58 | 60d_ending_2026-12-09 |
-| IOSP | ECPG | 1 | -0.77 | 59 | 60d_ending_2026-12-09 |
-| EGBN | CROX | 5 | +0.77 | 55 | 60d_ending_2026-12-09 |
-| VCYT | ADIG | 5 | +0.77 | 55 | 60d_ending_2026-12-09 |
-| IOSP | VCYT | 1 | +0.77 | 59 | 60d_ending_2026-12-09 |
-| LSTR | YOU | 5 | -0.75 | 55 | 60d_ending_2026-12-09 |
-| JBSS | VCYT | 5 | +0.75 | 55 | 60d_ending_2026-12-09 |
+| PTC | OPCH | 1 | +0.95 | 59 | 60d_ending_2026-12-10 |
+| RXO | OPCH | 1 | +0.83 | 59 | 60d_ending_2026-12-10 |
+| EGBN | ADT | 5 | +0.83 | 55 | 60d_ending_2026-12-10 |
+| SYNA | PTC | 1 | +0.82 | 59 | 60d_ending_2026-12-10 |
+| SYNA | OPCH | 2 | +0.81 | 58 | 60d_ending_2026-12-10 |
+| ADT | VCYT | 5 | -0.80 | 55 | 60d_ending_2026-12-10 |
+| OPCH | HAE | 2 | +0.80 | 58 | 60d_ending_2026-12-10 |
+| ADT | ECPG | 5 | +0.80 | 55 | 60d_ending_2026-12-10 |
+| PAG | EGBN | 5 | +0.79 | 55 | 60d_ending_2026-12-10 |
+| LIVN | VCYT | 1 | -0.79 | 59 | 60d_ending_2026-12-10 |
+| ADT | IDXX | 2 | +0.78 | 58 | 60d_ending_2026-12-10 |
+| SYNA | RXO | 1 | +0.78 | 59 | 60d_ending_2026-12-10 |
+| IOSP | ECPG | 1 | -0.78 | 59 | 60d_ending_2026-12-10 |
+| EGBN | CROX | 5 | +0.77 | 55 | 60d_ending_2026-12-10 |
+| VCYT | ADIG | 5 | +0.77 | 55 | 60d_ending_2026-12-10 |
 
 ## Forward returns and contributor reliability
 
 A call counts when the absolute score is at least 0.20 and the next session has a market return. Alignment means the score and that next-session return have the same sign. Synthetic reports are excluded.
 
-623318 score(s) have a forward return.
+623336 score(s) have a forward return.
 
 | ticker | contributor | day | cohort | provisional | score | fwd_1d | fwd_1d_date | fwd_5d | fwd_5d_date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -387,22 +374,22 @@ A call counts when the absolute score is at least 0.20 and the next session has 
 
 | contributor | cohort | provisional | calls | sign_aligned_1d | avg_fwd_1d | avg_score | hit_rate_1d |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| au-elena-fund | main | False | 8 | 3 | +0.04% | +0.43 | +37.50% |
-| au-jordan-retail | main | False | 13 | 11 | +0.94% | +0.25 | +84.62% |
-| au-leo-quant | main | False | 16 | 12 | +0.44% | +0.26 | +75.00% |
+| au-elena-fund | main | False | 10 | 3 | -0.19% | +0.42 | +30.00% |
+| au-jordan-retail | main | False | 15 | 11 | +0.57% | +0.28 | +73.33% |
+| au-leo-quant | main | False | 17 | 12 | +0.39% | +0.27 | +70.59% |
 | au-marcus-fund | main | False | 13 | 11 | +0.68% | +0.17 | +84.62% |
-| au-mira-retail | main | False | 6 | 5 | +1.43% | +0.49 | +83.33% |
-| au-nina-advanced | main | False | 11 | 7 | +0.10% | +0.31 | +63.64% |
-| au-owen-advanced | main | False | 10 | 4 | +0.05% | +0.06 | +40.00% |
-| au-priya-quant | main | False | 14 | 11 | -0.83% | +0.17 | +78.57% |
-| au-sam-regular | main | False | 10 | 9 | +0.93% | +0.29 | +90.00% |
-| rahiakil-grokbot | main | False | 25601 | 1.286e+04 | +0.02% | +0.22 | +50.23% |
+| au-mira-retail | main | False | 8 | 6 | +0.76% | +0.47 | +75.00% |
+| au-nina-advanced | main | False | 13 | 7 | +0.22% | +0.27 | +53.85% |
+| au-owen-advanced | main | False | 12 | 4 | -0.05% | +0.14 | +33.33% |
+| au-priya-quant | main | False | 15 | 12 | -0.88% | +0.14 | +80.00% |
+| au-sam-regular | main | False | 12 | 9 | +0.91% | +0.22 | +75.00% |
+| rahiakil-grokbot | main | False | 25497 | 1.291e+04 | +0.04% | +0.22 | +50.63% |
 
 ### Earlier main-branch reports
 
 These rows are on main, are not flagged synthetic, and are kept separate from the nightly batch.
 
-624871 usable main-branch sentiment rows. The first 40 are below. The rest stay in the graph.
+624889 usable main-branch sentiment rows. The first 40 are below. The rest stay in the graph.
 
 | ticker | sector | contributor | day | score | session_return | fwd_1d | fwd_5d | provisional |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -468,7 +455,7 @@ A failed source is recorded here and left empty. The run does not substitute a g
 
 | kind | count |
 | --- | --- |
-| close_mismatch | 23 |
+| close_mismatch | 30 |
 | industry_unresolved | 27 |
 | market_source | 1 |
 | no_session_bar | 1549 |
@@ -480,26 +467,33 @@ A failed source is recorded here and left empty. The run does not substitute a g
 | --- | --- | --- | --- |
 | close_mismatch | AMAT 2026-11-25 | Report close 322.0400 and yahoo_chart_v8 close 311.1800 differ by 3.5%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | AMD 2026-11-25 | Report close 424.5400 and yahoo_chart_v8 close 406.0300 differ by 4.6%. Returns use the market bar. | yahoo_chart_v8 |
+| close_mismatch | ARM 2026-12-09 | Report close 153.4300 and yahoo_chart_v8 close 161.1400 differ by 4.8%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | BA 2026-11-25 | Report close 167.2400 and yahoo_chart_v8 close 164.5300 differ by 1.6%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | BAC 2026-12-03 | Report close 46.6500 and yahoo_chart_v8 close 47.4900 differ by 1.8%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | CBSH 2026-11-25 | Report close 51.4500 and yahoo_chart_v8 close 54.0200 differ by 4.8%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | CBSH 2026-11-27 | Report close 51.5800 and yahoo_chart_v8 close 54.1600 differ by 4.8%. Returns use the market bar. | yahoo_chart_v8 |
+| close_mismatch | COIN 2026-12-09 | Report close 98.6700 and yahoo_chart_v8 close 107.3900 differ by 8.1%. Returns use the market bar. | yahoo_chart_v8 |
+| close_mismatch | GE 2026-12-09 | Report close 334.7100 and yahoo_chart_v8 close 346.1200 differ by 3.3%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | JPM 2026-11-25 | Report close 322.9600 and yahoo_chart_v8 close 316.7400 differ by 2.0%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | META 2026-11-25 | Report close 628.9600 and yahoo_chart_v8 close 609.8900 differ by 3.1%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | MSTR 2026-12-03 | Report close 64.7300 and yahoo_chart_v8 close 70.9600 differ by 8.8%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | MU 2026-11-25 | Report close 646.9500 and yahoo_chart_v8 close 601.2500 differ by 7.6%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | PFE 2026-12-03 | Report close 28.7700 and yahoo_chart_v8 close 28.3200 differ by 1.6%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | PLTR 2026-11-25 | Report close 172.1700 and yahoo_chart_v8 close 163.5900 differ by 5.2%. Returns use the market bar. | yahoo_chart_v8 |
+| close_mismatch | PLTR 2026-12-09 | Report close 184.4200 and yahoo_chart_v8 close 188.4100 differ by 2.1%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | PYPL 2026-11-25 | Report close 59.1400 and yahoo_chart_v8 close 57.8100 differ by 2.3%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | QCOM 2026-12-03 | Report close 166.0100 and yahoo_chart_v8 close 169.0300 differ by 1.8%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | QQQ 2026-12-03 | Report close 657.4700 and yahoo_chart_v8 close 672.1600 differ by 2.2%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | RTX 2026-11-25 | Report close 198.4800 and yahoo_chart_v8 close 196.1900 differ by 1.2%. Returns use the market bar. | yahoo_chart_v8 |
+| close_mismatch | SHOP 2026-12-09 | Report close 150.8500 and yahoo_chart_v8 close 154.0800 differ by 2.1%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | SITM 2026-11-25 | Report close 386.1300 and yahoo_chart_v8 close 128.7100 differ by 200.0%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | SITM 2026-11-27 | Report close 413.3100 and yahoo_chart_v8 close 137.7700 differ by 200.0%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | SITM 2026-11-30 | Report close 440.9500 and yahoo_chart_v8 close 146.9833 differ by 200.0%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | SITM 2026-12-01 | Report close 463.5000 and yahoo_chart_v8 close 154.5000 differ by 200.0%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | SITM 2026-12-02 | Report close 452.8000 and yahoo_chart_v8 close 150.9333 differ by 200.0%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | SOFI 2026-11-25 | Report close 13.3700 and yahoo_chart_v8 close 13.0700 differ by 2.3%. Returns use the market bar. | yahoo_chart_v8 |
+| close_mismatch | TSLA 2026-12-09 | Report close 364.7000 and yahoo_chart_v8 close 349.0200 differ by 4.5%. Returns use the market bar. | yahoo_chart_v8 |
+| close_mismatch | TSM 2026-12-09 | Report close 337.6400 and yahoo_chart_v8 close 341.4300 differ by 1.1%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | XOM 2026-11-25 | Report close 160.1800 and yahoo_chart_v8 close 158.0800 differ by 1.3%. Returns use the market bar. | yahoo_chart_v8 |
 | industry_unresolved | AAL | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
 | industry_unresolved | ALNY | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
@@ -511,15 +505,8 @@ A failed source is recorded here and left empty. The run does not substitute a g
 | industry_unresolved | DKNG | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
 | industry_unresolved | DOCU | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
 | industry_unresolved | ENPH | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
-| industry_unresolved | ETSY | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
-| industry_unresolved | GLD | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
-| industry_unresolved | GME | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
-| industry_unresolved | HIMS | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
-| industry_unresolved | HUBS | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
-| industry_unresolved | IWM | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
-| industry_unresolved | LYFT | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
 
-2546 further issue row(s) are in the graph and in `ingest_log.json`.
+2553 further issue row(s) are in the graph and in `ingest_log.json`.
 
 ## Queries
 
