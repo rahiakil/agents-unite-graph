@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agents Unite Sentiment Graph</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Agents Unite Sentiment Graph</h1>
+        <p class="subtitle">Exploring 625k+ sentiment reports on US stocks since March 2022</p>
+        <div class="disclaimer">
+            Research record only. Not investment advice. This visualization shows historical sentiment
+            correlations and patterns from the Agents Unite project.
+        </div>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" data-view="network">Correlation Network</button>
+        <button class="nav-btn" data-view="heatmap">Sector Heatmap</button>
+        <button class="nav-btn" data-view="leadlag">Lead/Lag Explorer</button>
+        <button class="nav-btn" data-view="timeseries">Sentiment Time Series</button>
+        <button class="nav-btn" data-view="market">Market Overview</button>
+    </nav>
+
+    <main>
+        <div id="network-view" class="view active">
+            <div class="controls">
+                <div class="control-group">
+                    <label for="correlation-threshold">Correlation Threshold: <span id="threshold-value">0.70</span></label>
+                    <input type="range" id="correlation-threshold" min="0" max="1" step="0.05" value="0.70">
+                </div>
+                <div class="control-group">
+                    <label for="ticker-search">Search Ticker:</label>
+                    <input type="text" id="ticker-search" placeholder="e.g. AAPL">
+                </div>
+                <div class="control-group">
+                    <label for="sector-filter">Filter Sector:</label>
+                    <select id="sector-filter">
+                        <option value="">All Sectors</option>
+                    </select>
+                </div>
+            </div>
+            <svg id="network-svg"></svg>
+            <div id="network-info" class="info-panel"></div>
+        </div>
+
+        <div id="heatmap-view" class="view">
+            <div class="controls">
+                <div class="control-group">
+                    <label>Correlation between sectors (average pairwise)</label>
+                </div>
+            </div>
+            <svg id="heatmap-svg"></svg>
+            <div id="heatmap-info" class="info-panel"></div>
+        </div>
+
+        <div id="leadlag-view" class="view">
+            <div class="controls">
+                <div class="control-group">
+                    <label for="leadlag-search">Search Leader or Follower:</label>
+                    <input type="text" id="leadlag-search" placeholder="e.g. SPY">
+                </div>
+                <div class="control-group">
+                    <label for="leadlag-min">Min Strength:</label>
+                    <input type="range" id="leadlag-min" min="0" max="1" step="0.05" value="0.50">
+                    <span id="leadlag-min-value">0.50</span>
+                </div>
+            </div>
+            <svg id="leadlag-svg"></svg>
+            <div id="leadlag-info" class="info-panel"></div>
+        </div>
+
+        <div id="timeseries-view" class="view">
+            <div class="controls">
+                <div class="control-group">
+                    <label for="ticker-select">Select Ticker:</label>
+                    <select id="ticker-select">
+                        <option value="">Choose a ticker...</option>
+                    </select>
+                </div>
+            </div>
+            <svg id="timeseries-svg"></svg>
+            <div id="timeseries-info" class="info-panel"></div>
+        </div>
+
+        <div id="market-view" class="view">
+            <div class="controls">
+                <div class="control-group">
+                    <label>Market-wide daily average sentiment</label>
+                </div>
+            </div>
+            <svg id="market-svg"></svg>
+            <div id="market-info" class="info-panel"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>
+            Data from <a href="https://github.com/rahiakil/agents-unite" target="_blank">Agents Unite</a> ledger.
+            Graph built with <a href="https://github.com/rahiakil/agents-unite-graph" target="_blank">agents-unite-graph</a>.
+            Visualization by D3.js.
+        </p>
+        <p id="metadata"></p>
+    </footer>
+
+    <script src="network.js"></script>
+    <script src="heatmap.js"></script>
+    <script src="leadlag.js"></script>
+    <script src="timeseries.js"></script>
+    <script src="market.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

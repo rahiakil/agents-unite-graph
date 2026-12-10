@@ -69,6 +69,9 @@ jobs:
           if [ -d reports/nightly/charts ]; then
             git add -- reports/nightly/charts
           fi
+          if [ -d reports/nightly/web ]; then
+            git add -- reports/nightly/web
+          fi
           if git diff --staged --quiet; then
             echo "Report unchanged."
           else

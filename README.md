@@ -2,6 +2,8 @@
 
 LadybugDB graph of the [Agents Unite](https://github.com/rahiakil/agents-unite) ledger: ticker relationships, post-close sentiment, and market themes.
 
+**[View the Interactive Sentiment Graph Explorer](https://rahiakil.github.io/agents-unite-graph/)** - Explore 625k+ sentiment reports, correlation networks, sector heatmaps, and time series visualizations.
+
 Ladybug is the embedded graph database that continues Kuzu. This project uses the Python package `ladybug` (0.22.3), `import ladybug`, and Cypher (`CREATE NODE TABLE`, `CREATE REL TABLE`, `MATCH`). The database file is `graph.lbdb`. Each run deletes that file and rebuilds it.
 
 ## Architecture
@@ -91,9 +93,23 @@ Useful environment variables:
 
 Token order is `AGENTS_UNITE_TOKEN`, then `GITHUB_TOKEN`, then an unauthenticated request. The report records which one succeeded. The token value is not written to the report or the log.
 
+## Web Viewer
+
+The interactive web viewer provides multiple visualizations of the sentiment graph:
+
+- **Correlation Network**: Force-directed graph showing ticker correlations with zoom, search, and sector filtering. Node size reflects report count. Edge thickness and color show correlation strength and direction.
+- **Sector Heatmap**: Average pairwise correlation between sectors, showing which sectors move together.
+- **Lead/Lag Explorer**: Discover which tickers lead or follow others with configurable lag periods and strength thresholds.
+- **Sentiment Time Series**: Individual ticker sentiment over time with daily resolution. Dot size reflects report volume.
+- **Market Overview**: Market-wide sentiment trends with monthly aggregation and activity indicators.
+
+The viewer is built with D3.js, works on mobile, and supports both light and dark color schemes. The nightly workflow exports compact JSON data and deploys the site to GitHub Pages.
+
 ## Nightly workflow
 
-`.github/workflows/nightly-graph.yml` runs at 07:00 UTC Tuesday through Saturday, and on manual dispatch. It rebuilds the graph, uploads `reports/nightly` as the `agents-unite-graph-report` artifact, and commits `report.md`, `ingest_log.json`, and `charts/` when a report was produced. The database file stays out of git. The job stops after 60 minutes, so a stuck rebuild does not run until the Actions six hour limit.
+`.github/workflows/nightly-graph.yml` runs at 07:00 UTC Tuesday through Saturday, and on manual dispatch. It rebuilds the graph, exports web viewer data, uploads `reports/nightly` as the `agents-unite-graph-report` artifact, and commits `report.md`, `ingest_log.json`, `charts/`, and `web/` when a report was produced. The database file stays out of git. The job stops after 60 minutes, so a stuck rebuild does not run until the Actions six hour limit.
+
+After the nightly build completes, `.github/workflows/deploy-pages.yml` automatically deploys the updated web viewer to GitHub Pages.
 
 The workflow logs `free` and `df` before the rebuild and again afterward. The rebuild itself logs RSS, available memory, and free disk before and after each stage (ledger, classifications, prices, graph load, forward returns, relationships, report). Ladybug's buffer pool is capped at 4 GB, or one quarter of RAM when that is smaller, and at least 1 GB. The library default is about 80% of RAM. On a 16 GB `ubuntu-latest` runner that left no room for the report objects once the ledger passed about 600k reports, and the runner was killed with a shutdown signal after the correlation copy (runs 48086783951 and 48139230908). After the graph load, the process drops the in-memory report objects and keeps only the coverage counts. After the ledger is parsed, the checkout is deleted so that disk is free for the database file.
 
