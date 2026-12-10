@@ -59,8 +59,8 @@ def export_web_data(db_path: Path, out_dir: Path) -> None:
     correlations = _export_correlations(conn, limit=5000)
     (out_dir / "correlations.json").write_text(json.dumps(correlations, indent=2), encoding="utf-8")
     
-    # Export lead/lag relationships
-    lead_lag = _export_lead_lag(conn)
+    # Export lead/lag relationships (top 1000 by absolute strength)
+    lead_lag = _export_lead_lag(conn, limit=1000)
     (out_dir / "lead_lag.json").write_text(json.dumps(lead_lag, indent=2), encoding="utf-8")
     
     # Export sentiment time series for top 100 tickers by report count
@@ -99,11 +99,16 @@ def _export_metadata(conn: lb.Connection) -> dict:
         "RETURN min(r.session_date) AS min_date, max(r.session_date) AS max_date"
     )
     rows = result.get_as_df()
+    import pandas as pd
     min_date = None
     max_date = None
     if not rows.empty:
-        min_date = str(rows["min_date"].iloc[0]) if rows["min_date"].iloc[0] else None
-        max_date = str(rows["max_date"].iloc[0]) if rows["max_date"].iloc[0] else None
+        min_val = rows["min_date"].iloc[0]
+        max_val = rows["max_date"].iloc[0]
+        if min_val and not pd.isna(min_val):
+            min_date = min_val.strftime('%Y-%m-%d') if hasattr(min_val, 'strftime') else str(min_val).split()[0]
+        if max_val and not pd.isna(max_val):
+            max_date = max_val.strftime('%Y-%m-%d') if hasattr(max_val, 'strftime') else str(max_val).split()[0]
     
     return {
         "window": window,
@@ -111,7 +116,7 @@ def _export_metadata(conn: lb.Connection) -> dict:
             "start": min_date,
             "end": max_date
         },
-        "generated_at": str(date.today())
+        "generated_at": date.today().strftime('%Y-%m-%d')
     }
 
 
@@ -137,12 +142,17 @@ def _export_tickers(conn: lb.Connection) -> list[dict]:
     
     tickers = []
     for _, row in df.iterrows():
+        import pandas as pd
+        name_val = row.get("name")
+        sector_val = row.get("sector")
+        avg_sent = row.get("avg_sentiment")
+        
         ticker = {
             "symbol": row["symbol"],
-            "name": row.get("name"),
-            "sector": row.get("sector"),
+            "name": None if pd.isna(name_val) else str(name_val),
+            "sector": None if pd.isna(sector_val) else str(sector_val),
             "report_count": int(row.get("report_count", 0)),
-            "avg_sentiment": float(row["avg_sentiment"]) if row.get("avg_sentiment") is not None else None,
+            "avg_sentiment": None if pd.isna(avg_sent) else float(avg_sent),
             "in_ledger": bool(row.get("in_ledger", False))
         }
         tickers.append(ticker)
@@ -200,17 +210,20 @@ def _export_correlations(conn: lb.Connection, limit: int = 5000) -> list[dict]:
     return correlations
 
 
-def _export_lead_lag(conn: lb.Connection) -> list[dict]:
-    """Export lead/lag relationships."""
-    query = """
+def _export_lead_lag(conn: lb.Connection, limit: int = 1000) -> list[dict]:
+    """Export top lead/lag relationships by strength."""
+    query = f"""
     MATCH (a:Ticker)-[l:LEADS]->(b:Ticker)
-    RETURN a.symbol AS leader,
-           b.symbol AS follower,
-           l.lag AS lag,
-           l.strength AS strength,
-           l.n AS n,
-           l.window AS window
-    ORDER BY abs(l.strength) DESC
+    WITH a.symbol AS leader,
+         b.symbol AS follower,
+         l.lag AS lag,
+         l.strength AS strength,
+         l.n AS n,
+         l.window AS window,
+         abs(l.strength) AS abs_strength
+    ORDER BY abs_strength DESC
+    LIMIT {limit}
+    RETURN leader, follower, lag, strength, n, window
     """
     result = conn.execute(query)
     df = result.get_as_df()
@@ -251,12 +264,11 @@ def _export_sentiment_series(conn: lb.Connection, top_n: int = 100) -> dict[str,
     series_query = f"""
     MATCH (c:Contributor)-[hs:HAS_SENTIMENT]->(t:Ticker)
     WHERE t.symbol IN [{tickers_str}] AND hs.use_in_analysis = true
-    WITH t.symbol AS symbol,
-         hs.day AS date,
-         avg(hs.score) AS avg_score,
-         count(*) AS report_count
+    RETURN t.symbol AS symbol,
+           hs.day AS date,
+           avg(hs.score) AS avg_score,
+           count(*) AS report_count
     ORDER BY symbol, date
-    RETURN symbol, date, avg_score, report_count
     """
     result = conn.execute(series_query)
     df = result.get_as_df()
@@ -266,8 +278,13 @@ def _export_sentiment_series(conn: lb.Connection, top_n: int = 100) -> dict[str,
         ticker_data = df[df["symbol"] == symbol]
         points = []
         for _, row in ticker_data.iterrows():
+            date_val = row["date"]
+            if hasattr(date_val, 'strftime'):
+                date_str = date_val.strftime('%Y-%m-%d')
+            else:
+                date_str = str(date_val).split()[0]  # Take date part only
             points.append({
-                "date": str(row["date"]),
+                "date": date_str,
                 "avg_score": float(row["avg_score"]),
                 "count": int(row["report_count"])
             })
@@ -282,20 +299,24 @@ def _export_daily_market(conn: lb.Connection) -> list[dict]:
     query = """
     MATCH (c:Contributor)-[hs:HAS_SENTIMENT]->(t:Ticker)
     WHERE hs.use_in_analysis = true
-    WITH hs.day AS date,
-         avg(hs.score) AS avg_score,
-         count(DISTINCT t.symbol) AS ticker_count,
-         count(*) AS report_count
+    RETURN hs.day AS date,
+           avg(hs.score) AS avg_score,
+           count(DISTINCT t.symbol) AS ticker_count,
+           count(*) AS report_count
     ORDER BY date
-    RETURN date, avg_score, ticker_count, report_count
     """
     result = conn.execute(query)
     df = result.get_as_df()
     
     daily = []
     for _, row in df.iterrows():
+        date_val = row["date"]
+        if hasattr(date_val, 'strftime'):
+            date_str = date_val.strftime('%Y-%m-%d')
+        else:
+            date_str = str(date_val).split()[0]  # Take date part only
         daily.append({
-            "date": str(row["date"]),
+            "date": date_str,
             "avg_score": float(row["avg_score"]),
             "ticker_count": int(row["ticker_count"]),
             "report_count": int(row["report_count"])

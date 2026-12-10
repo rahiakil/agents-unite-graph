@@ -97,11 +97,30 @@ Token order is `AGENTS_UNITE_TOKEN`, then `GITHUB_TOKEN`, then an unauthenticate
 
 The interactive web viewer provides multiple visualizations of the sentiment graph:
 
-- **Correlation Network**: Force-directed graph showing ticker correlations with zoom, search, and sector filtering. Node size reflects report count. Edge thickness and color show correlation strength and direction.
-- **Sector Heatmap**: Average pairwise correlation between sectors, showing which sectors move together.
-- **Lead/Lag Explorer**: Discover which tickers lead or follow others with configurable lag periods and strength thresholds.
-- **Sentiment Time Series**: Individual ticker sentiment over time with daily resolution. Dot size reflects report volume.
-- **Market Overview**: Market-wide sentiment trends with monthly aggregation and activity indicators.
+### Correlation Network
+Force-directed graph showing ticker correlations with zoom, search, and sector filtering. Node size reflects report count. Edge thickness and color show correlation strength and direction.
+
+![Correlation Network](docs/screenshots/network-view.png)
+
+### Sector Heatmap
+Average pairwise correlation between sectors, showing which sectors move together.
+
+![Sector Heatmap](docs/screenshots/heatmap-view.png)
+
+### Lead/Lag Explorer
+Discover which tickers lead or follow others with configurable lag periods and strength thresholds.
+
+![Lead/Lag Explorer](docs/screenshots/leadlag-view.png)
+
+### Sentiment Time Series
+Individual ticker sentiment over time with daily resolution. Dot size reflects report volume.
+
+![Sentiment Time Series](docs/screenshots/timeseries-view.png)
+
+### Market Overview
+Market-wide sentiment trends with monthly aggregation and activity indicators.
+
+![Market Overview](docs/screenshots/market-view.png)
 
 The viewer is built with D3.js, works on mobile, and supports both light and dark color schemes. The nightly workflow exports compact JSON data and deploys the site to GitHub Pages.
 
