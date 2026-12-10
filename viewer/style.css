@@ -340,6 +340,16 @@ footer p {
     fill: var(--text-secondary);
 }
 
+#market-reset {
+    margin-left: 0.5rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
 @media (max-width: 768px) {
     header {
         padding: 1rem;
