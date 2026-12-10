@@ -69,6 +69,35 @@ h1 {
     border-left: 3px solid var(--accent-orange);
 }
 
+#stats-strip {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 2rem;
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    text-align: center;
+    min-width: 100px;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
 nav {
     background: var(--bg-secondary);
     border-bottom: 1px solid var(--border);
@@ -191,6 +220,19 @@ svg {
     color: var(--text-primary);
 }
 
+.stats-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}
+
+.help-text {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
 footer {
     background: var(--bg-secondary);
     border-top: 1px solid var(--border);
@@ -263,10 +305,13 @@ footer p {
     background: var(--bg-tertiary);
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 0.5rem;
-    font-size: 0.75rem;
+    padding: 0.75rem;
+    font-size: 0.8rem;
     pointer-events: none;
     z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    max-width: 300px;
+    line-height: 1.4;
 }
 
 .area {
