@@ -10,3 +10,4 @@ build/
 *.lbdb
 *.lbdb.*
 *.wal
+docs/data/

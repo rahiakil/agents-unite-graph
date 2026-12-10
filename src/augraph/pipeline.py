@@ -14,6 +14,7 @@ from pathlib import Path
 import ladybug as lb
 
 from augraph.analyze import attach_forward_returns, build_relationships, load_prices
+from augraph.export import export_web_data
 from augraph.graph import insert_issues, load_reports
 from augraph.ledger import LedgerAccessError, load_ledger, load_local
 from augraph.market import (
@@ -146,6 +147,12 @@ def run(settings: Settings) -> int:
     report_path = write_report(conn, out, bundle, summary, market_meta, issues, ladybug_version)
     _finished("report", started)
     _write_log(out, bundle, summary, market_meta, issues, ladybug_version, n_bars)
+    
+    started = _timed("web export")
+    web_dir = out / "web"
+    export_web_data(db_path, web_dir)
+    _finished("web export", started)
+    
     log.info("wrote %s", report_path)
     print(f"Wrote {report_path}")
     print(f"Graph database: {db_path}")

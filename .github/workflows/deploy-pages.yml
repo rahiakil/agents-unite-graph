@@ -1,0 +1,66 @@
+name: Deploy to GitHub Pages
+
+on:
+  workflow_run:
+    workflows: ["Nightly graph"]
+    types:
+      - completed
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' }}
+    
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Prepare viewer directory
+        run: |
+          mkdir -p docs
+          cp -r viewer/* docs/
+          mkdir -p docs/data
+          if [ -d reports/nightly/web ]; then
+            cp reports/nightly/web/*.json docs/data/
+            if [ -d reports/nightly/web/series ]; then
+              mkdir -p docs/data/series
+              cp reports/nightly/web/series/*.json docs/data/series/
+            fi
+          else
+            echo "Warning: No web export data found, creating empty placeholder"
+            echo '[]' > docs/data/tickers.json
+            echo '[]' > docs/data/correlations.json
+            echo '[]' > docs/data/lead_lag.json
+            echo '{}' > docs/data/sentiment_series.json
+            echo '[]' > docs/data/series_index.json
+            echo '[]' > docs/data/daily_market.json
+            echo '{}' > docs/data/sectors.json
+            echo '{"window": null, "date_range": {"start": null, "end": null}, "generated_at": null}' > docs/data/metadata.json
+          fi
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
