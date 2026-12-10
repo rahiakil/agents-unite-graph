@@ -43,33 +43,33 @@ def export_web_data(db_path: Path, out_dir: Path) -> None:
     db = lb.Database(str(db_path))
     conn = lb.Connection(db)
     
-    # Export metadata
+    # Export metadata. Counts are filled in after the other queries.
     metadata = _export_metadata(conn)
-    (out_dir / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     
-    # Export ticker nodes
     tickers = _export_tickers(conn)
-    (out_dir / "tickers.json").write_text(json.dumps(tickers, indent=2), encoding="utf-8")
+    _dump(out_dir / "tickers.json", tickers)
     
-    # Export sectors mapping
     sectors = _export_sectors(conn)
-    (out_dir / "sectors.json").write_text(json.dumps(sectors, indent=2), encoding="utf-8")
+    _dump(out_dir / "sectors.json", sectors)
     
-    # Export correlations (top 5000 by absolute strength)
+    # Top 5000 correlation edges by absolute strength.
     correlations = _export_correlations(conn, limit=5000)
-    (out_dir / "correlations.json").write_text(json.dumps(correlations, indent=2), encoding="utf-8")
+    _dump(out_dir / "correlations.json", correlations)
     
-    # Export lead/lag relationships (top 1000 by absolute strength)
+    # Top 1000 lead/lag edges by absolute strength.
     lead_lag = _export_lead_lag(conn, limit=1000)
-    (out_dir / "lead_lag.json").write_text(json.dumps(lead_lag, indent=2), encoding="utf-8")
+    _dump(out_dir / "lead_lag.json", lead_lag)
     
-    # Export sentiment time series for top 100 tickers by report count
-    sentiment_series = _export_sentiment_series(conn, top_n=100)
-    (out_dir / "sentiment_series.json").write_text(json.dumps(sentiment_series, indent=2), encoding="utf-8")
+    # One small file per ticker so the first page load stays light.
+    sentiment_series = _export_sentiment_series(conn, top_n=40)
+    _write_series(out_dir, sentiment_series)
     
-    # Export daily market-wide sentiment
     daily_market = _export_daily_market(conn)
-    (out_dir / "daily_market.json").write_text(json.dumps(daily_market, indent=2), encoding="utf-8")
+    _dump(out_dir / "daily_market.json", daily_market)
+
+    metadata["ticker_count"] = len(tickers)
+    metadata["report_count"] = int(sum(row["report_count"] for row in daily_market))
+    _dump(out_dir / "metadata.json", metadata)
     
     log.info(
         "Exported %d tickers, %d correlations, %d lead/lag edges, %d sentiment series, %d daily market records",
@@ -79,6 +79,25 @@ def export_web_data(db_path: Path, out_dir: Path) -> None:
         len(sentiment_series),
         len(daily_market)
     )
+
+
+def _dump(path: Path, payload) -> None:
+    path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+
+
+def _write_series(out_dir: Path, series: dict[str, list[dict]]) -> None:
+    series_dir = out_dir / "series"
+    series_dir.mkdir(parents=True, exist_ok=True)
+    index = []
+    for symbol, points in series.items():
+        safe = "".join(ch for ch in symbol if ch.isalnum() or ch in ".-")
+        if not safe:
+            continue
+        _dump(series_dir / f"{safe}.json", points)
+        index.append({"symbol": symbol, "days": len(points)})
+    _dump(out_dir / "series_index.json", index)
+    # Kept so older pages and tests still find a file. The charts load series/ instead.
+    _dump(out_dir / "sentiment_series.json", {})
 
 
 def _export_metadata(conn: lb.Connection) -> dict:
@@ -121,18 +140,20 @@ def _export_metadata(conn: lb.Connection) -> dict:
 
 
 def _export_tickers(conn: lb.Connection) -> list[dict]:
-    """Export ticker nodes with sector and report counts."""
+    """Export ticker nodes with sector, cluster, and report counts."""
     query = """
     MATCH (t:Ticker)
     OPTIONAL MATCH (t)-[:IN_SECTOR]->(s:Sector)
+    OPTIONAL MATCH (t)-[:IN_CLUSTER]->(cl:Cluster)
     OPTIONAL MATCH (c:Contributor)-[hs:HAS_SENTIMENT]->(t)
-    WITH t, s.name AS sector, 
+    WITH t, s.name AS sector, cl.cluster_id AS cluster_id,
          count(DISTINCT hs.report_id) AS report_count,
          avg(hs.score) AS avg_sentiment
     RETURN t.symbol AS symbol,
            t.name AS name,
            t.in_ledger AS in_ledger,
            sector,
+           cluster_id,
            report_count,
            avg_sentiment
     ORDER BY report_count DESC
@@ -145,12 +166,14 @@ def _export_tickers(conn: lb.Connection) -> list[dict]:
         import pandas as pd
         name_val = row.get("name")
         sector_val = row.get("sector")
+        cluster_val = row.get("cluster_id")
         avg_sent = row.get("avg_sentiment")
         
         ticker = {
             "symbol": row["symbol"],
             "name": None if pd.isna(name_val) else str(name_val),
             "sector": None if pd.isna(sector_val) else str(sector_val),
+            "cluster": None if pd.isna(cluster_val) else str(cluster_val),
             "report_count": int(row.get("report_count", 0)),
             "avg_sentiment": None if pd.isna(avg_sent) else float(avg_sent),
             "in_ledger": bool(row.get("in_ledger", False))
@@ -243,7 +266,7 @@ def _export_lead_lag(conn: lb.Connection, limit: int = 1000) -> list[dict]:
     return lead_lag
 
 
-def _export_sentiment_series(conn: lb.Connection, top_n: int = 100) -> dict[str, list[dict]]:
+def _export_sentiment_series(conn: lb.Connection, top_n: int = 40) -> dict[str, list[dict]]:
     """Export daily sentiment time series for top N tickers by report count."""
     # First get top tickers
     top_query = f"""

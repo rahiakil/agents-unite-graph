@@ -10,21 +10,22 @@ let appData = {
 
 async function loadData() {
     try {
-        const [tickers, correlations, leadLag, sentimentSeries, dailyMarket, sectors, metadata] = await Promise.all([
+        const [tickers, correlations, leadLag, dailyMarket, sectors, metadata, seriesIndex] = await Promise.all([
             fetch('data/tickers.json').then(r => r.json()),
             fetch('data/correlations.json').then(r => r.json()),
             fetch('data/lead_lag.json').then(r => r.json()),
-            fetch('data/sentiment_series.json').then(r => r.json()),
             fetch('data/daily_market.json').then(r => r.json()),
             fetch('data/sectors.json').then(r => r.json()),
-            fetch('data/metadata.json').then(r => r.json())
+            fetch('data/metadata.json').then(r => r.json()),
+            fetch('data/series_index.json').then(r => r.ok ? r.json() : [])
         ]);
 
         appData = {
             tickers,
             correlations,
             leadLag,
-            sentimentSeries,
+            sentimentSeries: {},
+            seriesIndex,
             dailyMarket,
             sectors,
             metadata
@@ -53,8 +54,9 @@ async function loadData() {
 
 function populateStatsStrip() {
     const strip = document.getElementById('stats-strip');
-    const totalReports = appData.dailyMarket.reduce((sum, d) => sum + d.report_count, 0);
-    const totalTickers = appData.tickers.length;
+    const totalReports = appData.metadata.report_count
+        || appData.dailyMarket.reduce((sum, d) => sum + d.report_count, 0);
+    const totalTickers = appData.metadata.ticker_count || appData.tickers.length;
     const dateRange = appData.metadata.date_range;
     const lastUpdated = appData.metadata.generated_at;
     
