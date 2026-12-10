@@ -331,6 +331,11 @@ function renderNetwork() {
     }
 }
 
+function shortCluster(id) {
+    const match = String(id).match(/C\d+/);
+    return match ? match[0] : String(id);
+}
+
 function fitNetwork(svg, g, zoom) {
     const bounds = g.node().getBBox();
     if (!bounds.width || !bounds.height) return;
@@ -345,55 +350,48 @@ function fitNetwork(svg, g, zoom) {
 }
 
 function createNetworkLegend(svg, useCluster) {
+    let items;
+    if (useCluster) {
+        const clusterColor = d3.scaleOrdinal(d3.schemeTableau10);
+        items = Object.entries(
+            networkData.nodes.reduce((acc, n) => {
+                if (!n.cluster) return acc;
+                acc[n.cluster] = (acc[n.cluster] || 0) + 1;
+                return acc;
+            }, {})
+        ).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id]) => ({
+            label: shortCluster(id),
+            color: clusterColor(id)
+        }));
+    } else {
+        items = [...new Set(networkData.nodes.filter(n => n.sector).map(n => n.sector))].sort().slice(0, 8)
+            .map(sector => ({
+                label: sector.length > 18 ? sector.slice(0, 16) + '..' : sector,
+                color: getSectorColor(sector)
+            }));
+    }
+
     const legendG = svg.append('g')
         .attr('class', 'legend')
         .attr('transform', 'translate(16, 16)');
     legendG.append('rect')
         .attr('x', -8)
-        .attr('y', -8)
-        .attr('width', 168)
-        .attr('height', 220)
+        .attr('y', -10)
+        .attr('width', useCluster ? 64 : 148)
+        .attr('height', 16 + items.length * 18)
         .attr('rx', 6)
         .attr('fill', 'var(--bg-secondary)')
         .attr('fill-opacity', 0.92)
         .attr('stroke', 'var(--border)');
-    
-    if (useCluster) {
-        const clusters = [...new Set(networkData.nodes.filter(n => n.cluster).map(n => n.cluster))].sort().slice(0, 10);
-        const clusterColor = d3.scaleOrdinal(d3.schemeTableau10);
-        
-        clusters.forEach((cluster, i) => {
-            const g = legendG.append('g')
-                .attr('transform', `translate(0, ${i * 20})`);
-            
-            g.append('circle')
-                .attr('r', 6)
-                .attr('fill', clusterColor(cluster));
-            
-            g.append('text')
-                .attr('x', 12)
-                .attr('y', 4)
-                .style('font-size', '11px')
-                .attr('fill', 'var(--text-primary)')
-                .text(cluster);
-        });
-    } else {
-        const sectors = [...new Set(networkData.nodes.filter(n => n.sector).map(n => n.sector))].sort().slice(0, 10);
-        
-        sectors.forEach((sector, i) => {
-            const g = legendG.append('g')
-                .attr('transform', `translate(0, ${i * 20})`);
-            
-            g.append('circle')
-                .attr('r', 6)
-                .attr('fill', getSectorColor(sector));
-            
-            g.append('text')
-                .attr('x', 12)
-                .attr('y', 4)
-                .style('font-size', '11px')
-                .attr('fill', 'var(--text-primary)')
-                .text(sector.length > 20 ? sector.slice(0, 17) + '...' : sector);
-        });
-    }
+
+    items.forEach((item, i) => {
+        const row = legendG.append('g').attr('transform', `translate(0, ${i * 18})`);
+        row.append('circle').attr('r', 5).attr('fill', item.color);
+        row.append('text')
+            .attr('x', 12)
+            .attr('y', 4)
+            .style('font-size', '11px')
+            .attr('fill', 'var(--text-primary)')
+            .text(item.label);
+    });
 }

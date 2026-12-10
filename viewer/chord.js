@@ -1,3 +1,20 @@
+function shortSector(name) {
+    const short = {
+        'Information Technology': 'Info Tech',
+        'Consumer Discretionary': 'Discretionary',
+        'Consumer Staples': 'Staples',
+        'Communication Services': 'Comm. Services',
+        'Health Care': 'Health Care',
+        'Real Estate': 'Real Estate',
+        'Financials': 'Financials',
+        'Industrials': 'Industrials',
+        'Materials': 'Materials',
+        'Utilities': 'Utilities',
+        'Energy': 'Energy'
+    };
+    return short[name] || name;
+}
+
 function initChord() {
     updateChord();
 }
@@ -42,7 +59,7 @@ function renderChord(sectors, matrix, acc) {
     const height = Math.min(760, Math.max(560, width * 0.72));
     svg.attr('height', height);
 
-    const outer = Math.min(width, height) / 2 - 120;
+    const outer = Math.min(width, height) / 2 - 150;
     const inner = outer - 18;
     const g = svg.append('g').attr('transform', `translate(${width / 2},${height / 2})`);
 
@@ -99,7 +116,7 @@ function renderChord(sectors, matrix, acc) {
         .attr('text-anchor', d => d.angle > Math.PI ? 'end' : 'start')
         .attr('fill', 'var(--text-primary)')
         .attr('font-size', '11px')
-        .text(d => sectors[d.index]);
+        .text(d => shortSector(sectors[d.index]));
 
     const ribbons = chords.length;
     document.getElementById('chord-info').innerHTML = `

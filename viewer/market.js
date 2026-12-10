@@ -42,8 +42,8 @@ function renderMarket(data, brushDomain) {
     svg.selectAll('*').remove();
 
     const width = svg.node().clientWidth || 1000;
-    const sentimentHeight = 360;
-    const volumeHeight = 110;
+    const sentimentHeight = 280;
+    const volumeHeight = 90;
     const margin = { top: 36, right: 24, bottom: 36, left: 56 };
     const innerW = width - margin.left - margin.right;
     const totalH = margin.top + sentimentHeight + 28 + volumeHeight + margin.bottom;
@@ -58,11 +58,11 @@ function renderMarket(data, brushDomain) {
         .domain(d3.extent(shown, d => d.date))
         .range([0, innerW]);
 
-    const yExtent = d3.extent(shown, d => d.avg_score);
-    const rollExtent = d3.extent(shown, d => d.rolling_avg);
-    const lo = Math.min(yExtent[0], rollExtent[0]);
-    const hi = Math.max(yExtent[1], rollExtent[1]);
-    const pad = Math.max(0.01, (hi - lo) * 0.12);
+    const scores = shown.map(d => d.avg_score).sort((a, b) => a - b);
+    const at = (p) => scores[Math.min(scores.length - 1, Math.max(0, Math.round(p * (scores.length - 1))))];
+    const lo = at(0.01);
+    const hi = at(0.99);
+    const pad = Math.max(0.005, (hi - lo) * 0.15);
     const y = d3.scaleLinear()
         .domain([lo - pad, hi + pad])
         .nice()
@@ -93,13 +93,18 @@ function renderMarket(data, brushDomain) {
         .y0(y(Math.max(0, y.domain()[0])))
         .y1(d => y(d.avg_score));
 
-    gS.append('path')
+    const clipId = 'market-clip';
+    svg.append('defs').append('clipPath').attr('id', clipId)
+        .append('rect').attr('width', innerW).attr('height', sentimentHeight);
+    const clipped = gS.append('g').attr('clip-path', `url(#${clipId})`);
+
+    clipped.append('path')
         .datum(shown)
         .attr('d', area)
         .attr('fill', 'var(--accent-blue)')
         .attr('opacity', 0.18);
 
-    gS.append('path')
+    clipped.append('path')
         .datum(shown)
         .attr('fill', 'none')
         .attr('stroke', 'var(--accent-blue)')
@@ -107,7 +112,7 @@ function renderMarket(data, brushDomain) {
         .attr('opacity', 0.55)
         .attr('d', d3.line().x(d => x(d.date)).y(d => y(d.avg_score)));
 
-    gS.append('path')
+    clipped.append('path')
         .datum(shown)
         .attr('fill', 'none')
         .attr('stroke', 'var(--accent-orange)')
@@ -188,7 +193,7 @@ function renderMarket(data, brushDomain) {
             <span class="metric"><strong>Reports in view:</strong> ${d3.sum(shown, d => d.report_count).toLocaleString()}</span>
         </div>
         <p class="help-text">
-            Blue is the daily average. Orange is a 7-day mean, so one noisy day does not set the scale.
+            Blue is the daily average. Orange is a 7-day mean. The axis covers the 1st to 99th percentile, so one extreme day is clipped instead of flattening the rest.
             The lower panel is report volume. Drag across the sentiment chart to zoom.
             ${brushDomain ? '<button type="button" id="market-reset">Reset zoom</button>' : ''}
             ${skipped ? ` ${skipped} days with fewer than ${marketMinReports} reports are left out.` : ''}

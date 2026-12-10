@@ -144,10 +144,10 @@ function renderHeatmap(sectors, matrix, minAvg, maxAvg) {
         .data(sectors)
         .join('text')
         .attr('class', 'sector-label')
-        .attr('text-anchor', 'end')
+        .attr('text-anchor', 'start')
         .attr('transform', (d, i) => {
-            const x = i * cellWidth + cellWidth / 2;
-            return `translate(${x}, -12) rotate(-55)`;
+            const x = i * cellWidth + 2;
+            return `translate(${x}, -10) rotate(-65)`;
         })
         .text(d => d);
 

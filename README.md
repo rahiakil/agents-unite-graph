@@ -98,31 +98,36 @@ Token order is `AGENTS_UNITE_TOKEN`, then `GITHUB_TOKEN`, then an unauthenticate
 The interactive web viewer provides multiple visualizations of the sentiment graph:
 
 ### Correlation Network
-Force-directed graph showing ticker correlations with zoom, search, and sector filtering. Node size reflects report count. Edge thickness and color show correlation strength and direction.
+Force-directed graph of the stronger pairs. Node radius is a square root of report count, capped so labels stay readable. Color follows cluster or sector.
 
 ![Correlation Network](docs/screenshots/network-view.png)
 
 ### Sector Heatmap
-Average pairwise correlation between sectors, showing which sectors move together.
+Average correlation of stored pairs between sectors. The color scale runs from -1 to +1. Hatched cells have no pair with absolute correlation of at least 0.50.
 
 ![Sector Heatmap](docs/screenshots/heatmap-view.png)
 
+### Sector Chord
+Cross-sector links whose stored pairs average at least 0.55.
+
+![Sector Chord](docs/screenshots/chord-view.png)
+
 ### Lead/Lag Explorer
-Discover which tickers lead or follow others with configurable lag periods and strength thresholds.
+Each row names the leader, the strength, the lag in sessions, and the follower.
 
 ![Lead/Lag Explorer](docs/screenshots/leadlag-view.png)
 
 ### Sentiment Time Series
-Individual ticker sentiment over time with daily resolution. Dot size reflects report volume.
+Daily score for one ticker at a time, with a 7-day mean. The series files load on demand.
 
 ![Sentiment Time Series](docs/screenshots/timeseries-view.png)
 
 ### Market Overview
-Market-wide sentiment trends with monthly aggregation and activity indicators.
+Daily market sentiment and a 7-day mean, with report volume in a panel below. The axis uses the central range so one extreme day does not flatten the chart.
 
 ![Market Overview](docs/screenshots/market-view.png)
 
-The viewer is built with D3.js, works on mobile, and supports both light and dark color schemes. The nightly workflow exports compact JSON data and deploys the site to GitHub Pages.
+The viewer is built with D3.js, works on a phone, and follows the light or dark color scheme. The first JSON payload is under 1 MB. Per-ticker history lives in `web/series/` and is fetched when a ticker is chosen. The nightly workflow writes those files and the Pages workflow publishes the site.
 
 ## Nightly workflow
 

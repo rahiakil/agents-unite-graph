@@ -53,9 +53,10 @@ function renderLeadLag(data, minStrength) {
     svg.attr('height', height);
 
     const labelW = 72;
-    const lagW = 64;
+    const valueW = 56;
+    const lagW = 40;
     const barX = margin.left + labelW;
-    const barW = Math.max(120, width - margin.left - margin.right - labelW - lagW - 90);
+    const barW = Math.max(80, width - margin.left - margin.right - labelW - valueW - lagW - 88);
     const maxAbs = d3.max(data, d => Math.abs(d.strength)) || 1;
     const x = d3.scaleLinear().domain([0, maxAbs]).range([0, barW]);
 
@@ -74,13 +75,13 @@ function renderLeadLag(data, minStrength) {
         .attr('font-size', '11px')
         .text('Strength (absolute correlation)');
     g.append('text')
-        .attr('x', barX + barW + 8)
+        .attr('x', barX + barW + valueW)
         .attr('y', 18)
         .attr('fill', 'var(--text-secondary)')
         .attr('font-size', '11px')
         .text('Lag');
     g.append('text')
-        .attr('x', barX + barW + lagW)
+        .attr('x', barX + barW + valueW + lagW)
         .attr('y', 18)
         .attr('fill', 'var(--text-secondary)')
         .attr('font-size', '11px')
@@ -110,21 +111,21 @@ function renderLeadLag(data, minStrength) {
         .attr('opacity', 0.85);
 
     rows.append('text')
-        .attr('x', d => barX + x(Math.abs(d.strength)) + 6)
+        .attr('x', barX + barW + 8)
         .attr('y', 16)
         .attr('fill', 'var(--text-secondary)')
         .attr('font-size', '11px')
         .text(d => (d.strength >= 0 ? '+' : '') + d.strength.toFixed(2));
 
     rows.append('text')
-        .attr('x', barX + barW + 8)
+        .attr('x', barX + barW + valueW)
         .attr('y', 16)
         .attr('fill', 'var(--text-primary)')
         .attr('font-size', '12px')
         .text(d => `${d.lag}d`);
 
     rows.append('text')
-        .attr('x', barX + barW + lagW)
+        .attr('x', barX + barW + valueW + lagW)
         .attr('y', 16)
         .attr('fill', 'var(--text-primary)')
         .attr('font-size', '12px')
