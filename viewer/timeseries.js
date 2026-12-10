@@ -1,191 +1,171 @@
-function initTimeSeries(data) {
+let tsFull = [];
+let tsTicker = '';
+
+function initTimeSeries() {
     const tickerSelect = document.getElementById('ticker-select');
-    
-    const tickers = Object.keys(appData.sentimentSeries).sort();
-    tickers.forEach(ticker => {
+    const names = seriesNames();
+    names.forEach(ticker => {
         const option = document.createElement('option');
         option.value = ticker;
         option.textContent = ticker;
         tickerSelect.appendChild(option);
     });
-    
-    tickerSelect.addEventListener('change', updateTimeSeries);
-    
-    if (tickers.length > 0) {
-        tickerSelect.value = tickers[0];
+    tickerSelect.addEventListener('change', () => updateTimeSeries());
+    if (names.length) {
+        tickerSelect.value = names[0];
         updateTimeSeries();
     }
 }
 
-function updateTimeSeries() {
+function seriesNames() {
+    if (appData.seriesIndex && appData.seriesIndex.length) {
+        return appData.seriesIndex.map(d => d.symbol);
+    }
+    return Object.keys(appData.sentimentSeries || {}).sort();
+}
+
+async function updateTimeSeries() {
     const ticker = document.getElementById('ticker-select').value;
-    
-    if (!ticker || !appData.sentimentSeries[ticker]) {
-        const svg = d3.select('#timeseries-svg');
+    const svg = d3.select('#timeseries-svg');
+    if (!ticker) {
         svg.selectAll('*').remove();
-        svg.attr('height', 200)
-            .append('text')
-            .attr('x', '50%')
-            .attr('y', '50%')
-            .attr('text-anchor', 'middle')
-            .attr('fill', 'var(--text-secondary)')
-            .text('Select a ticker to view its sentiment time series');
         return;
     }
-    
-    const data = appData.sentimentSeries[ticker].map(d => ({
+
+    let points = appData.sentimentSeries[ticker];
+    if (!points) {
+        try {
+            const res = await fetch(`data/series/${encodeURIComponent(ticker)}.json`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            points = await res.json();
+            appData.sentimentSeries[ticker] = points;
+        } catch (err) {
+            document.getElementById('timeseries-info').innerHTML = `
+                <h3>${ticker}</h3>
+                <p class="help-text">Could not load the series for this ticker.</p>
+            `;
+            return;
+        }
+    }
+
+    tsTicker = ticker;
+    tsFull = points.map(d => ({
         date: new Date(d.date),
         avg_score: d.avg_score,
         count: d.count
-    }));
-    
-    renderTimeSeries(ticker, data);
+    })).sort((a, b) => a.date - b.date);
+
+    tsFull.forEach((d, i) => {
+        const start = Math.max(0, i - 6);
+        let sum = 0;
+        for (let k = start; k <= i; k++) sum += tsFull[k].avg_score;
+        d.rolling = sum / (i - start + 1);
+    });
+
+    renderTimeSeries(null);
 }
 
-function renderTimeSeries(ticker, data) {
+function renderTimeSeries(domain) {
     const svg = d3.select('#timeseries-svg');
     svg.selectAll('*').remove();
-    
+    const data = domain
+        ? tsFull.filter(d => d.date >= domain[0] && d.date <= domain[1])
+        : tsFull;
+    if (data.length < 2) return;
+
     const width = svg.node().clientWidth || 1000;
-    const height = 500;
+    const height = 460;
     svg.attr('height', height);
-    
-    const margin = { top: 50, right: 100, bottom: 70, left: 70 };
+    const margin = { top: 40, right: 24, bottom: 56, left: 56 };
     const chartWidth = width - margin.left - margin.right;
     const chartHeight = height - margin.top - margin.bottom;
-    
-    const g = svg.append('g')
-        .attr('transform', `translate(${margin.left},${margin.top})`);
-    
-    const xScale = d3.scaleTime()
-        .domain(d3.extent(data, d => d.date))
-        .range([0, chartWidth]);
-    
-    const yScale = d3.scaleLinear()
-        .domain([
-            Math.min(-1, d3.min(data, d => d.avg_score)),
-            Math.max(1, d3.max(data, d => d.avg_score))
-        ])
-        .range([chartHeight, 0]);
-    
-    const yScaleCount = d3.scaleLinear()
-        .domain([0, d3.max(data, d => d.count)])
-        .range([chartHeight, 0]);
-    
-    g.append('g')
-        .attr('class', 'grid')
-        .attr('transform', `translate(0, ${chartHeight})`)
-        .call(d3.axisBottom(xScale).tickSize(-chartHeight).tickFormat(''));
-    
-    g.append('g')
-        .attr('class', 'grid')
-        .call(d3.axisLeft(yScale).tickSize(-chartWidth).tickFormat(''));
-    
-    g.append('line')
-        .attr('x1', 0)
-        .attr('x2', chartWidth)
-        .attr('y1', yScale(0))
-        .attr('y2', yScale(0))
-        .attr('stroke', 'var(--border)')
-        .attr('stroke-width', 2)
-        .attr('stroke-dasharray', '4');
-    
-    const area = d3.area()
-        .x(d => xScale(d.date))
-        .y0(yScale(0))
-        .y1(d => yScale(d.avg_score));
-    
+    const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+    const xScale = d3.scaleTime().domain(d3.extent(data, d => d.date)).range([0, chartWidth]);
+    const lo = Math.min(d3.min(data, d => d.avg_score), d3.min(data, d => d.rolling));
+    const hi = Math.max(d3.max(data, d => d.avg_score), d3.max(data, d => d.rolling));
+    const pad = Math.max(0.02, (hi - lo) * 0.12);
+    const yScale = d3.scaleLinear().domain([lo - pad, hi + pad]).nice().range([chartHeight, 0]);
+
+    g.append('g').attr('class', 'grid')
+        .call(d3.axisLeft(yScale).ticks(5).tickSize(-chartWidth).tickFormat(''));
+
+    if (yScale.domain()[0] < 0 && yScale.domain()[1] > 0) {
+        g.append('line')
+            .attr('x1', 0).attr('x2', chartWidth)
+            .attr('y1', yScale(0)).attr('y2', yScale(0))
+            .attr('stroke', 'var(--border)').attr('stroke-dasharray', '4');
+    }
+
     g.append('path')
         .datum(data)
-        .attr('class', 'area')
-        .attr('d', area);
-    
-    const line = d3.line()
-        .x(d => xScale(d.date))
-        .y(d => yScale(d.avg_score));
-    
+        .attr('fill', 'var(--accent-blue)')
+        .attr('opacity', 0.2)
+        .attr('d', d3.area().x(d => xScale(d.date)).y0(yScale(0)).y1(d => yScale(d.avg_score)));
+
     g.append('path')
         .datum(data)
-        .attr('class', 'line')
-        .attr('d', line);
-    
-    g.selectAll('.dot')
-        .data(data)
+        .attr('fill', 'none')
+        .attr('stroke', 'var(--accent-blue)')
+        .attr('stroke-width', 1)
+        .attr('opacity', 0.5)
+        .attr('d', d3.line().x(d => xScale(d.date)).y(d => yScale(d.avg_score)));
+
+    g.append('path')
+        .datum(data)
+        .attr('fill', 'none')
+        .attr('stroke', 'var(--accent-orange)')
+        .attr('stroke-width', 2.2)
+        .attr('d', d3.line().x(d => xScale(d.date)).y(d => yScale(d.rolling)));
+
+    g.selectAll('circle')
+        .data(data.filter(d => d.count >= 2))
         .join('circle')
-        .attr('class', 'dot')
         .attr('cx', d => xScale(d.date))
         .attr('cy', d => yScale(d.avg_score))
-        .attr('r', d => Math.sqrt(d.count) + 2)
+        .attr('r', 2.5)
         .attr('fill', 'var(--accent-blue)')
-        .attr('opacity', 0.6)
-        .on('mouseover', function(event, d) {
-            d3.select(this).attr('opacity', 1).attr('r', Math.sqrt(d.count) + 4);
-            const info = document.getElementById('timeseries-info');
-            info.innerHTML = `
-                <h3>${ticker} on ${d.date.toLocaleDateString()}</h3>
-                <p><span class="metric"><strong>Avg Sentiment:</strong> ${d.avg_score.toFixed(3)}</span>
-                   <span class="metric"><strong>Reports:</strong> ${d.count}</span></p>
-            `;
-        })
-        .on('mouseout', function(event, d) {
-            d3.select(this).attr('opacity', 0.6).attr('r', Math.sqrt(d.count) + 2);
-        });
-    
-    const xAxis = d3.axisBottom(xScale).ticks(10);
-    g.append('g')
-        .attr('class', 'axis')
-        .attr('transform', `translate(0, ${chartHeight})`)
-        .call(xAxis)
-        .selectAll('text')
-        .attr('fill', 'var(--text-secondary)')
-        .attr('transform', 'rotate(-45)')
-        .style('text-anchor', 'end');
-    
-    const yAxis = d3.axisLeft(yScale);
-    g.append('g')
-        .attr('class', 'axis')
-        .call(yAxis)
-        .selectAll('text')
-        .attr('fill', 'var(--text-secondary)');
-    
+        .append('title')
+        .text(d => `${d.date.toISOString().slice(0, 10)}: ${d.avg_score.toFixed(3)} (${d.count} reports)`);
+
+    g.append('g').attr('class', 'axis').call(d3.axisLeft(yScale).ticks(5));
+    g.append('g').attr('class', 'axis')
+        .attr('transform', `translate(0,${chartHeight})`)
+        .call(d3.axisBottom(xScale).ticks(8));
+
     g.append('text')
-        .attr('x', chartWidth / 2)
-        .attr('y', chartHeight + 60)
-        .attr('text-anchor', 'middle')
-        .attr('fill', 'var(--text-secondary)')
-        .attr('font-size', '12px')
-        .text('Date');
-    
-    g.append('text')
-        .attr('transform', 'rotate(-90)')
-        .attr('x', -chartHeight / 2)
-        .attr('y', -50)
-        .attr('text-anchor', 'middle')
-        .attr('fill', 'var(--text-secondary)')
-        .attr('font-size', '12px')
-        .text('Average Sentiment Score');
-    
-    g.append('text')
-        .attr('x', chartWidth / 2)
-        .attr('y', -20)
+        .attr('x', chartWidth / 2).attr('y', -16)
         .attr('text-anchor', 'middle')
         .attr('fill', 'var(--text-primary)')
-        .attr('font-size', '14px')
-        .attr('font-weight', 'bold')
-        .text(`${ticker} Sentiment Over Time`);
-    
-    const tickerInfo = appData.tickers.find(t => t.symbol === ticker);
-    const avgSentiment = d3.mean(data, d => d.avg_score);
-    const totalReports = d3.sum(data, d => d.count);
-    
+        .attr('font-weight', '600')
+        .text(`${tsTicker} daily sentiment`);
+
+    if (!domain) {
+        const brush = d3.brushX()
+            .extent([[0, 0], [chartWidth, chartHeight]])
+            .on('end', (event) => {
+                if (!event.selection) return;
+                const next = event.selection.map(xScale.invert);
+                if (tsFull.filter(d => d.date >= next[0] && d.date <= next[1]).length >= 5) {
+                    renderTimeSeries(next);
+                }
+            });
+        g.append('g').attr('class', 'brush').call(brush);
+    }
+
+    const info = appData.tickers.find(t => t.symbol === tsTicker);
     document.getElementById('timeseries-info').innerHTML = `
-        <h3>${ticker} ${tickerInfo && tickerInfo.name ? '(' + tickerInfo.name + ')' : ''}</h3>
-        <p><span class="metric"><strong>Sector:</strong> ${tickerInfo ? tickerInfo.sector : 'N/A'}</span>
-           <span class="metric"><strong>Total Reports:</strong> ${totalReports}</span>
-           <span class="metric"><strong>Avg Sentiment:</strong> ${avgSentiment.toFixed(3)}</span>
-           <span class="metric"><strong>Days:</strong> ${data.length}</span></p>
-        <p style="font-size: 0.75rem; margin-top: 0.5rem;">
-            Dot size reflects the number of reports on that day. Hover over points for details.
+        <h3>${tsTicker}${info && info.name ? ' (' + info.name + ')' : ''}</h3>
+        <div class="stats-row">
+            <span class="metric"><strong>Sector:</strong> ${info && info.sector ? info.sector : 'n/a'}</span>
+            <span class="metric"><strong>Days:</strong> ${data.length}</span>
+            <span class="metric"><strong>Mean:</strong> ${d3.mean(data, d => d.avg_score).toFixed(3)}</span>
+        </div>
+        <p class="help-text">
+            Blue is the daily average score. Orange is a 7-day mean. Dots mark days with at least two reports.
+            Drag to zoom. ${domain ? '<button type="button" id="ts-reset">Reset zoom</button>' : ''}
         </p>
     `;
+    const reset = document.getElementById('ts-reset');
+    if (reset) reset.addEventListener('click', () => renderTimeSeries(null));
 }
