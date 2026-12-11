@@ -1,0 +1,55 @@
+{
+  "cost_bps": 10.0,
+  "holdout_start": "2026-06-10",
+  "holdout_end": "2026-12-10",
+  "sample_start": "2021-06-17",
+  "rules": "Consistent edge requires every one of the following on the untouched holdout, after 10 bps per side: Sharpe above 0.5; Bonferroni-adjusted p-value against the random-signal null below 0.05; positive in at least 60 percent of holdout quarters; if the holdout has fewer than 4 quarters, also positive in at least 60 percent of holdout months; max drawdown better than -40 percent; and a position on at least 30 holdout days. Weak or unstable means holdout Sharpe is positive and above the median random strategy, but at least one of those rules fails. No edge means holdout Sharpe is not positive, or it does not beat the median random strategy, or the strategy is invested on fewer than 30 days.",
+  "explanation": [
+    "A signal uses reports and prices known at that session's close. The position is bought at the next open and sold at the following open. The figures below charge 10 bps per side, including the entry and the final liquidation.",
+    "The holdout is 2026-06-10 through 2026-12-10. Every parameter was chosen on earlier sessions only. The holdout was not used to design the rules or to pick a winner.",
+    "Of 14 strategies, 0 meet the consistent-edge rule, 0 are weak or unstable, and 14 show no edge.",
+    "The highest holdout Sharpe after costs is Sector rotation at -0.09. Buy and hold SPY over the same holdout days has Sharpe -0.08.",
+    "No strategy made consistently successful trades on the untouched holdout. A stretch that is positive but fails the Sharpe bar, the random-signal test, or the quarter test is not a consistent edge.",
+    "Among the baselines, Always bullish has the highest holdout Sharpe at 0.86 (t-stat 0.61).",
+    "No sentiment strategy beat Always bullish on this holdout.",
+    "Walk-forward Sharpe is positive for 1 of 14 strategies: Bullish decile, long only at 0.01.",
+    "Attention after a quiet spell and Contributor track record had positions on fewer than 30 holdout days, so that sample cannot support an edge.",
+    "rahiakil-grokbot wrote 99.97% of the reports used here. Strategies that need many independent contributors have little to work with.",
+    "99.5% of ticker-days with a report contain exactly one report.",
+    "The placebo cloud has median holdout Sharpe -6.71 and its best seed is -2.33. A rank of 1 means the strategy lost less than those placebos. It is not, by itself, a positive edge.",
+    "The highest deflated Sharpe probability in the swarm is 0.020. Values near zero mean the Sharpe is not distinguishable from a trial-adjusted null."
+  ],
+  "caveats": [
+    "The universe is whatever the ledger listed and whatever Yahoo prices were already stored in the graph. A name that died before that download can be absent, and a missing later price is carried forward in the equal-weight baseline instead of being marked to zero. Both choices are survivorship bias.",
+    "The published correlation and lead edges are one window that ends on the report date. Using them for earlier years would look ahead. This run rebuilds peers and leaders from trailing close-to-close returns, refreshed every 21 sessions, and keeps at most 500 names with enough history (cap 500).",
+    "Sector labels cover 529 of 1513 symbols. Sector rotation trades only the labeled names.",
+    "Sentiment in this ledger is a post-close recap. The same session's return is not a tradable result of that recap.",
+    "Costs are a flat fee per unit of weight change, not a model of spread or impact. The cost sweep replays the frozen weights. It does not choose a new parameter.",
+    "The random null is 300 seeds. Each seed keeps the sentiment paths and assigns every path to a different ticker, then trades the long/short score decile after the same 10 bps cost. The reassignment is fixed for the sample, so the null has the same day-to-day persistence as the ledger. Bonferroni multiplies each strategy's null p-value by 14. Deflated Sharpe uses 25 parameter settings, which is every grid point that was estimated.",
+    "The price calendar starts on 2021-06-17, and the first report is on 2022-01-03. Strategies stay in cash until a score exists. The holdout is after both dates."
+  ],
+  "elapsed_seconds": 24.34914,
+  "n_strategies": 14,
+  "n_random": 300,
+  "verdicts": {
+    "consistent_edge": 0,
+    "weak_or_unstable": 0,
+    "no_edge": 14
+  },
+  "facts": {
+    "sessions": 1378,
+    "symbols": 1513,
+    "start": "2021-06-17",
+    "end": "2026-12-10",
+    "first_report": "2022-01-03",
+    "report_rows": 627890,
+    "ticker_days": 624755,
+    "single_share": 0.995081,
+    "sector_names": 529,
+    "graph_names": 500,
+    "n_contributors": 11,
+    "top_contributor": "rahiakil-grokbot",
+    "top_share": 0.999718
+  },
+  "timing": "Entry is the next session open after the signal close. Exit is the following session open. Opens are split-adjusted with that session's close-to-adjusted-close ratio. If the open is missing, the adjusted close is used."
+}

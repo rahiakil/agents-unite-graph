@@ -44,6 +44,9 @@ jobs:
               mkdir -p docs/data/series
               cp reports/nightly/web/series/*.json docs/data/series/
             fi
+            if [ -d reports/nightly/web/data ]; then
+              cp reports/nightly/web/data/backtest*.json docs/data/
+            fi
           else
             echo "Warning: No web export data found, creating empty placeholder"
             echo '[]' > docs/data/tickers.json

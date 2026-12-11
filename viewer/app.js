@@ -131,9 +131,26 @@ function setupNavigation() {
                 updateTimeSeries();
             } else if (targetView === 'market') {
                 updateMarket();
+            } else if (targetView === 'backtest') {
+                updateBacktest();
+            } else if (targetView === 'landscape') {
+                if (typeof updateLandscape === 'function') updateLandscape();
+                else show3dFallback('landscape-fallback', 'The 3D landscape did not load. The D3 charts on the Backtest tab are unchanged.');
+            } else if (targetView === 'graph3d') {
+                if (typeof updateGraph3d === 'function') updateGraph3d();
+                else show3dFallback('graph3d-fallback', 'The 3D market graph did not load. The D3 network tab is unchanged.');
             }
         });
     });
+}
+
+function show3dFallback(id, message) {
+    const node = document.getElementById(id);
+    if (!node) return;
+    node.hidden = false;
+    node.textContent = message;
+    const canvas = node.parentElement && node.parentElement.querySelector('canvas');
+    if (canvas) canvas.hidden = true;
 }
 
 function getSectorColor(sector) {

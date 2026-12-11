@@ -24,6 +24,9 @@
         <button class="nav-btn" data-view="leadlag">Lead/Lag Explorer</button>
         <button class="nav-btn" data-view="timeseries">Sentiment Time Series</button>
         <button class="nav-btn" data-view="market">Market Overview</button>
+        <button class="nav-btn" data-view="backtest">Backtest</button>
+        <button class="nav-btn" data-view="landscape">Strategy landscape</button>
+        <button class="nav-btn" data-view="graph3d">Market graph 3D</button>
     </nav>
 
     <div id="stats-strip"></div>
@@ -115,23 +118,135 @@
             <svg id="market-svg"></svg>
             <div id="market-info" class="info-panel"></div>
         </div>
+
+        <div id="backtest-view" class="view">
+            <div id="backtest-status" class="info-panel">Open this tab to load the backtest.</div>
+            <div id="backtest-body" hidden>
+                <section class="bt-card" id="backtest-explain-card">
+                    <h2>What the ledger did</h2>
+                    <div id="backtest-explain"></div>
+                </section>
+                <section class="bt-card" id="backtest-equity-card">
+                    <div class="bt-head">
+                        <h2>Equity curves</h2>
+                        <div class="bt-toggle">
+                            <button type="button" id="bt-oos" class="bt-btn active">Out of sample</button>
+                            <button type="button" id="bt-is" class="bt-btn">In sample</button>
+                        </div>
+                    </div>
+                    <p class="bt-note" id="backtest-equity-note"></p>
+                    <svg id="backtest-equity"></svg>
+                    <div id="backtest-equity-legend" class="bt-legend"></div>
+                </section>
+                <section class="bt-card" id="backtest-scatter-card">
+                    <h2>Holdout Sharpe against max drawdown</h2>
+                    <p class="bt-note">Grey points are random long/short books on the same holdout days. The dotted line is the pre-declared Sharpe bar of 0.5.</p>
+                    <svg id="backtest-scatter"></svg>
+                    <div id="backtest-scatter-legend" class="bt-legend"></div>
+                </section>
+                <section class="bt-card" id="backtest-quarter-card">
+                    <h2>Out-of-sample return by quarter</h2>
+                    <p class="bt-note" id="backtest-quarter-note"></p>
+                    <div class="bt-scroll">
+                        <svg id="backtest-quarters"></svg>
+                    </div>
+                </section>
+                <section class="bt-card" id="backtest-cost-card">
+                    <h2>Holdout Sharpe at different costs</h2>
+                    <p class="bt-note">Each line replays the same weights. The cost does not get to pick a new parameter.</p>
+                    <svg id="backtest-costs"></svg>
+                    <div id="backtest-cost-legend" class="bt-legend"></div>
+                </section>
+                <section class="bt-card" id="backtest-caveat-card">
+                    <h2>Caveats</h2>
+                    <ul id="backtest-caveats"></ul>
+                </section>
+            </div>
+        </div>
+
+        <div id="landscape-view" class="view">
+            <div class="bt-card">
+                <div class="bt-head">
+                    <h2>Strategy landscape</h2>
+                    <div class="bt-toggle" id="landscape-presets">
+                        <button type="button" class="bt-btn active" data-preset="iso">Isometric</button>
+                        <button type="button" class="bt-btn" data-preset="front">Front</button>
+                        <button type="button" class="bt-btn" data-preset="top">Top</button>
+                    </div>
+                </div>
+                <p class="bt-note">Each bar is one strategy in one quarter. Height is the out-of-sample return for that quarter. Walk-forward quarters use the parameter chosen on earlier data. The holdout quarters use the parameter frozen before June 2026. Drag to orbit. Hover a bar for the exact return.</p>
+                <div id="landscape-stage" class="stage3d">
+                    <p id="landscape-fallback" class="webgl-fallback" hidden></p>
+                    <canvas id="landscape-canvas"></canvas>
+                    <div id="landscape-tip" class="tip3d" hidden></div>
+                    <div class="stage-caption">Left to right: strategy. Depth: quarter, oldest at the back. Height: out-of-sample return.</div>
+                </div>
+                <div class="ramp"><span>Negative return</span><i></i><span>Positive return</span></div>
+                <div id="landscape-legend" class="axis-legend"></div>
+            </div>
+        </div>
+
+        <div id="graph3d-view" class="view">
+            <div class="bt-card">
+                <div class="bt-head">
+                    <h2>Market graph in 3D</h2>
+                    <div class="bt-toggle" id="graph3d-presets">
+                        <button type="button" class="bt-btn active" data-preset="iso">Isometric</button>
+                        <button type="button" class="bt-btn" data-preset="front">Front</button>
+                        <button type="button" class="bt-btn" data-preset="top">Top</button>
+                    </div>
+                </div>
+                <div class="controls">
+                    <label class="graph3d-slider">Correlation
+                        <input type="range" id="graph3d-threshold" min="0.80" max="0.96" step="0.01" value="0.90">
+                        <span id="graph3d-threshold-label">0.90</span>
+                    </label>
+                    <input type="search" id="graph3d-search" class="graph3d-search" placeholder="Ticker" aria-label="Find a ticker">
+                    <label class="graph3d-slider">Date
+                        <input type="range" id="graph3d-date" min="0" max="0" value="0">
+                        <span id="graph3d-date-label"></span>
+                    </label>
+                </div>
+                <p class="bt-note">Nodes are tickers sized by report count and colored by cluster. Lines are stored CORRELATED_WITH edges at or above the threshold. Arrows are the strongest stored LEADS edges, pointing from leader to follower. Both edge sets are one 60-session window ending on the report date. Search or click a node to fly the camera there. The date control tints tickers that have a daily series by that day's sentiment. Other tickers keep their cluster color.</p>
+                <div id="graph3d-stage" class="stage3d">
+                    <p id="graph3d-fallback" class="webgl-fallback" hidden></p>
+                    <canvas id="graph3d-canvas"></canvas>
+                    <div id="graph3d-tip" class="tip3d" hidden></div>
+                    <div class="stage-caption">Size: report count. Color: cluster, or that day's sentiment when a series is loaded. Lines: correlation. Arrows: leader to follower.</div>
+                </div>
+                <p id="graph3d-status" class="bt-note"></p>
+                <div id="graph3d-legend" class="axis-legend"></div>
+            </div>
+        </div>
     </main>
 
     <footer>
         <p>
             Data from <a href="https://github.com/rahiakil/agents-unite" target="_blank">Agents Unite</a> ledger.
             Graph built with <a href="https://github.com/rahiakil/agents-unite-graph" target="_blank">agents-unite-graph</a>.
-            Visualization by D3.js.
+            Charts by D3.js. 3D views by Three.js r170.
         </p>
         <p id="metadata"></p>
     </footer>
 
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+            "d3-force-3d": "https://cdn.jsdelivr.net/npm/d3-force-3d@3.0.5/+esm"
+        }
+    }
+    </script>
+    <script type="module" src="landscape3d.js"></script>
+    <script type="module" src="graph3d.js"></script>
     <script src="network.js"></script>
     <script src="heatmap.js"></script>
     <script src="chord.js"></script>
     <script src="leadlag.js"></script>
     <script src="timeseries.js"></script>
     <script src="market.js"></script>
+    <script src="backtest.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

@@ -37,6 +37,10 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Read data/ from a local checkout instead of fetching main and open batch/ refs.",
     )
+    back = sub.add_parser("backtest", help="Backtest sentiment strategies on an existing graph database.")
+    back.add_argument("--db", type=Path, required=True)
+    back.add_argument("--out", type=Path, required=True)
+    back.add_argument("--random-seeds", type=int, default=300)
     args = parser.parse_args(argv)
     _configure_logging()
     if args.command == "run":
@@ -48,5 +52,10 @@ def main(argv: list[str] | None = None) -> int:
                 ledger_path=args.ledger_path,
             )
         )
+    if args.command == "backtest":
+        from augraph.backtest.run import run_backtest
+
+        run_backtest(args.db, args.out, random_seeds=args.random_seeds)
+        return 0
     parser.error(f"Unknown command {args.command}")
     return 2

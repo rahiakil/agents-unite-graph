@@ -127,11 +127,34 @@ Daily market sentiment and a 7-day mean, with report volume in a panel below. Th
 
 ![Market Overview](docs/screenshots/market-view.png)
 
+### Backtest
+Fourteen sentiment rules, tested walk-forward, with a final holdout from 2026-06-10 that was not used to choose parameters. A signal may use reports and prices through that session's close. The trade buys the next open and sells the following open. Costs are 10 bps per side.
+
+On that holdout, after costs, none of the fourteen strategies met the pre-declared consistent-edge rule. The best holdout Sharpe was sector rotation at -0.09. Buy and hold SPY was -0.08. An always-bullish baseline, which ignores the score and holds every name that has a report, had Sharpe 0.86 with a t-stat of 0.61. The full table, the verdict rule, and the caveats are in `reports/backtest/RESULTS.md`.
+
+![Backtest equity](docs/screenshots/backtest-equity.png)
+
+![Holdout Sharpe against max drawdown](docs/screenshots/backtest-scatter.png)
+
+The Backtest tab loads its JSON when opened, so the first page stays small. The nightly run writes `web/data/backtest_*.json`.
+
+### Strategy landscape
+The same quarterly returns as a 3D bar field. Left to right is the strategy, depth is the quarter, and height is the out-of-sample return. Color follows the sign of that return. Hover a bar for the exact value. Front, top, and isometric cameras are presets.
+
+![Strategy landscape](docs/screenshots/3d-landscape.png)
+
+### Market graph in 3D
+A force-directed view of the stored correlation edges, drawn with Three.js. Node size is report count and color is cluster. Lines are CORRELATED_WITH pairs at or above the threshold. Arrows are the strongest LEADS edges. Search or click a ticker to fly the camera there. The date slider tints tickers that have a daily series.
+
+![Market graph in 3D](docs/screenshots/3d-graph.png)
+
+The D3 charts stay in their own tabs. The 3D tabs load Three.js r170 and OrbitControls from a pinned jsDelivr module, plus d3-force-3d 3.0.5 for the layout. Nodes and bars are instanced meshes. The pixel ratio is capped at 2. If WebGL is missing, the tab shows a short message and leaves the D3 charts in place.
+
 The viewer is built with D3.js, works on a phone, and follows the light or dark color scheme. The first JSON payload is under 1 MB. Per-ticker history lives in `web/series/` and is fetched when a ticker is chosen. The nightly workflow writes those files and the Pages workflow publishes the site.
 
 ## Nightly workflow
 
-`.github/workflows/nightly-graph.yml` runs at 07:00 UTC Tuesday through Saturday, and on manual dispatch. It rebuilds the graph, exports web viewer data, uploads `reports/nightly` as the `agents-unite-graph-report` artifact, and commits `report.md`, `ingest_log.json`, `charts/`, and `web/` when a report was produced. The database file stays out of git. The job stops after 60 minutes, so a stuck rebuild does not run until the Actions six hour limit.
+`.github/workflows/nightly-graph.yml` runs at 07:00 UTC Tuesday through Saturday, and on manual dispatch. It rebuilds the graph, exports web viewer data, runs the sentiment backtest, uploads `reports/nightly` as the `agents-unite-graph-report` artifact, and commits `report.md`, `ingest_log.json`, `charts/`, `web/`, and `backtest/` when a report was produced. The database file stays out of git. The job stops after 60 minutes, so a stuck rebuild does not run until the Actions six hour limit. On the full ledger already stored in a local graph, the backtest stage took about 24 seconds.
 
 After the nightly build completes, `.github/workflows/deploy-pages.yml` automatically deploys the updated web viewer to GitHub Pages.
 
