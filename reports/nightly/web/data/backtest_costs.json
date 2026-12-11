@@ -1,0 +1,197 @@
+{
+  "bps": [
+    0.0,
+    5.0,
+    10.0,
+    25.0
+  ],
+  "rows": [
+    {
+      "id": "bullish_decile_long",
+      "name": "Bullish decile, long only",
+      "verdict": "No edge",
+      "sharpe": [
+        0.224967,
+        -0.723487,
+        -1.672687,
+        -4.519307
+      ]
+    },
+    {
+      "id": "bullish_decile_ls",
+      "name": "Bullish decile, long/short",
+      "verdict": "No edge",
+      "sharpe": [
+        -0.163438,
+        -2.464884,
+        -4.768198,
+        -11.611574
+      ]
+    },
+    {
+      "id": "contrarian_ls",
+      "name": "Contrarian extremes",
+      "verdict": "No edge",
+      "sharpe": [
+        0.163438,
+        -2.128381,
+        -4.40301,
+        -11.053509
+      ]
+    },
+    {
+      "id": "sentiment_momentum",
+      "name": "Sentiment momentum",
+      "verdict": "No edge",
+      "sharpe": [
+        -0.319469,
+        -1.272983,
+        -2.225374,
+        -5.070198
+      ]
+    },
+    {
+      "id": "sentiment_zscore",
+      "name": "Sentiment z-score",
+      "verdict": "No edge",
+      "sharpe": [
+        0.112092,
+        -1.551334,
+        -3.223712,
+        -8.26383
+      ]
+    },
+    {
+      "id": "consensus",
+      "name": "Consensus and confidence",
+      "verdict": "No edge",
+      "sharpe": [
+        -0.200388,
+        -2.501049,
+        -4.803449,
+        -11.643672
+      ]
+    },
+    {
+      "id": "attention_spike",
+      "name": "Attention after a quiet spell",
+      "verdict": "No edge",
+      "sharpe": [
+        0.810729,
+        -0.025959,
+        -0.872575,
+        -2.595137
+      ]
+    },
+    {
+      "id": "sector_rotation",
+      "name": "Sector rotation",
+      "verdict": "No edge",
+      "sharpe": [
+        0.850138,
+        0.380618,
+        -0.08884,
+        -1.48051
+      ]
+    },
+    {
+      "id": "lead_lag",
+      "name": "Lead and lag",
+      "verdict": "No edge",
+      "sharpe": [
+        -0.347605,
+        -2.645146,
+        -4.882552,
+        -11.141744
+      ]
+    },
+    {
+      "id": "cluster_reversion",
+      "name": "Cluster mean reversion",
+      "verdict": "No edge",
+      "sharpe": [
+        1.93898,
+        0.60114,
+        -0.737165,
+        -4.742804
+      ]
+    },
+    {
+      "id": "market_timing_spy",
+      "name": "Market timing on SPY",
+      "verdict": "No edge",
+      "sharpe": [
+        0.444499,
+        0.16142,
+        -0.121613,
+        -0.964293
+      ]
+    },
+    {
+      "id": "ml_logit",
+      "name": "Logistic ensemble",
+      "verdict": "No edge",
+      "sharpe": [
+        1.215954,
+        -0.434094,
+        -2.086449,
+        -7.027742
+      ]
+    },
+    {
+      "id": "contributor_follow",
+      "name": "Contributor track record",
+      "verdict": "No edge",
+      "sharpe": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "lexicon_agree",
+      "name": "Lexicon agreement",
+      "verdict": "No edge",
+      "sharpe": [
+        -0.517481,
+        -1.729549,
+        -2.945844,
+        -6.61188
+      ]
+    },
+    {
+      "id": "spy_buy_hold",
+      "name": "Buy and hold SPY",
+      "verdict": "baseline",
+      "sharpe": [
+        -0.062577,
+        -0.069389,
+        -0.076198,
+        -0.096609
+      ]
+    },
+    {
+      "id": "always_bullish",
+      "name": "Always bullish",
+      "verdict": "baseline",
+      "sharpe": [
+        0.897967,
+        0.879582,
+        0.861102,
+        0.805144
+      ]
+    },
+    {
+      "id": "equal_weight",
+      "name": "Equal-weight buy and hold",
+      "verdict": "baseline",
+      "sharpe": [
+        -0.706966,
+        -0.713121,
+        -0.719262,
+        -0.737598
+      ]
+    }
+  ]
+}

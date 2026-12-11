@@ -152,7 +152,13 @@ def run(settings: Settings) -> int:
     web_dir = out / "web"
     export_web_data(db_path, web_dir)
     _finished("web export", started)
-    
+
+    started = _timed("backtest")
+    from augraph.backtest.run import run_backtest
+
+    run_backtest(db_path, out)
+    _finished("backtest", started)
+
     log.info("wrote %s", report_path)
     print(f"Wrote {report_path}")
     print(f"Graph database: {db_path}")

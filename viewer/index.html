@@ -24,6 +24,7 @@
         <button class="nav-btn" data-view="leadlag">Lead/Lag Explorer</button>
         <button class="nav-btn" data-view="timeseries">Sentiment Time Series</button>
         <button class="nav-btn" data-view="market">Market Overview</button>
+        <button class="nav-btn" data-view="backtest">Backtest</button>
     </nav>
 
     <div id="stats-strip"></div>
@@ -115,6 +116,51 @@
             <svg id="market-svg"></svg>
             <div id="market-info" class="info-panel"></div>
         </div>
+
+        <div id="backtest-view" class="view">
+            <div id="backtest-status" class="info-panel">Open this tab to load the backtest.</div>
+            <div id="backtest-body" hidden>
+                <section class="bt-card" id="backtest-explain-card">
+                    <h2>What the ledger did</h2>
+                    <div id="backtest-explain"></div>
+                </section>
+                <section class="bt-card" id="backtest-equity-card">
+                    <div class="bt-head">
+                        <h2>Equity curves</h2>
+                        <div class="bt-toggle">
+                            <button type="button" id="bt-oos" class="bt-btn active">Out of sample</button>
+                            <button type="button" id="bt-is" class="bt-btn">In sample</button>
+                        </div>
+                    </div>
+                    <p class="bt-note" id="backtest-equity-note"></p>
+                    <svg id="backtest-equity"></svg>
+                    <div id="backtest-equity-legend" class="bt-legend"></div>
+                </section>
+                <section class="bt-card" id="backtest-scatter-card">
+                    <h2>Holdout Sharpe against max drawdown</h2>
+                    <p class="bt-note">Grey points are random long/short books on the same holdout days. The dotted line is the pre-declared Sharpe bar of 0.5.</p>
+                    <svg id="backtest-scatter"></svg>
+                    <div id="backtest-scatter-legend" class="bt-legend"></div>
+                </section>
+                <section class="bt-card" id="backtest-quarter-card">
+                    <h2>Out-of-sample return by quarter</h2>
+                    <p class="bt-note" id="backtest-quarter-note"></p>
+                    <div class="bt-scroll">
+                        <svg id="backtest-quarters"></svg>
+                    </div>
+                </section>
+                <section class="bt-card" id="backtest-cost-card">
+                    <h2>Holdout Sharpe at different costs</h2>
+                    <p class="bt-note">Each line replays the same weights. The cost does not get to pick a new parameter.</p>
+                    <svg id="backtest-costs"></svg>
+                    <div id="backtest-cost-legend" class="bt-legend"></div>
+                </section>
+                <section class="bt-card" id="backtest-caveat-card">
+                    <h2>Caveats</h2>
+                    <ul id="backtest-caveats"></ul>
+                </section>
+            </div>
+        </div>
     </main>
 
     <footer>
@@ -132,6 +178,7 @@
     <script src="leadlag.js"></script>
     <script src="timeseries.js"></script>
     <script src="market.js"></script>
+    <script src="backtest.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

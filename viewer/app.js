@@ -131,6 +131,8 @@ function setupNavigation() {
                 updateTimeSeries();
             } else if (targetView === 'market') {
                 updateMarket();
+            } else if (targetView === 'backtest') {
+                updateBacktest();
             }
         });
     });

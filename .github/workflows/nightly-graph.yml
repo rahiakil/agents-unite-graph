@@ -72,6 +72,9 @@ jobs:
           if [ -d reports/nightly/web ]; then
             git add -- reports/nightly/web
           fi
+          if [ -d reports/nightly/backtest ]; then
+            git add -- reports/nightly/backtest
+          fi
           if git diff --staged --quiet; then
             echo "Report unchanged."
           else
