@@ -138,6 +138,18 @@ On that holdout, after costs, none of the fourteen strategies met the pre-declar
 
 The Backtest tab loads its JSON when opened, so the first page stays small. The nightly run writes `web/data/backtest_*.json`.
 
+### Strategy landscape
+The same quarterly returns as a 3D bar field. Left to right is the strategy, depth is the quarter, and height is the out-of-sample return. Color follows the sign of that return. Hover a bar for the exact value. Front, top, and isometric cameras are presets.
+
+![Strategy landscape](docs/screenshots/3d-landscape.png)
+
+### Market graph in 3D
+A force-directed view of the stored correlation edges, drawn with Three.js. Node size is report count and color is cluster. Lines are CORRELATED_WITH pairs at or above the threshold. Arrows are the strongest LEADS edges. Search or click a ticker to fly the camera there. The date slider tints tickers that have a daily series.
+
+![Market graph in 3D](docs/screenshots/3d-graph.png)
+
+The D3 charts stay in their own tabs. The 3D tabs load Three.js r170 and OrbitControls from a pinned jsDelivr module, plus d3-force-3d 3.0.5 for the layout. Nodes and bars are instanced meshes. The pixel ratio is capped at 2. If WebGL is missing, the tab shows a short message and leaves the D3 charts in place.
+
 The viewer is built with D3.js, works on a phone, and follows the light or dark color scheme. The first JSON payload is under 1 MB. Per-ticker history lives in `web/series/` and is fetched when a ticker is chosen. The nightly workflow writes those files and the Pages workflow publishes the site.
 
 ## Nightly workflow
