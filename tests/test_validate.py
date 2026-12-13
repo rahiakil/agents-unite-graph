@@ -51,14 +51,17 @@ def test_duplicate_primary_key():
 
 def test_invalid_utf8_cleaned():
     """Invalid UTF-8 and lone surrogates should be removed."""
-    frame = pd.DataFrame({
-        "id": ["a", "b", "c"],
-        "text": [
+    frame = pd.DataFrame({"id": ["a", "b", "c"]})
+    # Object dtype: pandas 3 stores plain strings as Arrow strings when
+    # pyarrow is installed, and Arrow rejects a lone surrogate at construction.
+    frame["text"] = pd.Series(
+        [
             "normal text",
             "text with \ud800 lone surrogate",
             "text with \x00 null byte",
         ],
-    })
+        dtype=object,
+    )
     result = sanitize_frame(frame, "test", primary_key="id")
     assert len(result) == 3
     assert result.loc[0, "text"] == "normal text"
@@ -102,7 +105,9 @@ def test_comprehensive_bad_data():
         "ticker": ["AAPL", "TSLA", "MSFT", "GOOG", "FB", "AMZN", "NFLX"],
         "sentiment_score": [0.5, np.nan, np.inf, -np.inf, 0.3, 0.7, 0.9],
         "reported_close": [150.0, 200.0, np.nan, 180.0, 170.0, 3200.0, 450.0],
-        "rationale": [
+    })
+    frame["rationale"] = pd.Series(
+        [
             "good",
             "text with \ud800 surrogate",
             "normal",
@@ -111,7 +116,8 @@ def test_comprehensive_bad_data():
             "another",
             "last",
         ],
-    })
+        dtype=object,
+    )
     result = sanitize_frame(frame, "Report", primary_key="report_id")
     
     # Should drop r4 (null pk) and second r6 (duplicate)

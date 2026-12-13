@@ -39,6 +39,8 @@ class Settings:
     out: Path = Path("reports/latest")
     cache: Path = Path(".cache")
     ledger_path: Path | None = None
+    include_external: bool = False
+    external_parquet: tuple[Path, ...] = ()
 
 
 def allow_skip() -> bool:
@@ -125,6 +127,8 @@ def run(settings: Settings) -> int:
     conn = lb.Connection(database)
     apply_schema(conn)
     load_reports(conn, bundle.reports, classifications, issues)
+    if settings.include_external:
+        _load_external(conn, settings, issues)
     bundle.tally = tally_reports(bundle.reports)
     held = len(bundle.reports)
     bundle.reports.clear()
@@ -163,6 +167,29 @@ def run(settings: Settings) -> int:
     print(f"Wrote {report_path}")
     print(f"Graph database: {db_path}")
     return 0
+
+
+def _load_external(conn, settings: Settings, issues: list[Issue]) -> None:
+    """Optional external rows. Off unless --include-external is passed.
+
+    The nightly workflow does not pass that flag. Loaded rows keep
+    use_in_analysis false and source_class external:<name>@<version>.
+    """
+    from augraph.external.load import load_into
+
+    paths = [Path(item) for item in settings.external_parquet]
+    missing = [str(path) for path in paths if not path.exists()]
+    if not paths or missing:
+        issues.append(Issue(
+            "external_source",
+            "include-external",
+            "External parquet was requested and was not found. No external rows were loaded.",
+            ", ".join(missing) or "(no paths)",
+        ))
+        log.warning("include-external set but parquet is missing: %s", missing or "(no paths)")
+        return
+    summary = load_into(conn, paths, grain="auto")
+    log.info("included external rows %s", summary)
 
 
 def _write_log(out, bundle, summary, market_meta, issues: list[Issue], ladybug_version: str, n_bars: int) -> None:

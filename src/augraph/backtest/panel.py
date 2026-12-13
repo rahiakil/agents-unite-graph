@@ -260,19 +260,28 @@ def _as_frames(table: pd.DataFrame, value: str) -> pd.DataFrame:
     return frame
 
 
-def load_panel(db_path) -> Panel:
-    """Read sentiment and prices from an existing Ladybug graph. Does not rebuild it."""
+def load_panel(db_path, *, external: bool = False) -> Panel:
+    """Read sentiment and prices from an existing Ladybug graph. Does not rebuild it.
+
+    The default read is the live ledger: ``use_in_analysis`` is true.
+    ``external=True`` reads only rows whose ``source_class`` starts with
+    ``external:``. Those rows stay out of the live result.
+    """
     import ladybug as lb
 
     from augraph.resources import buffer_pool_bytes
 
-    log.info("opening %s", db_path)
+    log.info("opening %s external=%s", db_path, external)
     database = lb.Database(str(db_path), buffer_pool_size=buffer_pool_bytes())
     conn = lb.Connection(database)
+    if external:
+        where = "hs.source_class STARTS WITH 'external:' AND hs.score IS NOT NULL"
+    else:
+        where = "hs.use_in_analysis = true AND hs.score IS NOT NULL"
     sentiment = conn.execute(
-        """
+        f"""
         MATCH (c:Contributor)-[hs:HAS_SENTIMENT]->(t:Ticker)
-        WHERE hs.use_in_analysis = true AND hs.score IS NOT NULL
+        WHERE {where}
         RETURN t.symbol AS symbol,
                hs.day AS day,
                c.username AS username,
@@ -330,6 +339,7 @@ def load_panel(db_path) -> Panel:
         "n_contributors": int(user_counts.size),
         "top_contributor": None if user_counts.empty else str(user_counts.index[0]),
         "top_contributor_reports": int(user_counts.iloc[0]) if not user_counts.empty else 0,
+        "data_class": "external" if external else "ledger",
     }
     log.info(
         "panel %s sessions, %s symbols, graph universe %s, %s to %s",

@@ -52,13 +52,22 @@ function renderMarket(data, brushDomain) {
     const shown = brushDomain
         ? data.filter(d => d.date >= brushDomain[0] && d.date <= brushDomain[1])
         : data;
-    if (shown.length < 2) return;
+    const extraRaw = window.externalHistory ? window.externalHistory.market() : [];
+    const extra = extraRaw.map(d => ({
+        date: new Date(d.date),
+        avg_score: d.avg_score,
+        ticker_count: d.ticker_count,
+        report_count: d.report_count
+    })).filter(d => !brushDomain || (d.date >= brushDomain[0] && d.date <= brushDomain[1]))
+        .sort((a, b) => a.date - b.date);
+    if (shown.length < 2 && extra.length < 2) return;
 
+    const xSource = shown.length ? shown.concat(extra) : extra;
     const x = d3.scaleTime()
-        .domain(d3.extent(shown, d => d.date))
+        .domain(d3.extent(xSource, d => d.date))
         .range([0, innerW]);
 
-    const scores = shown.map(d => d.avg_score).sort((a, b) => a - b);
+    const scores = shown.map(d => d.avg_score).concat(extra.map(d => d.avg_score)).sort((a, b) => a - b);
     const at = (p) => scores[Math.min(scores.length - 1, Math.max(0, Math.round(p * (scores.length - 1))))];
     const lo = at(0.01);
     const hi = at(0.99);
@@ -69,7 +78,7 @@ function renderMarket(data, brushDomain) {
         .range([sentimentHeight, 0]);
 
     const yVol = d3.scaleLinear()
-        .domain([0, d3.max(shown, d => d.report_count)])
+        .domain([0, shown.length ? d3.max(shown, d => d.report_count) : 1])
         .nice()
         .range([volumeHeight, 0]);
 
@@ -118,6 +127,16 @@ function renderMarket(data, brushDomain) {
         .attr('stroke', 'var(--accent-orange)')
         .attr('stroke-width', 2.4)
         .attr('d', d3.line().x(d => x(d.date)).y(d => y(d.rolling_avg)));
+
+    if (extra.length >= 2) {
+        clipped.append('path')
+            .datum(extra)
+            .attr('fill', 'none')
+            .attr('stroke', 'var(--accent-green)')
+            .attr('stroke-width', 2)
+            .attr('stroke-dasharray', '5 3')
+            .attr('d', d3.line().x(d => x(d.date)).y(d => y(d.avg_score)));
+    }
 
     const barW = Math.max(1, innerW / shown.length * 0.8);
     gV.selectAll('rect')
@@ -170,6 +189,11 @@ function renderMarket(data, brushDomain) {
     legend.append('line').attr('x1', 0).attr('x2', 18).attr('y1', 16).attr('y2', 16)
         .attr('stroke', 'var(--accent-orange)').attr('stroke-width', 2.4);
     legend.append('text').attr('x', 22).attr('y', 20).attr('fill', 'var(--text-secondary)').attr('font-size', '11px').text('7-day mean');
+    if (extra.length >= 2) {
+        legend.append('line').attr('x1', 0).attr('x2', 18).attr('y1', 32).attr('y2', 32)
+            .attr('stroke', 'var(--accent-green)').attr('stroke-width', 2).attr('stroke-dasharray', '5 3');
+        legend.append('text').attr('x', 22).attr('y', 36).attr('fill', 'var(--text-secondary)').attr('font-size', '11px').text('External');
+    }
 
     if (!brushDomain) {
         const brush = d3.brushX()
@@ -184,16 +208,16 @@ function renderMarket(data, brushDomain) {
     }
 
     const skipped = appData.dailyMarket.length - marketFull.length;
-    const avg = d3.mean(shown, d => d.avg_score);
+    const avg = shown.length ? d3.mean(shown, d => d.avg_score) : null;
     document.getElementById('market-info').innerHTML = `
         <h3>Market overview</h3>
         <div class="stats-row">
             <span class="metric"><strong>Days shown:</strong> ${shown.length}</span>
-            <span class="metric"><strong>Avg sentiment:</strong> ${avg.toFixed(3)}</span>
+            <span class="metric"><strong>Avg sentiment:</strong> ${avg == null ? 'n/a' : avg.toFixed(3)}</span>
             <span class="metric"><strong>Reports in view:</strong> ${d3.sum(shown, d => d.report_count).toLocaleString()}</span>
         </div>
         <p class="help-text">
-            Blue is the daily average. Orange is a 7-day mean. The axis covers the 1st to 99th percentile, so one extreme day is clipped instead of flattening the rest.
+            Blue is the daily average. Orange is a 7-day mean. ${extra.length ? 'The green dashed line is external history (monthly mean). It is not an Agents Unite ledger claim.' : ''} The axis covers the 1st to 99th percentile, so one extreme day is clipped instead of flattening the rest.
             The lower panel is report volume. Drag across the sentiment chart to zoom.
             ${brushDomain ? '<button type="button" id="market-reset">Reset zoom</button>' : ''}
             ${skipped ? ` ${skipped} days with fewer than ${marketMinReports} reports are left out.` : ''}

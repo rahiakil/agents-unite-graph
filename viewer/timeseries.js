@@ -71,7 +71,14 @@ function renderTimeSeries(domain) {
     const data = domain
         ? tsFull.filter(d => d.date >= domain[0] && d.date <= domain[1])
         : tsFull;
-    if (data.length < 2) return;
+    const extraRaw = window.externalHistory ? window.externalHistory.series(tsTicker) : [];
+    const extra = extraRaw.map(d => ({
+        date: new Date(d.date),
+        avg_score: d.avg_score,
+        count: d.count
+    })).filter(d => !domain || (d.date >= domain[0] && d.date <= domain[1]))
+        .sort((a, b) => a.date - b.date);
+    if (data.length < 2 && extra.length < 2) return;
 
     const width = svg.node().clientWidth || 1000;
     const height = 460;
@@ -81,9 +88,18 @@ function renderTimeSeries(domain) {
     const chartHeight = height - margin.top - margin.bottom;
     const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
 
-    const xScale = d3.scaleTime().domain(d3.extent(data, d => d.date)).range([0, chartWidth]);
-    const lo = Math.min(d3.min(data, d => d.avg_score), d3.min(data, d => d.rolling));
-    const hi = Math.max(d3.max(data, d => d.avg_score), d3.max(data, d => d.rolling));
+    const xSource = data.length ? data.concat(extra) : extra;
+    const xScale = d3.scaleTime().domain(d3.extent(xSource, d => d.date)).range([0, chartWidth]);
+    let lo = data.length
+        ? Math.min(d3.min(data, d => d.avg_score), d3.min(data, d => d.rolling))
+        : d3.min(extra, d => d.avg_score);
+    let hi = data.length
+        ? Math.max(d3.max(data, d => d.avg_score), d3.max(data, d => d.rolling))
+        : d3.max(extra, d => d.avg_score);
+    if (extra.length) {
+        lo = Math.min(lo, d3.min(extra, d => d.avg_score));
+        hi = Math.max(hi, d3.max(extra, d => d.avg_score));
+    }
     const pad = Math.max(0.02, (hi - lo) * 0.12);
     const yScale = d3.scaleLinear().domain([lo - pad, hi + pad]).nice().range([chartHeight, 0]);
 
@@ -97,6 +113,7 @@ function renderTimeSeries(domain) {
             .attr('stroke', 'var(--border)').attr('stroke-dasharray', '4');
     }
 
+    if (data.length >= 2) {
     g.append('path')
         .datum(data)
         .attr('fill', 'var(--accent-blue)')
@@ -117,6 +134,17 @@ function renderTimeSeries(domain) {
         .attr('stroke', 'var(--accent-orange)')
         .attr('stroke-width', 2.2)
         .attr('d', d3.line().x(d => xScale(d.date)).y(d => yScale(d.rolling)));
+    }
+
+    if (extra.length >= 2) {
+        g.append('path')
+            .datum(extra)
+            .attr('fill', 'none')
+            .attr('stroke', 'var(--accent-green)')
+            .attr('stroke-width', 2)
+            .attr('stroke-dasharray', '5 3')
+            .attr('d', d3.line().x(d => xScale(d.date)).y(d => yScale(d.avg_score)));
+    }
 
     g.selectAll('circle')
         .data(data.filter(d => d.count >= 2))
@@ -159,10 +187,11 @@ function renderTimeSeries(domain) {
         <div class="stats-row">
             <span class="metric"><strong>Sector:</strong> ${info && info.sector ? info.sector : 'n/a'}</span>
             <span class="metric"><strong>Days:</strong> ${data.length}</span>
-            <span class="metric"><strong>Mean:</strong> ${d3.mean(data, d => d.avg_score).toFixed(3)}</span>
+            <span class="metric"><strong>Mean:</strong> ${data.length ? d3.mean(data, d => d.avg_score).toFixed(3) : 'n/a'}</span>
         </div>
         <p class="help-text">
             Blue is the daily average score. Orange is a 7-day mean. Dots mark days with at least two reports.
+            ${extra.length ? 'The green dashed line is external history (monthly mean). It is not an Agents Unite ledger claim.' : ''}
             Drag to zoom. ${domain ? '<button type="button" id="ts-reset">Reset zoom</button>' : ''}
         </p>
     `;
