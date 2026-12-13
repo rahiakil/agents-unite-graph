@@ -68,6 +68,7 @@ def _prepare(reports: list[ReportDoc], classifications: dict[str, Classification
         "reported_change_pct", "reported_volume", "harness", "method", "collected_at",
         "source_ref", "source_kind", "provisional", "synthetic", "synthetic_reason",
         "pr_number", "pr_url", "cohort", "use_in_analysis",
+        "source_class", "license", "retrieval_date", "row_hash", "provenance_url",
     )}
     about_from: list[str] = []
     about_to: list[str] = []
@@ -79,6 +80,7 @@ def _prepare(reports: list[ReportDoc], classifications: dict[str, Classification
     sent: dict[str, list] = {name: [] for name in (
         "user", "ticker", "report_id", "day", "score", "lexicon_score", "score_source",
         "provisional", "synthetic", "use_in_analysis", "source_kind", "source_ref", "cohort",
+        "source_class", "license", "retrieval_date", "row_hash", "provenance_url",
     )}
 
     sources_first: dict[str, dict] = {}
@@ -127,6 +129,11 @@ def _prepare(reports: list[ReportDoc], classifications: dict[str, Classification
         report_cols["pr_url"].append(report.pr_url)
         report_cols["cohort"].append(report.cohort)
         report_cols["use_in_analysis"].append(report.use_in_analysis)
+        report_cols["source_class"].append("ledger")
+        report_cols["license"].append(None)
+        report_cols["retrieval_date"].append(None)
+        report_cols["row_hash"].append(report.content_hash)
+        report_cols["provenance_url"].append(None)
         about_from.append(report.report_id)
         about_to.append(report.ticker)
         onday_from.append(report.report_id)
@@ -148,6 +155,11 @@ def _prepare(reports: list[ReportDoc], classifications: dict[str, Classification
             sent["source_kind"].append(report.source_kind)
             sent["source_ref"].append(report.source_ref)
             sent["cohort"].append(report.cohort)
+            sent["source_class"].append("ledger")
+            sent["license"].append(None)
+            sent["retrieval_date"].append(None)
+            sent["row_hash"].append(report.content_hash)
+            sent["provenance_url"].append(None)
 
         for source in report.sources:
             sid = _source_id(source.url)
@@ -248,6 +260,11 @@ def _prepare(reports: list[ReportDoc], classifications: dict[str, Classification
             "source_kind": sent["source_kind"],
             "source_ref": sent["source_ref"],
             "cohort": sent["cohort"],
+            "source_class": sent["source_class"],
+            "license": sent["license"],
+            "retrieval_date": sent["retrieval_date"],
+            "row_hash": sent["row_hash"],
+            "provenance_url": sent["provenance_url"],
         }),
         "sources": _frame({
             "source_id": [row["source_id"] for row in sources_first.values()],

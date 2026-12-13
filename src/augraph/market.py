@@ -159,9 +159,18 @@ def _at(values: list, index: int) -> float | None:
     return number
 
 
-def fetch_prices(symbols: list[str], start: date, end: date, workers: int = 6) -> tuple[list[Bar], list[Issue], dict]:
+def fetch_prices(
+    symbols: list[str],
+    start: date,
+    end: date,
+    workers: int = 6,
+    allow_stooq: bool = True,
+) -> tuple[list[Bar], list[Issue], dict]:
     issues: list[Issue] = []
-    stooq_error = probe_stooq()
+    if allow_stooq:
+        stooq_error = probe_stooq()
+    else:
+        stooq_error = "skipped"
     meta = {
         "start": start.isoformat(),
         "end": end.isoformat(),
@@ -169,7 +178,7 @@ def fetch_prices(symbols: list[str], start: date, end: date, workers: int = 6) -
         "yahoo_failed": [],
         "stooq": "usable" if stooq_error is None else stooq_error,
     }
-    if stooq_error:
+    if allow_stooq and stooq_error:
         issues.append(Issue("market_source", "stooq", stooq_error, STOOQ_CSV.format(symbol="spy.us")))
     bars: list[Bar] = []
     unique = sorted(set(symbols))

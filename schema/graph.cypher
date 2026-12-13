@@ -67,6 +67,11 @@ CREATE NODE TABLE Report(
     pr_url STRING,
     cohort STRING,
     use_in_analysis BOOL,
+    source_class STRING,
+    license STRING,
+    retrieval_date STRING,
+    row_hash STRING,
+    provenance_url STRING,
     session_return DOUBLE,
     fwd_1d DOUBLE,
     fwd_5d DOUBLE,
@@ -108,7 +113,12 @@ CREATE REL TABLE HAS_SENTIMENT(
     use_in_analysis BOOL,
     source_kind STRING,
     source_ref STRING,
-    cohort STRING
+    cohort STRING,
+    source_class STRING,
+    license STRING,
+    retrieval_date STRING,
+    row_hash STRING,
+    provenance_url STRING
 );
 CREATE REL TABLE MENTIONED_IN(
     FROM Ticker TO Source,

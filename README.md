@@ -69,6 +69,8 @@ Defined in `schema/graph.cypher`.
 
 Theme rules are in `src/augraph/themes.py` and are copied into each report. A theme edge exists only when a source title matches a rule.
 
+`Report` and `HAS_SENTIMENT` also carry `source_class`. Ledger rows are `ledger`. External history is `external:<name>@<version>`, with `use_in_analysis` false, plus license, retrieval date, row hash, and provenance URL. The nightly rebuild does not load those rows. `python -m augraph run --include-external` is off unless that flag is passed. Counts, licenses, and the release manifest are in `reports/external/README.md`.
+
 ## Run locally
 
 ```bash

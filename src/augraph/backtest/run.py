@@ -353,7 +353,7 @@ def _record(result: dict, stats: dict, wf_stats: dict, verdict: str, reason: str
     }
 
 
-def _markdown(rows, baselines, facts, holdout_label, explanation, caveats, elapsed) -> str:
+def _markdown(rows, baselines, facts, holdout_label, explanation, caveats, elapsed, heading: str | None = None, preamble: str = "") -> str:
     def line(row, with_verdict=True):
         hold = row["holdout"]
         cells = [
@@ -399,9 +399,11 @@ def _markdown(rows, baselines, facts, holdout_label, explanation, caveats, elaps
     explanation_text = "\n\n".join(explanation)
     caveat_text = "\n".join(f"- {item}" for item in caveats)
     rules = RULES_TEXT
-    return f"""# Sentiment swarm backtest
-
-{explanation_text}
+    title = heading or "Sentiment swarm backtest"
+    lead = f"# {title}\n\n"
+    if preamble:
+        lead += preamble.strip() + "\n\n"
+    return lead + f"""{explanation_text}
 
 Holdout window: {holdout_label}. Sample: {facts['start']} to {facts['end']}, {facts['sessions']} sessions, {facts['symbols']} symbols, {facts['report_rows']} reports. Runtime {elapsed:.1f} seconds.
 
@@ -581,7 +583,16 @@ def run_backtest(db_path: Path, out: Path, random_seeds: int = RANDOM_SEEDS, str
     return run_on_panel(panel, out, random_seeds=random_seeds, strategies=strategies, started=started)
 
 
-def run_on_panel(panel: Panel, out: Path, random_seeds: int = RANDOM_SEEDS, strategies=None, started: float | None = None) -> dict:
+def run_on_panel(
+    panel: Panel,
+    out: Path,
+    random_seeds: int = RANDOM_SEEDS,
+    strategies=None,
+    started: float | None = None,
+    heading: str | None = None,
+    preamble: str = "",
+    extra_caveats: list[str] | None = None,
+) -> dict:
     if started is None:
         started = time.perf_counter()
     fwd = panel.label
@@ -719,9 +730,19 @@ def run_on_panel(panel: Panel, out: Path, random_seeds: int = RANDOM_SEEDS, stra
     facts = _facts(panel)
     holdout_label = f"{holdout.date()} through {facts['end']}"
     explanation = _explain(rows, baseline_rows, facts, holdout_label, cloud)
-    caveats = _caveats(facts, n_strategies, n_params, len(cloud))
+    caveats = list(extra_caveats or []) + _caveats(facts, n_strategies, n_params, len(cloud))
     elapsed = time.perf_counter() - started
-    markdown = _markdown(rows, baseline_rows, facts, holdout_label, explanation, caveats, elapsed)
+    markdown = _markdown(
+        rows,
+        baseline_rows,
+        facts,
+        holdout_label,
+        explanation,
+        caveats,
+        elapsed,
+        heading=heading,
+        preamble=preamble,
+    )
     bundle = {
         "rows": rows,
         "baselines": baseline_rows,

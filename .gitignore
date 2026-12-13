@@ -11,3 +11,4 @@ build/
 *.lbdb.*
 *.wal
 docs/data/
+reports/external/web/

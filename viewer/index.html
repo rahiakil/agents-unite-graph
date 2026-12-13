@@ -15,6 +15,14 @@
             Research record only. Not investment advice. This visualization shows historical sentiment
             correlations and patterns from the Agents Unite project.
         </div>
+        <div class="external-toggle">
+            <label for="show-external">
+                <input type="checkbox" id="show-external">
+                Show external history
+            </label>
+            <span class="external-caption">Off by default. FNSPID, GDELT, and SEC EDGAR. Not Agents Unite ledger claims.</span>
+        </div>
+        <p id="external-banner" class="external-banner" hidden></p>
     </header>
 
     <nav>
@@ -240,6 +248,7 @@
     </script>
     <script type="module" src="landscape3d.js"></script>
     <script type="module" src="graph3d.js"></script>
+    <script src="external.js"></script>
     <script src="network.js"></script>
     <script src="heatmap.js"></script>
     <script src="chord.js"></script>
