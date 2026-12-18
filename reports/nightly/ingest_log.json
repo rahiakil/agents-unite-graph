@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T14:02:46.021000+00:00",
+  "generated_at": "2026-12-18T13:42:06.075944+00:00",
   "ladybug": "0.22.3",
   "repo": "rahiakil/agents-unite",
   "auth_mode": "unauthenticated",
@@ -11,24 +11,24 @@
       "provisional": false,
       "pr_number": null,
       "pr_url": null,
-      "commit": "a70b31fcd056f3f97e1d646b3f7e0624584be965"
+      "commit": "e70e7e848b8043167cb0c0f7c12cac0f20b0d077"
     }
   ],
-  "reports": 632469,
+  "reports": 632468,
   "provisional_reports": 0,
   "synthetic_reports": 6,
-  "bars": 2039175,
-  "window": "60d_ending_2026-12-16",
-  "median_rho": 0.23149358036753023,
+  "bars": 2040682,
+  "window": "60d_ending_2026-12-17",
+  "median_rho": 0.23428113707081122,
   "corr_pairs": 1134771,
-  "corr_edges": 127613,
+  "corr_edges": 127779,
   "corr_min_abs": 0.5,
   "notes": [
-    "Stored 127613 of 1134771 eligible correlation pairs. Pairs with absolute rho below 0.50 are omitted, except the 15 highest and 10 lowest. The median uses every eligible pair. Clusters use the full matrix."
+    "Stored 127779 of 1134771 eligible correlation pairs. Pairs with absolute rho below 0.50 are omitted, except the 15 highest and 10 lowest. The median uses every eligible pair. Clusters use the full matrix."
   ],
   "market": {
     "start": "2021-06-17",
-    "end": "2026-12-18",
+    "end": "2026-12-19",
     "yahoo_ok": [
       "A",
       "AA",
@@ -7634,6 +7634,18 @@
       "source": "ledger"
     },
     {
+      "kind": "close_mismatch",
+      "target": "CBSH 2026-11-25",
+      "message": "Report close 51.4500 and yahoo_chart_v8 close 54.0200 differ by 4.8%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "CBSH 2026-11-27",
+      "message": "Report close 51.5800 and yahoo_chart_v8 close 54.1600 differ by 4.8%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
       "kind": "no_session_bar",
       "target": "TECH 2023-09-26",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
@@ -10148,117 +10160,9 @@
       "source": "yahoo_chart_v8"
     },
     {
-      "kind": "close_mismatch",
-      "target": "GE 2026-12-09",
-      "message": "Report close 334.7100 and yahoo_chart_v8 close 346.1200 differ by 3.3%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
       "kind": "no_session_bar",
-      "target": "XOM 2026-11-26",
+      "target": "TECH 2025-05-29",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "RTX 2026-11-25",
-      "message": "Report close 198.4800 and yahoo_chart_v8 close 196.1900 differ by 1.2%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "RTX 2026-11-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "BA 2026-11-25",
-      "message": "Report close 167.2400 and yahoo_chart_v8 close 164.5300 differ by 1.6%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "MU 2026-11-25",
-      "message": "Report close 646.9500 and yahoo_chart_v8 close 601.2500 differ by 7.6%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "MU 2026-11-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "QCOM 2026-12-03",
-      "message": "Report close 166.0100 and yahoo_chart_v8 close 169.0300 differ by 1.8%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "AMAT 2026-11-25",
-      "message": "Report close 322.0400 and yahoo_chart_v8 close 311.1800 differ by 3.5%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AMD 2026-11-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "ARM 2026-12-09",
-      "message": "Report close 153.4300 and yahoo_chart_v8 close 161.1400 differ by 4.8%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "TSM 2026-12-09",
-      "message": "Report close 337.6400 and yahoo_chart_v8 close 341.4300 differ by 1.1%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "SITM 2026-11-25",
-      "message": "Report close 386.1300 and yahoo_chart_v8 close 128.7100 differ by 200.0%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "SITM 2026-11-27",
-      "message": "Report close 413.3100 and yahoo_chart_v8 close 137.7700 differ by 200.0%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "SITM 2026-11-30",
-      "message": "Report close 440.9500 and yahoo_chart_v8 close 146.9833 differ by 200.0%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "SITM 2026-12-01",
-      "message": "Report close 463.5000 and yahoo_chart_v8 close 154.5000 differ by 200.0%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "SITM 2026-12-02",
-      "message": "Report close 452.8000 and yahoo_chart_v8 close 150.9333 differ by 200.0%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "CBSH 2026-11-25",
-      "message": "Report close 51.4500 and yahoo_chart_v8 close 54.0200 differ by 4.8%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "CBSH 2026-11-27",
-      "message": "Report close 51.5800 and yahoo_chart_v8 close 54.1600 differ by 4.8%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
@@ -10287,38 +10191,8 @@
     },
     {
       "kind": "close_mismatch",
-      "target": "META 2026-11-25",
-      "message": "Report close 628.9600 and yahoo_chart_v8 close 609.8900 differ by 3.1%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "PYPL 2026-11-25",
-      "message": "Report close 59.1400 and yahoo_chart_v8 close 57.8100 differ by 2.3%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "SHOP 2026-12-09",
-      "message": "Report close 150.8500 and yahoo_chart_v8 close 154.0800 differ by 2.1%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AAPL 2026-11-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
       "target": "XOM 2026-11-25",
       "message": "Report close 160.1800 and yahoo_chart_v8 close 158.0800 differ by 1.3%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "GLD 2026-12-16",
-      "message": "Report close 339.1300 and yahoo_chart_v8 close 335.0900 differ by 1.2%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
@@ -10329,38 +10203,74 @@
     },
     {
       "kind": "close_mismatch",
-      "target": "COIN 2026-12-09",
-      "message": "Report close 98.6700 and yahoo_chart_v8 close 107.3900 differ by 8.1%. Returns use the market bar.",
+      "target": "META 2026-11-25",
+      "message": "Report close 628.9600 and yahoo_chart_v8 close 609.8900 differ by 3.1%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "NVDA 2026-11-21",
+      "target": "MSTR 2026-11-26",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "close_mismatch",
-      "target": "PLTR 2026-11-25",
-      "message": "Report close 172.1700 and yahoo_chart_v8 close 163.5900 differ by 5.2%. Returns use the market bar.",
+      "target": "MSTR 2026-12-03",
+      "message": "Report close 64.7300 and yahoo_chart_v8 close 70.9600 differ by 8.8%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "close_mismatch",
-      "target": "PLTR 2026-12-09",
-      "message": "Report close 184.4200 and yahoo_chart_v8 close 188.4100 differ by 2.1%. Returns use the market bar.",
+      "target": "AMD 2026-11-25",
+      "message": "Report close 424.5400 and yahoo_chart_v8 close 406.0300 differ by 4.6%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TSLA 2026-11-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "close_mismatch",
-      "target": "SOFI 2026-11-25",
-      "message": "Report close 13.3700 and yahoo_chart_v8 close 13.0700 differ by 2.3%. Returns use the market bar.",
+      "target": "TSLA 2026-12-09",
+      "message": "Report close 364.7000 and yahoo_chart_v8 close 349.0200 differ by 4.5%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "GOOGL 2026-11-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "XOM 2026-11-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "close_mismatch",
-      "target": "INTC 2026-12-16",
-      "message": "Report close 51.3200 and yahoo_chart_v8 close 53.6500 differ by 4.3%. Returns use the market bar.",
+      "target": "GE 2026-12-09",
+      "message": "Report close 334.7100 and yahoo_chart_v8 close 346.1200 differ by 3.3%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "RTX 2026-11-25",
+      "message": "Report close 198.4800 and yahoo_chart_v8 close 196.1900 differ by 1.2%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "RTX 2026-11-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "BA 2026-11-25",
+      "message": "Report close 167.2400 and yahoo_chart_v8 close 164.5300 differ by 1.6%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
@@ -10376,14 +10286,20 @@
       "source": "yahoo_chart_v8"
     },
     {
-      "kind": "no_session_bar",
-      "target": "GOOGL 2026-07-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "kind": "close_mismatch",
+      "target": "PYPL 2026-11-25",
+      "message": "Report close 59.1400 and yahoo_chart_v8 close 57.8100 differ by 2.3%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
       "target": "CSCO 2026-06-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "GOOGL 2026-07-11",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
@@ -10396,6 +10312,18 @@
     {
       "kind": "no_session_bar",
       "target": "AMD 2026-07-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "HZO 2026-11-25",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "HZO 2026-11-27",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
@@ -10472,69 +10400,123 @@
       "source": "yahoo_chart_v8"
     },
     {
+      "kind": "close_mismatch",
+      "target": "SHOP 2026-12-09",
+      "message": "Report close 150.8500 and yahoo_chart_v8 close 154.0800 differ by 2.1%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
       "kind": "no_session_bar",
-      "target": "MSTR 2026-11-26",
+      "target": "AAPL 2026-11-26",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "close_mismatch",
-      "target": "MSTR 2026-12-03",
-      "message": "Report close 64.7300 and yahoo_chart_v8 close 70.9600 differ by 8.8%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "AMD 2026-12-16",
-      "message": "Report close 415.7900 and yahoo_chart_v8 close 454.4500 differ by 8.5%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "TSLA 2026-12-16",
-      "message": "Report close 367.4800 and yahoo_chart_v8 close 363.5600 differ by 1.1%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "AMD 2026-11-25",
-      "message": "Report close 424.5400 and yahoo_chart_v8 close 406.0300 differ by 4.6%. Returns use the market bar.",
+      "target": "COIN 2026-12-09",
+      "message": "Report close 98.6700 and yahoo_chart_v8 close 107.3900 differ by 8.1%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "TSLA 2026-11-26",
+      "target": "NVDA 2026-11-21",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "close_mismatch",
-      "target": "TSLA 2026-12-09",
-      "message": "Report close 364.7000 and yahoo_chart_v8 close 349.0200 differ by 4.5%. Returns use the market bar.",
+      "target": "PLTR 2026-11-25",
+      "message": "Report close 172.1700 and yahoo_chart_v8 close 163.5900 differ by 5.2%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "PLTR 2026-12-09",
+      "message": "Report close 184.4200 and yahoo_chart_v8 close 188.4100 differ by 2.1%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "GOOGL 2026-11-26",
+      "target": "AMD 2026-11-26",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "close_mismatch",
-      "target": "NVDA 2026-12-16",
-      "message": "Report close 119.2200 and yahoo_chart_v8 close 123.2800 differ by 3.3%. Returns use the market bar.",
+      "target": "SOFI 2026-11-25",
+      "message": "Report close 13.3700 and yahoo_chart_v8 close 13.0700 differ by 2.3%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "MU 2026-11-25",
+      "message": "Report close 646.9500 and yahoo_chart_v8 close 601.2500 differ by 7.6%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "HZO 2026-11-25",
+      "target": "MU 2026-11-26",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
-      "kind": "no_session_bar",
-      "target": "HZO 2026-11-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "kind": "close_mismatch",
+      "target": "NVDA 2026-12-17",
+      "message": "Report close 135.9600 and yahoo_chart_v8 close 137.7700 differ by 1.3%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "QCOM 2026-12-03",
+      "message": "Report close 166.0100 and yahoo_chart_v8 close 169.0300 differ by 1.8%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "AMAT 2026-11-25",
+      "message": "Report close 322.0400 and yahoo_chart_v8 close 311.1800 differ by 3.5%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "ARM 2026-12-09",
+      "message": "Report close 153.4300 and yahoo_chart_v8 close 161.1400 differ by 4.8%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "TSM 2026-12-09",
+      "message": "Report close 337.6400 and yahoo_chart_v8 close 341.4300 differ by 1.1%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "SITM 2026-11-25",
+      "message": "Report close 386.1300 and yahoo_chart_v8 close 128.7100 differ by 200.0%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "SITM 2026-11-27",
+      "message": "Report close 413.3100 and yahoo_chart_v8 close 137.7700 differ by 200.0%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "SITM 2026-11-30",
+      "message": "Report close 440.9500 and yahoo_chart_v8 close 146.9833 differ by 200.0%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "SITM 2026-12-01",
+      "message": "Report close 463.5000 and yahoo_chart_v8 close 154.5000 differ by 200.0%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "SITM 2026-12-02",
+      "message": "Report close 452.8000 and yahoo_chart_v8 close 150.9333 differ by 200.0%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
@@ -14914,12 +14896,6 @@
     {
       "kind": "no_session_bar",
       "target": "AES 2026-12-01",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-05-29",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
