@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T13:04:05.009535+00:00",
+  "generated_at": "2026-12-22T14:52:21.123561+00:00",
   "ladybug": "0.22.3",
   "repo": "rahiakil/agents-unite",
   "auth_mode": "unauthenticated",
@@ -11,24 +11,24 @@
       "provisional": false,
       "pr_number": null,
       "pr_url": null,
-      "commit": "cabbdfab89bcde1e1dab415548a785707dd6c647"
+      "commit": "9979a555321bf7ecdef915c185a28cbe21a318fe"
     }
   ],
-  "reports": 632466,
+  "reports": 632461,
   "provisional_reports": 0,
   "synthetic_reports": 6,
-  "bars": 2040806,
-  "window": "60d_ending_2026-12-18",
-  "median_rho": 0.2357187487932528,
-  "corr_pairs": 1133265,
-  "corr_edges": 129382,
+  "bars": 2042428,
+  "window": "60d_ending_2026-12-22",
+  "median_rho": 0.23540087960066514,
+  "corr_pairs": 1131760,
+  "corr_edges": 129419,
   "corr_min_abs": 0.5,
   "notes": [
-    "Stored 129382 of 1133265 eligible correlation pairs. Pairs with absolute rho below 0.50 are omitted, except the 15 highest and 10 lowest. The median uses every eligible pair. Clusters use the full matrix."
+    "Stored 129419 of 1131760 eligible correlation pairs. Pairs with absolute rho below 0.50 are omitted, except the 15 highest and 10 lowest. The median uses every eligible pair. Clusters use the full matrix."
   ],
   "market": {
     "start": "2021-06-17",
-    "end": "2026-12-20",
+    "end": "2026-12-23",
     "yahoo_ok": [
       "A",
       "AA",
@@ -7629,188 +7629,32 @@
     },
     {
       "kind": "username_mismatch",
-      "target": "4495 reports",
-      "message": "Filename contributor is rahiakil-grokbot and frontmatter github_username is rahiakil. The filename is kept. This pattern appears on 4495 report(s).",
+      "target": "4491 reports",
+      "message": "Filename contributor is rahiakil-grokbot and frontmatter github_username is rahiakil. The filename is kept. This pattern appears on 4491 report(s).",
       "source": "ledger"
     },
     {
-      "kind": "no_session_bar",
-      "target": "IRDM 2026-11-25",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "kind": "close_mismatch",
+      "target": "XOM 2026-11-25",
+      "message": "Report close 160.1800 and yahoo_chart_v8 close 158.0800 differ by 1.3%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
-      "kind": "no_session_bar",
-      "target": "IRDM 2026-11-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "kind": "close_mismatch",
+      "target": "QQQ 2026-12-03",
+      "message": "Report close 657.4700 and yahoo_chart_v8 close 672.1600 differ by 2.2%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
-      "kind": "no_session_bar",
-      "target": "IRDM 2026-11-30",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "IRDM 2026-12-01",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "IRDM 2026-12-02",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "IRDM 2026-12-03",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "IRDM 2026-12-04",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "IRDM 2026-12-07",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "IRDM 2026-12-08",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "IRDM 2026-12-09",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "IRDM 2026-12-10",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "IRDM 2026-12-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "OGN 2026-11-25",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "OGN 2026-11-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "OGN 2026-11-30",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "OGN 2026-12-01",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "OGN 2026-12-02",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "OGN 2026-12-03",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "OGN 2026-12-04",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "OGN 2026-12-07",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "OGN 2026-12-08",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "OGN 2026-12-09",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "VAL 2026-11-25",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "VAL 2026-11-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AAPL 2026-11-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "kind": "close_mismatch",
+      "target": "META 2026-12-21",
+      "message": "Report close 712.4600 and yahoo_chart_v8 close 722.4900 differ by 1.4%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "close_mismatch",
       "target": "META 2026-11-25",
       "message": "Report close 628.9600 and yahoo_chart_v8 close 609.8900 differ by 3.1%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "PYPL 2026-11-25",
-      "message": "Report close 59.1400 and yahoo_chart_v8 close 57.8100 differ by 2.3%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "SHOP 2026-12-09",
-      "message": "Report close 150.8500 and yahoo_chart_v8 close 154.0800 differ by 2.1%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "AMD 2026-11-25",
-      "message": "Report close 424.5400 and yahoo_chart_v8 close 406.0300 differ by 4.6%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "NVDA 2026-12-18",
-      "message": "Report close 137.7700 and yahoo_chart_v8 close 141.2200 differ by 2.4%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
@@ -7838,8 +7682,98 @@
       "source": "yahoo_chart_v8"
     },
     {
+      "kind": "close_mismatch",
+      "target": "AMD 2026-11-25",
+      "message": "Report close 424.5400 and yahoo_chart_v8 close 406.0300 differ by 4.6%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
       "kind": "no_session_bar",
       "target": "GOOGL 2026-11-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "HZO 2026-11-25",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "HZO 2026-11-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "MKTX 2026-11-25",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "MKTX 2026-11-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "MKTX 2026-11-30",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "MKTX 2026-12-01",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "MKTX 2026-12-02",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "MKTX 2026-12-03",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "MKTX 2026-12-04",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "MKTX 2026-12-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "MKTX 2026-12-08",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "MKTX 2026-12-09",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "MKTX 2026-12-10",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "MKTX 2026-12-11",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
@@ -10886,15 +10820,2019 @@
       "source": "yahoo_chart_v8"
     },
     {
-      "kind": "close_mismatch",
-      "target": "CBSH 2026-11-25",
-      "message": "Report close 51.4500 and yahoo_chart_v8 close 54.0200 differ by 4.8%. Returns use the market bar.",
+      "kind": "no_session_bar",
+      "target": "AES 2026-01-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
-      "kind": "close_mismatch",
-      "target": "CBSH 2026-11-27",
-      "message": "Report close 51.5800 and yahoo_chart_v8 close 54.1600 differ by 4.8%. Returns use the market bar.",
+      "kind": "no_session_bar",
+      "target": "AES 2026-01-14",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-01-15",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-01-16",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-01-20",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-01-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-01-22",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-01-23",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-01-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-01-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-01-28",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-01-29",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-01-30",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-02",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-03",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-04",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-05",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-06",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-09",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-10",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-12",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-17",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-18",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-19",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-20",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-23",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-24",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-25",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-02-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-02",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-03",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-04",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-05",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-06",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-09",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-10",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-12",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-16",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-17",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-18",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-19",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-20",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-23",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-24",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-25",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-30",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-03-31",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-01",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-02",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-06",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-08",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-09",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-10",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-14",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-15",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-16",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-17",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-20",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-22",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-23",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-24",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-28",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-29",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-04-30",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-01",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-04",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-05",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-06",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-08",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-12",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-14",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-15",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-18",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-19",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-20",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-22",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-28",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-05-29",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-01",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-02",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-03",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-04",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-05",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-08",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-09",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-10",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-12",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-15",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-16",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-17",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-18",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-22",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-23",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-24",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-25",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-29",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-06-30",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-01",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-02",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-06",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-08",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-09",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-10",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-14",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-15",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-16",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-17",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-20",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-22",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-23",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-24",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-28",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-29",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-30",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-07-31",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-03",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-04",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-05",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-06",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-10",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-12",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-14",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-17",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-18",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-19",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-20",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-24",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-25",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-28",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-08-31",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-01",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-02",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-03",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-04",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-08",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-09",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-10",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-14",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-15",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-16",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-17",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-18",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-22",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-23",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-24",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-25",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-28",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-29",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-09-30",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-01",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-02",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-05",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-06",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-08",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-09",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-12",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-14",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-15",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-16",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-19",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-20",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-22",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-23",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-28",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-29",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-10-30",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-02",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-03",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-04",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-05",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-06",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-09",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-10",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-12",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-16",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-17",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-18",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-19",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-20",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-23",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-24",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-25",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-11-30",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "AES 2026-12-01",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "IRDM 2026-11-25",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "IRDM 2026-11-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "IRDM 2026-11-30",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "IRDM 2026-12-01",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "IRDM 2026-12-02",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "IRDM 2026-12-03",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "IRDM 2026-12-04",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "IRDM 2026-12-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "IRDM 2026-12-08",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "IRDM 2026-12-09",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "IRDM 2026-12-10",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "IRDM 2026-12-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-06",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-08",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-10",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-14",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-15",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-16",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-17",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-22",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-23",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-24",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-28",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-29",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-30",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-01-31",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-03",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-04",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-05",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-06",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-10",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-12",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-14",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-18",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-19",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-20",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-24",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-25",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-02-28",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-03",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-04",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-05",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-06",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-10",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-12",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-14",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-17",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-18",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-19",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-20",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-24",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-25",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-28",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-03-31",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-01",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-02",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-03",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-04",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-08",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-09",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-10",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-11",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-14",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-15",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-16",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-17",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-22",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-23",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-24",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-25",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-28",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-29",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-04-30",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-01",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-02",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-05",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-06",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-07",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-08",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-09",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-12",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-13",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-14",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-15",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-16",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-19",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-20",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-22",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-23",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-27",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-28",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-29",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-05-30",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "TECH 2025-06-02",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
@@ -13161,14 +15099,44 @@
     },
     {
       "kind": "close_mismatch",
-      "target": "BA 2026-11-25",
-      "message": "Report close 167.2400 and yahoo_chart_v8 close 164.5300 differ by 1.6%. Returns use the market bar.",
+      "target": "JPM 2026-11-25",
+      "message": "Report close 322.9600 and yahoo_chart_v8 close 316.7400 differ by 2.0%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "LLY 2026-11-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "no_session_bar",
+      "target": "ABBV 2026-11-21",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "BAC 2026-12-03",
+      "message": "Report close 46.6500 and yahoo_chart_v8 close 47.4900 differ by 1.8%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "GE 2026-12-09",
+      "message": "Report close 334.7100 and yahoo_chart_v8 close 346.1200 differ by 3.3%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
       "target": "XOM 2026-11-26",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "BA 2026-11-25",
+      "message": "Report close 167.2400 and yahoo_chart_v8 close 164.5300 differ by 1.6%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
@@ -13184,15 +15152,21 @@
       "source": "yahoo_chart_v8"
     },
     {
-      "kind": "close_mismatch",
-      "target": "GE 2026-12-09",
-      "message": "Report close 334.7100 and yahoo_chart_v8 close 346.1200 differ by 3.3%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
       "kind": "no_session_bar",
       "target": "DIS 2026-11-26",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "INTC 2026-12-21",
+      "message": "Report close 58.1200 and yahoo_chart_v8 close 59.2000 differ by 1.8%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "NKE 2026-12-21",
+      "message": "Report close 31.7500 and yahoo_chart_v8 close 32.3900 differ by 2.0%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
@@ -13202,1346 +15176,32 @@
       "source": "yahoo_chart_v8"
     },
     {
-      "kind": "no_session_bar",
-      "target": "AES 2026-01-13",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-01-14",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-01-15",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-01-16",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-01-20",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-01-21",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-01-22",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-01-23",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-01-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-01-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-01-28",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-01-29",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-01-30",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-02",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-03",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-04",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-05",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-06",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-09",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-10",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-12",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-13",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-17",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-18",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-19",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-20",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-23",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-24",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-25",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-02-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-02",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-03",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-04",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-05",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-06",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-09",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-10",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-12",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-13",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-16",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-17",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-18",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-19",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-20",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-23",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-24",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-25",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-30",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-03-31",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-01",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-02",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-06",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-07",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-08",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-09",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-10",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-13",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-14",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-15",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-16",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-17",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-20",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-21",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-22",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-23",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-24",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-28",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-29",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-04-30",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-01",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-04",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-05",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-06",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-07",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-08",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-12",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-13",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-14",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-15",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-18",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-19",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-20",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-21",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-22",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-28",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-05-29",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-01",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-02",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-03",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-04",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-05",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-08",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-09",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-10",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-12",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-15",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-16",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-17",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-18",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-22",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-23",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-24",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-25",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-29",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-06-30",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-01",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-02",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-06",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-07",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-08",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-09",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-10",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-13",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-14",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-15",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-16",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-17",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-20",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-21",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-22",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-23",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-24",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-28",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-29",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-30",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-07-31",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-03",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-04",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-05",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-06",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-07",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-10",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-12",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-13",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-14",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-17",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-18",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-19",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-20",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-21",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-24",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-25",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-28",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-08-31",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-01",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-02",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-03",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-04",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-08",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-09",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-10",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-14",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-15",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-16",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-17",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-18",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-21",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-22",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-23",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-24",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-25",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-28",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-29",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-09-30",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-01",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-02",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-05",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-06",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-07",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-08",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-09",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-12",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-13",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-14",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-15",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-16",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-19",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-20",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-21",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-22",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-23",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-28",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-29",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-10-30",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-02",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-03",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-04",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-05",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-06",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-09",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-10",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-12",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-13",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-16",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-17",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-18",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-19",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-20",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-23",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-24",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "AES 2026-11-25",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "kind": "close_mismatch",
+      "target": "PYPL 2026-11-25",
+      "message": "Report close 59.1400 and yahoo_chart_v8 close 57.8100 differ by 2.3%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "AES 2026-11-27",
+      "target": "GOOGL 2026-07-11",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "AES 2026-11-30",
+      "target": "CSCO 2026-06-07",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "AES 2026-12-01",
+      "target": "AMD 2026-07-11",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "IRDM 2026-12-15",
+      "target": "NVDA 2026-07-11",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
@@ -16472,645 +17132,87 @@
       "source": "yahoo_chart_v8"
     },
     {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-06",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-07",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-08",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-10",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-13",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-14",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-15",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-16",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-17",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-21",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-22",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-23",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-24",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-28",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-29",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-30",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-01-31",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-03",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-04",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-05",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-06",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-07",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-10",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-12",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-13",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-14",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-18",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-19",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-20",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-21",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-24",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-25",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-02-28",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-03",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-04",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-05",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-06",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-07",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-10",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-12",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-13",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-14",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-17",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-18",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-19",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-20",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-21",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-24",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-25",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-28",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-03-31",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-01",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-02",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-03",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-04",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-07",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-08",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-09",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-10",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-14",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-15",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-16",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-17",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-21",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-22",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-23",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-24",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-25",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-28",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-29",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-04-30",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "kind": "close_mismatch",
+      "target": "CBSH 2026-11-25",
+      "message": "Report close 51.4500 and yahoo_chart_v8 close 54.0200 differ by 4.8%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-05-01",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-05-02",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-05-05",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-05-06",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-05-07",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-05-08",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-05-09",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-05-12",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-05-13",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-05-14",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-05-15",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "TECH 2025-05-16",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "kind": "close_mismatch",
+      "target": "CBSH 2026-11-27",
+      "message": "Report close 51.5800 and yahoo_chart_v8 close 54.1600 differ by 4.8%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "TECH 2025-05-19",
+      "target": "OGN 2026-11-25",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "TECH 2025-05-20",
+      "target": "OGN 2026-11-27",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "TECH 2025-05-21",
+      "target": "OGN 2026-11-30",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "TECH 2025-05-22",
+      "target": "OGN 2026-12-01",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "TECH 2025-05-23",
+      "target": "OGN 2026-12-02",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "TECH 2025-05-27",
+      "target": "OGN 2026-12-03",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "TECH 2025-05-28",
+      "target": "OGN 2026-12-04",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "TECH 2025-05-29",
+      "target": "OGN 2026-12-07",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "TECH 2025-05-30",
+      "target": "OGN 2026-12-08",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "TECH 2025-06-02",
+      "target": "OGN 2026-12-09",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "ABBV 2026-11-21",
+      "target": "AAPL 2026-11-26",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "close_mismatch",
-      "target": "BAC 2026-12-03",
-      "message": "Report close 46.6500 and yahoo_chart_v8 close 47.4900 differ by 1.8%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "JPM 2026-11-25",
-      "message": "Report close 322.9600 and yahoo_chart_v8 close 316.7400 differ by 2.0%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "LLY 2026-11-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "XOM 2026-11-25",
-      "message": "Report close 160.1800 and yahoo_chart_v8 close 158.0800 differ by 1.3%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "QQQ 2026-12-03",
-      "message": "Report close 657.4700 and yahoo_chart_v8 close 672.1600 differ by 2.2%. Returns use the market bar.",
+      "target": "SHOP 2026-12-09",
+      "message": "Report close 150.8500 and yahoo_chart_v8 close 154.0800 differ by 2.1%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
@@ -17120,15 +17222,15 @@
       "source": "yahoo_chart_v8"
     },
     {
-      "kind": "no_session_bar",
-      "target": "AMD 2026-11-26",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
+      "kind": "close_mismatch",
+      "target": "SOFI 2026-11-25",
+      "message": "Report close 13.3700 and yahoo_chart_v8 close 13.0700 differ by 2.3%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
-      "kind": "close_mismatch",
-      "target": "NVDA 2026-12-18",
-      "message": "Report close 137.6800 and yahoo_chart_v8 close 141.2200 differ by 2.5%. Returns use the market bar.",
+      "kind": "no_session_bar",
+      "target": "AMD 2026-11-26",
+      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
@@ -17151,26 +17253,8 @@
     },
     {
       "kind": "close_mismatch",
-      "target": "SOFI 2026-11-25",
-      "message": "Report close 13.3700 and yahoo_chart_v8 close 13.0700 differ by 2.3%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "AMAT 2026-11-25",
-      "message": "Report close 322.0400 and yahoo_chart_v8 close 311.1800 differ by 3.5%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "ARM 2026-12-09",
-      "message": "Report close 153.4300 and yahoo_chart_v8 close 161.1400 differ by 4.8%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
-      "target": "LRCX 2026-12-18",
-      "message": "Report close 193.2000 and yahoo_chart_v8 close 197.1800 differ by 2.0%. Returns use the market bar.",
+      "target": "AVGO 2026-12-21",
+      "message": "Report close 394.6200 and yahoo_chart_v8 close 399.7900 differ by 1.3%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
@@ -17187,37 +17271,37 @@
     },
     {
       "kind": "close_mismatch",
-      "target": "QCOM 2026-12-03",
-      "message": "Report close 166.0100 and yahoo_chart_v8 close 169.0300 differ by 1.8%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "close_mismatch",
       "target": "TSM 2026-12-09",
       "message": "Report close 337.6400 and yahoo_chart_v8 close 341.4300 differ by 1.1%. Returns use the market bar.",
       "source": "yahoo_chart_v8"
     },
     {
+      "kind": "close_mismatch",
+      "target": "AMAT 2026-11-25",
+      "message": "Report close 322.0400 and yahoo_chart_v8 close 311.1800 differ by 3.5%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "ARM 2026-12-09",
+      "message": "Report close 153.4300 and yahoo_chart_v8 close 161.1400 differ by 4.8%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
+      "kind": "close_mismatch",
+      "target": "QCOM 2026-12-03",
+      "message": "Report close 166.0100 and yahoo_chart_v8 close 169.0300 differ by 1.8%. Returns use the market bar.",
+      "source": "yahoo_chart_v8"
+    },
+    {
       "kind": "no_session_bar",
-      "target": "CSCO 2026-06-07",
+      "target": "VAL 2026-11-25",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
     {
       "kind": "no_session_bar",
-      "target": "AMD 2026-07-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "NVDA 2026-07-11",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "GOOGL 2026-07-11",
+      "target": "VAL 2026-11-27",
       "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     },
@@ -17249,18 +17333,6 @@
       "kind": "close_mismatch",
       "target": "SITM 2026-12-02",
       "message": "Report close 452.8000 and yahoo_chart_v8 close 150.9333 differ by 200.0%. Returns use the market bar.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "HZO 2026-11-25",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
-      "source": "yahoo_chart_v8"
-    },
-    {
-      "kind": "no_session_bar",
-      "target": "HZO 2026-11-27",
-      "message": "The report date is not a trading session in the fetched bars, so the next-session and 5-session returns were left empty.",
       "source": "yahoo_chart_v8"
     }
   ]
