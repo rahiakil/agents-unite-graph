@@ -6,11 +6,11 @@ The holdout is 2026-06-24 through 2026-12-24. Every parameter was chosen on earl
 
 Of 14 strategies, 0 meet the consistent-edge rule, 0 are weak or unstable, and 14 show no edge.
 
-The highest holdout Sharpe after costs is Cluster mean reversion at -0.62. Buy and hold SPY over the same holdout days has Sharpe -0.05.
+The highest holdout Sharpe after costs is Sector rotation at -0.63. Buy and hold SPY over the same holdout days has Sharpe 0.10.
 
 No strategy made consistently successful trades on the untouched holdout. A stretch that is positive but fails the Sharpe bar, the random-signal test, or the quarter test is not a consistent edge.
 
-Among the baselines, Always bullish has the highest holdout Sharpe at 0.11 (t-stat 0.08).
+Among the baselines, Always bullish has the highest holdout Sharpe at 0.17 (t-stat 0.12).
 
 No sentiment strategy beat Always bullish on this holdout.
 
@@ -22,11 +22,11 @@ rahiakil-grokbot wrote 99.96% of the reports used here. Strategies that need man
 
 99.97% of ticker-days with a report contain exactly one report.
 
-The placebo cloud has median holdout Sharpe -6.67 and its best seed is -2.13. A rank of 1 means the strategy lost less than those placebos. It is not, by itself, a positive edge.
+The placebo cloud has median holdout Sharpe -6.92 and its best seed is -2.64. A rank of 1 means the strategy lost less than those placebos. It is not, by itself, a positive edge.
 
 The highest deflated Sharpe probability in the swarm is 0.007. Values near zero mean the Sharpe is not distinguishable from a trial-adjusted null.
 
-Holdout window: 2026-06-24 through 2026-12-24. Sample: 2021-06-17 to 2026-12-24, 1388 sessions, 1513 symbols, 633951 reports. Runtime 15.3 seconds.
+Holdout window: 2026-06-24 through 2026-12-24. Sample: 2021-06-17 to 2026-12-24, 1388 sessions, 1514 symbols, 635466 reports. Runtime 21.2 seconds.
 
 ## Verdict rule
 
@@ -36,20 +36,20 @@ Consistent edge requires every one of the following on the untouched holdout, af
 
 | Strategy | Holdout Sharpe | Walk-forward Sharpe | CAGR | Sortino | Max DD | Hit rate | Turnover | Trades | Avg trade | Positive months | Positive quarters | Rolling 6-month Sharpe > 0 | t-stat | Bonferroni p | Rank vs random | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Bullish decile, long only | -2.68 | 0.01 | -32.6% | -2.45 | -17.2% | 43.5% | 1.111 | 4399 | -0.0004 | 0.0% | 0.0% | 0.0% | -1.92 | 0.093 | 2 | No edge |
-| Bullish decile, long/short | -5.91 | -4.42 | -29.3% | -5.36 | -16.1% | 25.8% | 1.111 | 8255 | -0.0001 | 0.0% | 0.0% | 0.0% | -4.23 | 1.000 | 85 | No edge |
-| Contrarian extremes | -3.56 | -5.32 | -19.0% | -3.51 | -11.4% | 35.5% | 1.111 | 8255 | 0.0001 | 28.6% | 33.3% | 0.0% | -2.55 | 0.279 | 6 | No edge |
-| Sentiment momentum | -2.54 | -3.31 | -14.0% | -2.44 | -8.0% | 40.8% | 0.433 | 2744 | 0.0001 | 14.3% | 0.0% | 0.0% | -1.82 | 0.093 | 2 | No edge |
-| Sentiment z-score | -3.63 | -3.17 | -32.2% | -3.33 | -19.8% | 34.7% | 1.392 | 3548 | 0.0000 | 14.3% | 0.0% | 0.0% | -2.60 | 0.279 | 6 | No edge |
-| Consensus and confidence | -5.94 | -4.42 | -29.4% | -5.38 | -16.2% | 25.8% | 1.111 | 8246 | -0.0001 | 0.0% | 0.0% | 0.0% | -4.25 | 1.000 | 87 | No edge |
+| Bullish decile, long only | -2.64 | 0.01 | -32.2% | -2.41 | -17.2% | 43.2% | 1.109 | 4401 | -0.0004 | 0.0% | 0.0% | 0.0% | -1.89 | 0.047 | 1 | No edge |
+| Bullish decile, long/short | -5.92 | -4.42 | -29.4% | -5.37 | -16.1% | 25.6% | 1.109 | 8260 | -0.0001 | 0.0% | 0.0% | 0.0% | -4.24 | 1.000 | 87 | No edge |
+| Contrarian extremes | -3.56 | -5.32 | -19.0% | -3.50 | -11.4% | 35.2% | 1.109 | 8260 | 0.0001 | 28.6% | 33.3% | 0.0% | -2.55 | 0.279 | 6 | No edge |
+| Sentiment momentum | -2.54 | -3.31 | -14.0% | -2.44 | -8.0% | 40.8% | 0.433 | 2744 | 0.0001 | 14.3% | 0.0% | 0.0% | -1.82 | 0.047 | 1 | No edge |
+| Sentiment z-score | -3.61 | -3.17 | -32.0% | -3.31 | -19.7% | 34.4% | 1.394 | 3548 | 0.0000 | 14.3% | 0.0% | 0.0% | -2.58 | 0.279 | 6 | No edge |
+| Consensus and confidence | -5.94 | -4.42 | -29.5% | -5.38 | -16.2% | 25.6% | 1.109 | 8251 | -0.0001 | 0.0% | 0.0% | 0.0% | -4.25 | 1.000 | 88 | No edge |
 | Attention after a quiet spell | -0.86 | n/a | -0.7% | -0.20 | -0.6% | 33.3% | 0.058 | 717 | 0.0013 | 0.0% | 0.0% | 0.0% | -0.62 | 0.047 | 1 | No edge |
-| Sector rotation | -0.69 | -0.42 | -17.4% | -0.61 | -20.2% | 51.6% | 0.845 | 1992 | 0.0009 | 42.9% | 33.3% | 0.0% | -0.49 | 0.047 | 1 | No edge |
-| Lead and lag | -5.78 | -9.07 | -27.4% | -5.04 | -15.2% | 34.1% | 1.019 | 5678 | -0.0005 | 14.3% | 33.3% | 0.0% | -4.13 | 1.000 | 76 | No edge |
-| Cluster mean reversion | -0.62 | -2.32 | -4.6% | -0.62 | -8.2% | 46.5% | 0.786 | 4441 | 0.0004 | 42.9% | 33.3% | 0.0% | -0.44 | 0.047 | 1 | No edge |
-| Market timing on SPY | -0.68 | -0.45 | -9.4% | -0.60 | -11.7% | 52.3% | 0.326 | 20 | 0.0007 | 57.1% | 66.7% | 0.0% | -0.48 | 0.047 | 1 | No edge |
-| Logistic ensemble | -1.30 | -5.82 | -8.5% | -1.36 | -6.7% | 46.0% | 0.799 | 6438 | 0.0006 | 42.9% | 33.3% | 0.0% | -0.93 | 0.047 | 1 | No edge |
-| Contributor track record | n/a | -1.10 | 0.0% | n/a | 0.0% | n/a | 0.000 | 0 | n/a | 0.0% | 0.0% | n/a | n/a | n/a | n/a | No edge |
-| Lexicon agreement | -3.71 | -0.71 | -42.9% | -3.56 | -25.2% | 33.1% | 1.475 | 1775 | -0.0007 | 14.3% | 0.0% | 0.0% | -2.65 | 0.279 | 6 | No edge |
+| Sector rotation | -0.63 | -0.42 | -16.3% | -0.56 | -20.2% | 51.2% | 0.837 | 1992 | 0.0009 | 42.9% | 33.3% | 0.0% | -0.45 | 0.047 | 1 | No edge |
+| Lead and lag | -4.86 | -8.93 | -23.8% | -4.76 | -13.2% | 32.6% | 1.027 | 5710 | -0.0005 | 28.6% | 33.3% | 0.0% | -3.48 | 1.000 | 32 | No edge |
+| Cluster mean reversion | -0.77 | -2.33 | -5.6% | -0.77 | -8.0% | 46.5% | 0.788 | 4450 | 0.0002 | 28.6% | 33.3% | 0.0% | -0.55 | 0.047 | 1 | No edge |
+| Market timing on SPY | -0.68 | -0.45 | -9.4% | -0.60 | -11.7% | 51.7% | 0.318 | 20 | 0.0007 | 57.1% | 66.7% | 0.0% | -0.48 | 0.047 | 1 | No edge |
+| Logistic ensemble | -1.62 | -5.68 | -10.2% | -1.63 | -7.7% | 46.4% | 0.841 | 6758 | 0.0005 | 42.9% | 33.3% | 0.0% | -1.16 | 0.047 | 1 | No edge |
+| Contributor track record | n/a | -0.31 | 0.0% | n/a | 0.0% | n/a | 0.000 | 0 | n/a | 0.0% | 0.0% | n/a | n/a | n/a | n/a | No edge |
+| Lexicon agreement | -3.75 | -0.71 | -43.3% | -3.60 | -25.4% | 32.8% | 1.474 | 1777 | -0.0008 | 14.3% | 0.0% | 0.0% | -2.68 | 0.326 | 7 | No edge |
 
 Average trade is the mean signed open-to-open return of names on the session they are entered, before costs. Hit rate is the share of invested holdout days with a positive portfolio return. Walk-forward Sharpe uses the test folds only, with the parameter chosen inside each fold's train window. Holdout Sharpe uses the single parameter chosen on all pre-holdout data.
 
@@ -57,9 +57,9 @@ Average trade is the mean signed open-to-open return of names on the session the
 
 | Baseline | Holdout Sharpe | Walk-forward Sharpe | CAGR | Sortino | Max DD | Hit rate | Turnover | Trades | Avg trade | Positive months | Positive quarters | Rolling 6-month Sharpe > 0 | t-stat |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Buy and hold SPY | -0.05 | 1.07 | -1.8% | -0.04 | -11.2% | 50.4% | 0.000 | 0 | n/a | 57.1% | 66.7% | 25.0% | -0.03 |
-| Always bullish | 0.11 | 1.17 | 0.6% | 0.10 | -6.9% | 50.8% | 0.034 | 2517 | 0.0024 | 57.1% | 33.3% | 100.00% | 0.08 |
-| Equal-weight buy and hold | -1.20 | 0.96 | -18.5% | -1.21 | -14.5% | 43.4% | 0.000 | 1422 | n/a | 0.0% | 0.0% | 0.0% | -0.86 |
+| Buy and hold SPY | 0.10 | 1.07 | 0.3% | 0.09 | -11.2% | 51.2% | 0.000 | 0 | n/a | 71.4% | 66.7% | 75.0% | 0.07 |
+| Always bullish | 0.17 | 1.17 | 1.3% | 0.16 | -6.9% | 50.4% | 0.026 | 2517 | 0.0024 | 57.1% | 33.3% | 100.00% | 0.12 |
+| Equal-weight buy and hold | -1.13 | 0.96 | -17.6% | -1.14 | -14.5% | 43.4% | 0.000 | 1422 | n/a | 0.0% | 0.0% | 0.0% | -0.81 |
 
 Buy and hold SPY and the equal-weight book pay the entry on the first session of the whole sample and the exit on the last session. Their holdout numbers are the continuation of that book, not a new entry. Always-bullish is rebalanced every session to an equal weight of every name with a score that day, and it ignores the sign.
 
@@ -67,7 +67,7 @@ Buy and hold SPY and the equal-weight book pay the entry on the first session of
 
 - The universe is whatever the ledger listed and whatever Yahoo prices were already stored in the graph. A name that died before that download can be absent, and a missing later price is carried forward in the equal-weight baseline instead of being marked to zero. Both choices are survivorship bias.
 - The published correlation and lead edges are one window that ends on the report date. Using them for earlier years would look ahead. This run rebuilds peers and leaders from trailing close-to-close returns, refreshed every 21 sessions, and keeps at most 500 names with enough history (cap 500).
-- Sector labels cover 528 of 1513 symbols. Sector rotation trades only the labeled names.
+- Sector labels cover 529 of 1514 symbols. Sector rotation trades only the labeled names.
 - Sentiment in this ledger is a post-close recap. The same session's return is not a tradable result of that recap.
 - Costs are a flat fee per unit of weight change, not a model of spread or impact. The cost sweep replays the frozen weights. It does not choose a new parameter.
 - The random null is 300 seeds. Each seed keeps the sentiment paths and assigns every path to a different ticker, then trades the long/short score decile after the same 10 bps cost. The reassignment is fixed for the sample, so the null has the same day-to-day persistence as the ledger. Bonferroni multiplies each strategy's null p-value by 14. Deflated Sharpe uses 25 parameter settings, which is every grid point that was estimated.
