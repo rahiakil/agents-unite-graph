@@ -7,49 +7,49 @@
     "reason": "Holdout Sharpe after 10 bps is not positive.",
     "params": {},
     "holdout": {
-      "days": 129,
-      "cagr": -0.302714,
-      "sharpe": -2.45767,
-      "sortino": -2.231658,
-      "max_drawdown": -0.160958,
-      "hit_rate_days": 0.418605,
-      "t_stat": -1.758402,
-      "t_pvalue": 0.081069,
+      "days": 128,
+      "cagr": -0.283072,
+      "sharpe": -2.291537,
+      "sortino": -2.092063,
+      "max_drawdown": -0.158709,
+      "hit_rate_days": 0.414062,
+      "t_stat": -1.63317,
+      "t_pvalue": 0.10491,
       "positive_months": 0.0,
       "positive_quarters": 0.0,
       "n_quarters": 3,
       "rolling_6m_sharpe_positive": 0.0,
       "months": {
-        "2026-06-30 00:00:00": -0.018116,
+        "2026-06-30 00:00:00": -0.000435,
         "2026-07-31 00:00:00": -0.036567,
         "2026-08-31 00:00:00": -0.001627,
         "2026-09-30 00:00:00": -0.036295,
         "2026-10-31 00:00:00": -0.021959,
         "2026-11-30 00:00:00": -0.012332,
-        "2026-12-31 00:00:00": -0.054297
+        "2026-12-31 00:00:00": -0.056475
       },
       "quarters": {
-        "2026-06-30 00:00:00": -0.018116,
+        "2026-06-30 00:00:00": -0.000435,
         "2026-09-30 00:00:00": -0.073046,
-        "2026-12-31 00:00:00": -0.08647
+        "2026-12-31 00:00:00": -0.088574
       },
-      "n_trades": 4220,
-      "avg_trade": 6.9e-05,
-      "hit_rate_trades": 0.508531,
-      "turnover": 1.089794,
-      "invested_days": 123,
-      "hit_rate": 0.439024
+      "n_trades": 4203,
+      "avg_trade": 4.7e-05,
+      "hit_rate_trades": 0.508446,
+      "turnover": 1.087727,
+      "invested_days": 120,
+      "hit_rate": 0.441667
     },
     "walk_forward": {
-      "sharpe": 0.009514,
-      "cagr": -0.01554,
+      "sharpe": 0.104458,
+      "cagr": 0.002167,
       "max_drawdown": -0.301768
     },
     "p_value": 0.006645,
     "p_bonferroni": 0.093023,
     "rank": 2,
     "beats_median": 1,
-    "deflated_sharpe": 9.8e-05
+    "deflated_sharpe": 0.000157
   },
   {
     "id": "bullish_decile_ls",
@@ -59,47 +59,47 @@
     "reason": "Holdout Sharpe after 10 bps is not positive.",
     "params": {},
     "holdout": {
-      "days": 129,
-      "cagr": -0.278651,
-      "sharpe": -5.66287,
-      "sortino": -5.139443,
-      "max_drawdown": -0.152432,
-      "hit_rate_days": 0.248062,
-      "t_stat": -4.051643,
-      "t_pvalue": 8.8e-05,
+      "days": 128,
+      "cagr": -0.265429,
+      "sharpe": -5.388394,
+      "sortino": -4.90817,
+      "max_drawdown": -0.139959,
+      "hit_rate_days": 0.25,
+      "t_stat": -3.84029,
+      "t_pvalue": 0.000193,
       "positive_months": 0.0,
       "positive_quarters": 0.0,
       "n_quarters": 3,
       "rolling_6m_sharpe_positive": 0.0,
       "months": {
-        "2026-06-30 00:00:00": -0.015924,
+        "2026-06-30 00:00:00": -0.008564,
         "2026-07-31 00:00:00": -0.051256,
         "2026-08-31 00:00:00": -0.025578,
         "2026-09-30 00:00:00": -0.014639,
         "2026-10-31 00:00:00": -0.039228,
         "2026-11-30 00:00:00": -0.002139,
-        "2026-12-31 00:00:00": -0.015596
+        "2026-12-31 00:00:00": -0.012568
       },
       "quarters": {
-        "2026-06-30 00:00:00": -0.015924,
+        "2026-06-30 00:00:00": -0.008564,
         "2026-09-30 00:00:00": -0.089057,
-        "2026-12-31 00:00:00": -0.056235
+        "2026-12-31 00:00:00": -0.053332
       },
-      "n_trades": 7890,
-      "avg_trade": 0.000197,
-      "hit_rate_trades": 0.5109,
-      "turnover": 1.088611,
-      "invested_days": 123,
-      "hit_rate": 0.260163
+      "n_trades": 7871,
+      "avg_trade": 0.000392,
+      "hit_rate_trades": 0.513912,
+      "turnover": 1.086791,
+      "invested_days": 120,
+      "hit_rate": 0.266667
     },
     "walk_forward": {
-      "sharpe": -4.418346,
-      "cagr": -0.135937,
-      "max_drawdown": -0.422394
+      "sharpe": -4.014194,
+      "cagr": -0.134679,
+      "max_drawdown": -0.446011
     },
-    "p_value": 0.259136,
+    "p_value": 0.192691,
     "p_bonferroni": 1.0,
-    "rank": 78,
+    "rank": 58,
     "beats_median": 1,
     "deflated_sharpe": 0.0
   },
@@ -111,49 +111,49 @@
     "reason": "Holdout Sharpe after 10 bps is not positive.",
     "params": {},
     "holdout": {
-      "days": 129,
-      "cagr": -0.198771,
-      "sharpe": -3.812338,
-      "sortino": -3.660112,
-      "max_drawdown": -0.114494,
-      "hit_rate_days": 0.333333,
-      "t_stat": -2.727634,
-      "t_pvalue": 0.007275,
+      "days": 128,
+      "cagr": -0.209542,
+      "sharpe": -4.077254,
+      "sortino": -3.858552,
+      "max_drawdown": -0.11827,
+      "hit_rate_days": 0.328125,
+      "t_stat": -2.905845,
+      "t_pvalue": 0.004322,
       "positive_months": 0.285714,
       "positive_quarters": 0.333333,
       "n_quarters": 3,
       "rolling_6m_sharpe_positive": 0.0,
       "months": {
-        "2026-06-30 00:00:00": 0.004408,
+        "2026-06-30 00:00:00": 0.00316,
         "2026-07-31 00:00:00": 0.003186,
         "2026-08-31 00:00:00": -0.022335,
         "2026-09-30 00:00:00": -0.03429,
         "2026-10-31 00:00:00": -0.008131,
         "2026-11-30 00:00:00": -0.04551,
-        "2026-12-31 00:00:00": -0.00876
+        "2026-12-31 00:00:00": -0.013459
       },
       "quarters": {
-        "2026-06-30 00:00:00": 0.004408,
+        "2026-06-30 00:00:00": 0.00316,
         "2026-09-30 00:00:00": -0.052851,
-        "2026-12-31 00:00:00": -0.061565
+        "2026-12-31 00:00:00": -0.066013
       },
-      "n_trades": 7890,
-      "avg_trade": -0.000197,
-      "hit_rate_trades": 0.486565,
-      "turnover": 1.088611,
-      "invested_days": 123,
-      "hit_rate": 0.349593
+      "n_trades": 7871,
+      "avg_trade": -0.000392,
+      "hit_rate_trades": 0.483674,
+      "turnover": 1.086791,
+      "invested_days": 120,
+      "hit_rate": 0.35
     },
     "walk_forward": {
-      "sharpe": -5.315973,
-      "cagr": -0.161771,
-      "max_drawdown": -0.484138
+      "sharpe": -5.239454,
+      "cagr": -0.174071,
+      "max_drawdown": -0.533281
     },
-    "p_value": 0.036545,
-    "p_bonferroni": 0.511628,
-    "rank": 11,
+    "p_value": 0.049834,
+    "p_bonferroni": 0.697674,
+    "rank": 15,
     "beats_median": 1,
-    "deflated_sharpe": 4e-06
+    "deflated_sharpe": 2e-06
   },
   {
     "id": "sentiment_momentum",
@@ -165,20 +165,20 @@
       "window": 10
     },
     "holdout": {
-      "days": 129,
-      "cagr": -0.140468,
-      "sharpe": -2.540275,
-      "sortino": -2.437127,
+      "days": 128,
+      "cagr": -0.134409,
+      "sharpe": -2.41939,
+      "sortino": -2.305732,
       "max_drawdown": -0.080065,
-      "hit_rate_days": 0.379845,
-      "t_stat": -1.817504,
-      "t_pvalue": 0.071479,
+      "hit_rate_days": 0.375,
+      "t_stat": -1.724291,
+      "t_pvalue": 0.087088,
       "positive_months": 0.142857,
       "positive_quarters": 0.0,
       "n_quarters": 3,
       "rolling_6m_sharpe_positive": 0.0,
       "months": {
-        "2026-06-30 00:00:00": -0.005032,
+        "2026-06-30 00:00:00": -0.000876,
         "2026-07-31 00:00:00": -0.031521,
         "2026-08-31 00:00:00": -0.009944,
         "2026-09-30 00:00:00": 0.005164,
@@ -187,27 +187,27 @@
         "2026-12-31 00:00:00": -0.004563
       },
       "quarters": {
-        "2026-06-30 00:00:00": -0.005032,
+        "2026-06-30 00:00:00": -0.000876,
         "2026-09-30 00:00:00": -0.0362,
         "2026-12-31 00:00:00": -0.034944
       },
-      "n_trades": 2744,
-      "avg_trade": 0.000108,
-      "hit_rate_trades": 0.499271,
-      "turnover": 0.433333,
-      "invested_days": 120,
-      "hit_rate": 0.408333
+      "n_trades": 2683,
+      "avg_trade": 0.000105,
+      "hit_rate_trades": 0.499814,
+      "turnover": 0.427188,
+      "invested_days": 117,
+      "hit_rate": 0.410256
     },
     "walk_forward": {
-      "sharpe": -3.306394,
-      "cagr": -0.110585,
-      "max_drawdown": -0.366637
+      "sharpe": -2.948158,
+      "cagr": -0.103399,
+      "max_drawdown": -0.371959
     },
     "p_value": 0.006645,
     "p_bonferroni": 0.093023,
     "rank": 2,
     "beats_median": 1,
-    "deflated_sharpe": 0.000113
+    "deflated_sharpe": 0.000153
   },
   {
     "id": "sentiment_zscore",
@@ -219,47 +219,47 @@
       "threshold": 2.0
     },
     "holdout": {
-      "days": 129,
-      "cagr": -0.321924,
-      "sharpe": -3.62751,
-      "sortino": -3.286128,
-      "max_drawdown": -0.198151,
-      "hit_rate_days": 0.333333,
-      "t_stat": -2.595394,
-      "t_pvalue": 0.010552,
+      "days": 128,
+      "cagr": -0.324056,
+      "sharpe": -3.667905,
+      "sortino": -3.3356,
+      "max_drawdown": -0.192816,
+      "hit_rate_days": 0.320312,
+      "t_stat": -2.614104,
+      "t_pvalue": 0.010028,
       "positive_months": 0.142857,
       "positive_quarters": 0.0,
       "n_quarters": 3,
       "rolling_6m_sharpe_positive": 0.0,
       "months": {
-        "2026-06-30 00:00:00": -0.000945,
+        "2026-06-30 00:00:00": -0.007605,
         "2026-07-31 00:00:00": -0.057011,
         "2026-08-31 00:00:00": -0.039972,
         "2026-09-30 00:00:00": -0.053731,
         "2026-10-31 00:00:00": -0.011778,
         "2026-11-30 00:00:00": 0.007491,
-        "2026-12-31 00:00:00": -0.038076
+        "2026-12-31 00:00:00": -0.031677
       },
       "quarters": {
-        "2026-06-30 00:00:00": -0.000945,
+        "2026-06-30 00:00:00": -0.007605,
         "2026-09-30 00:00:00": -0.143347,
-        "2026-12-31 00:00:00": -0.042285
+        "2026-12-31 00:00:00": -0.035913
       },
-      "n_trades": 3493,
-      "avg_trade": 2.4e-05,
-      "hit_rate_trades": 0.501002,
-      "turnover": 1.365481,
-      "invested_days": 123,
-      "hit_rate": 0.349593
+      "n_trades": 3425,
+      "avg_trade": -4.3e-05,
+      "hit_rate_trades": 0.501606,
+      "turnover": 1.36144,
+      "invested_days": 120,
+      "hit_rate": 0.341667
     },
     "walk_forward": {
-      "sharpe": -3.174362,
-      "cagr": -0.237263,
-      "max_drawdown": -0.63876
+      "sharpe": -3.290347,
+      "cagr": -0.243904,
+      "max_drawdown": -0.677215
     },
-    "p_value": 0.019934,
-    "p_bonferroni": 0.27907,
-    "rank": 6,
+    "p_value": 0.026578,
+    "p_bonferroni": 0.372093,
+    "rank": 8,
     "beats_median": 1,
     "deflated_sharpe": 0.0
   },
@@ -273,47 +273,47 @@
       "min_users": 1
     },
     "holdout": {
-      "days": 129,
-      "cagr": -0.279746,
-      "sharpe": -5.687354,
-      "sortino": -5.156145,
-      "max_drawdown": -0.153091,
-      "hit_rate_days": 0.248062,
-      "t_stat": -4.069161,
-      "t_pvalue": 8.2e-05,
+      "days": 128,
+      "cagr": -0.266553,
+      "sharpe": -5.413156,
+      "sortino": -4.925342,
+      "max_drawdown": -0.140673,
+      "hit_rate_days": 0.25,
+      "t_stat": -3.857938,
+      "t_pvalue": 0.000181,
       "positive_months": 0.0,
       "positive_quarters": 0.0,
       "n_quarters": 3,
       "rolling_6m_sharpe_positive": 0.0,
       "months": {
-        "2026-06-30 00:00:00": -0.015924,
+        "2026-06-30 00:00:00": -0.008564,
         "2026-07-31 00:00:00": -0.051256,
         "2026-08-31 00:00:00": -0.025578,
         "2026-09-30 00:00:00": -0.014639,
         "2026-10-31 00:00:00": -0.039228,
         "2026-11-30 00:00:00": -0.002116,
-        "2026-12-31 00:00:00": -0.016384
+        "2026-12-31 00:00:00": -0.013359
       },
       "quarters": {
-        "2026-06-30 00:00:00": -0.015924,
+        "2026-06-30 00:00:00": -0.008564,
         "2026-09-30 00:00:00": -0.089057,
-        "2026-12-31 00:00:00": -0.056968
+        "2026-12-31 00:00:00": -0.054068
       },
-      "n_trades": 7881,
-      "avg_trade": 0.000195,
-      "hit_rate_trades": 0.510849,
-      "turnover": 1.088869,
-      "invested_days": 123,
-      "hit_rate": 0.260163
+      "n_trades": 7862,
+      "avg_trade": 0.000391,
+      "hit_rate_trades": 0.513864,
+      "turnover": 1.087104,
+      "invested_days": 120,
+      "hit_rate": 0.266667
     },
     "walk_forward": {
-      "sharpe": -4.418346,
-      "cagr": -0.135937,
-      "max_drawdown": -0.422394
+      "sharpe": -4.014194,
+      "cagr": -0.134679,
+      "max_drawdown": -0.446011
     },
-    "p_value": 0.259136,
+    "p_value": 0.192691,
     "p_bonferroni": 1.0,
-    "rank": 78,
+    "rank": 58,
     "beats_median": 1,
     "deflated_sharpe": 0.0
   },
@@ -327,14 +327,14 @@
       "max_freq": 0.25
     },
     "holdout": {
-      "days": 129,
-      "cagr": -0.007351,
-      "sharpe": -0.864715,
-      "sortino": -0.204724,
+      "days": 128,
+      "cagr": -0.007408,
+      "sharpe": -0.86807,
+      "sortino": -0.206323,
       "max_drawdown": -0.006183,
-      "hit_rate_days": 0.015504,
-      "t_stat": -0.618682,
-      "t_pvalue": 0.537225,
+      "hit_rate_days": 0.015625,
+      "t_stat": -0.61867,
+      "t_pvalue": 0.537242,
       "positive_months": 0.0,
       "positive_quarters": 0.0,
       "n_quarters": 3,
@@ -356,7 +356,7 @@
       "n_trades": 717,
       "avg_trade": 0.00126,
       "hit_rate_trades": 0.546722,
-      "turnover": 0.057597,
+      "turnover": 0.058047,
       "invested_days": 6,
       "hit_rate": 0.333333
     },
@@ -381,49 +381,49 @@
       "mode": "long_only"
     },
     "holdout": {
-      "days": 129,
-      "cagr": -0.103184,
-      "sharpe": -0.347636,
-      "sortino": -0.310016,
+      "days": 128,
+      "cagr": -0.051251,
+      "sharpe": -0.111777,
+      "sortino": -0.099642,
       "max_drawdown": -0.175473,
-      "hit_rate_days": 0.496124,
-      "t_stat": -0.248725,
-      "t_pvalue": 0.803972,
-      "positive_months": 0.428571,
-      "positive_quarters": 0.333333,
+      "hit_rate_days": 0.5,
+      "t_stat": -0.079663,
+      "t_pvalue": 0.936631,
+      "positive_months": 0.571429,
+      "positive_quarters": 0.666667,
       "n_quarters": 3,
       "rolling_6m_sharpe_positive": 0.0,
       "months": {
-        "2026-06-30 00:00:00": -0.016844,
+        "2026-06-30 00:00:00": 0.00558,
         "2026-07-31 00:00:00": 0.002759,
         "2026-08-31 00:00:00": 0.113138,
         "2026-09-30 00:00:00": -0.042652,
         "2026-10-31 00:00:00": 0.008075,
         "2026-11-30 00:00:00": -0.010377,
-        "2026-12-31 00:00:00": -0.097623
+        "2026-12-31 00:00:00": -0.091762
       },
       "quarters": {
-        "2026-06-30 00:00:00": -0.016844,
+        "2026-06-30 00:00:00": 0.00558,
         "2026-09-30 00:00:00": 0.068601,
-        "2026-12-31 00:00:00": -0.099776
+        "2026-12-31 00:00:00": -0.093929
       },
-      "n_trades": 1916,
-      "avg_trade": 0.002137,
-      "hit_rate_trades": 0.531315,
-      "turnover": 0.821705,
-      "invested_days": 123,
-      "hit_rate": 0.520325
+      "n_trades": 1819,
+      "avg_trade": 0.003511,
+      "hit_rate_trades": 0.543705,
+      "turnover": 0.804687,
+      "invested_days": 120,
+      "hit_rate": 0.533333
     },
     "walk_forward": {
-      "sharpe": -0.422538,
-      "cagr": -0.102663,
-      "max_drawdown": -0.439771
+      "sharpe": -0.585073,
+      "cagr": -0.134608,
+      "max_drawdown": -0.493092
     },
     "p_value": 0.003322,
     "p_bonferroni": 0.046512,
     "rank": 1,
     "beats_median": 1,
-    "deflated_sharpe": 0.011986
+    "deflated_sharpe": 0.018748
   },
   {
     "id": "lead_lag",
@@ -433,47 +433,47 @@
     "reason": "Holdout Sharpe after 10 bps is not positive.",
     "params": {},
     "holdout": {
-      "days": 129,
-      "cagr": -0.243945,
-      "sharpe": -4.927582,
-      "sortino": -4.775633,
-      "max_drawdown": -0.135601,
-      "hit_rate_days": 0.333333,
-      "t_stat": -3.525563,
-      "t_pvalue": 0.000587,
+      "days": 128,
+      "cagr": -0.241601,
+      "sharpe": -4.856446,
+      "sortino": -4.74059,
+      "max_drawdown": -0.134835,
+      "hit_rate_days": 0.328125,
+      "t_stat": -3.461173,
+      "t_pvalue": 0.000733,
       "positive_months": 0.142857,
       "positive_quarters": 0.333333,
       "n_quarters": 3,
       "rolling_6m_sharpe_positive": 0.0,
       "months": {
-        "2026-06-30 00:00:00": 0.002575,
+        "2026-06-30 00:00:00": 0.00437,
         "2026-07-31 00:00:00": -0.026797,
         "2026-08-31 00:00:00": -0.046746,
         "2026-09-30 00:00:00": -0.039121,
         "2026-10-31 00:00:00": -0.006816,
         "2026-11-30 00:00:00": -0.000381,
-        "2026-12-31 00:00:00": -0.023282
+        "2026-12-31 00:00:00": -0.02241
       },
       "quarters": {
-        "2026-06-30 00:00:00": 0.002575,
+        "2026-06-30 00:00:00": 0.00437,
         "2026-09-30 00:00:00": -0.108583,
-        "2026-12-31 00:00:00": -0.030309
+        "2026-12-31 00:00:00": -0.029443
       },
-      "n_trades": 5737,
-      "avg_trade": -0.000576,
-      "hit_rate_trades": 0.49695,
-      "turnover": 1.035814,
-      "invested_days": 129,
-      "hit_rate": 0.333333
+      "n_trades": 5732,
+      "avg_trade": -0.000572,
+      "hit_rate_trades": 0.499302,
+      "turnover": 1.06,
+      "invested_days": 128,
+      "hit_rate": 0.328125
     },
     "walk_forward": {
-      "sharpe": -8.989832,
-      "cagr": -0.31156,
-      "max_drawdown": -0.755093
+      "sharpe": -8.910046,
+      "cagr": -0.31057,
+      "max_drawdown": -0.775461
     },
-    "p_value": 0.13289,
+    "p_value": 0.116279,
     "p_bonferroni": 1.0,
-    "rank": 40,
+    "rank": 35,
     "beats_median": 1,
     "deflated_sharpe": 1e-06
   },
@@ -485,49 +485,49 @@
     "reason": "Holdout Sharpe after 10 bps is not positive.",
     "params": {},
     "holdout": {
-      "days": 129,
-      "cagr": -0.050582,
-      "sharpe": -0.687083,
-      "sortino": -0.697211,
+      "days": 128,
+      "cagr": -0.004238,
+      "sharpe": -0.025833,
+      "sortino": -0.026613,
       "max_drawdown": -0.080948,
-      "hit_rate_days": 0.465116,
-      "t_stat": -0.491591,
-      "t_pvalue": 0.623851,
+      "hit_rate_days": 0.484375,
+      "t_stat": -0.018411,
+      "t_pvalue": 0.98534,
       "positive_months": 0.285714,
       "positive_quarters": 0.333333,
       "n_quarters": 3,
-      "rolling_6m_sharpe_positive": 0.0,
+      "rolling_6m_sharpe_positive": 1.0,
       "months": {
-        "2026-06-30 00:00:00": -0.023847,
+        "2026-06-30 00:00:00": -0.00368,
         "2026-07-31 00:00:00": 0.048793,
         "2026-08-31 00:00:00": -0.014009,
         "2026-09-30 00:00:00": -0.022293,
         "2026-10-31 00:00:00": -0.011126,
         "2026-11-30 00:00:00": -0.019085,
-        "2026-12-31 00:00:00": 0.017181
+        "2026-12-31 00:00:00": 0.021223
       },
       "quarters": {
-        "2026-06-30 00:00:00": -0.023847,
+        "2026-06-30 00:00:00": -0.00368,
         "2026-09-30 00:00:00": 0.011048,
-        "2026-12-31 00:00:00": -0.013333
+        "2026-12-31 00:00:00": -0.009413
       },
-      "n_trades": 4448,
-      "avg_trade": 0.00035,
-      "hit_rate_trades": 0.495728,
-      "turnover": 0.78808,
-      "invested_days": 129,
-      "hit_rate": 0.465116
+      "n_trades": 4432,
+      "avg_trade": 0.000532,
+      "hit_rate_trades": 0.498421,
+      "turnover": 0.790925,
+      "invested_days": 128,
+      "hit_rate": 0.484375
     },
     "walk_forward": {
-      "sharpe": -2.311013,
-      "cagr": -0.152996,
-      "max_drawdown": -0.467469
+      "sharpe": -2.29789,
+      "cagr": -0.152831,
+      "max_drawdown": -0.490224
     },
     "p_value": 0.003322,
     "p_bonferroni": 0.046512,
     "rank": 1,
     "beats_median": 1,
-    "deflated_sharpe": 0.00659
+    "deflated_sharpe": 0.021938
   },
   {
     "id": "market_timing_spy",
@@ -539,49 +539,49 @@
       "mode": "flat"
     },
     "holdout": {
-      "days": 129,
-      "cagr": -0.084535,
-      "sharpe": -0.59866,
-      "sortino": -0.524715,
-      "max_drawdown": -0.112072,
-      "hit_rate_days": 0.356589,
-      "t_stat": -0.428326,
-      "t_pvalue": 0.669133,
-      "positive_months": 0.571429,
-      "positive_quarters": 0.666667,
+      "days": 128,
+      "cagr": -0.114017,
+      "sharpe": -0.848979,
+      "sortino": -0.747306,
+      "max_drawdown": -0.112498,
+      "hit_rate_days": 0.351562,
+      "t_stat": -0.605064,
+      "t_pvalue": 0.546216,
+      "positive_months": 0.428571,
+      "positive_quarters": 0.333333,
       "n_quarters": 3,
       "rolling_6m_sharpe_positive": 0.0,
       "months": {
-        "2026-06-30 00:00:00": 0.014906,
+        "2026-06-30 00:00:00": -0.001,
         "2026-07-31 00:00:00": 0.030749,
         "2026-08-31 00:00:00": 0.002925,
         "2026-09-30 00:00:00": 0.002931,
         "2026-10-31 00:00:00": -0.017479,
         "2026-11-30 00:00:00": -0.02384,
-        "2026-12-31 00:00:00": -0.052928
+        "2026-12-31 00:00:00": -0.053382
       },
       "quarters": {
-        "2026-06-30 00:00:00": 0.014906,
+        "2026-06-30 00:00:00": -0.001,
         "2026-09-30 00:00:00": 0.036794,
-        "2026-12-31 00:00:00": -0.091665
+        "2026-12-31 00:00:00": -0.092101
       },
       "n_trades": 19,
-      "avg_trade": 0.000922,
+      "avg_trade": 0.000455,
       "hit_rate_trades": 0.631579,
-      "turnover": 0.302326,
-      "invested_days": 88,
-      "hit_rate": 0.522727
+      "turnover": 0.304688,
+      "invested_days": 85,
+      "hit_rate": 0.529412
     },
     "walk_forward": {
-      "sharpe": -0.447751,
-      "cagr": -0.065904,
-      "max_drawdown": -0.289281
+      "sharpe": -0.283477,
+      "cagr": -0.044799,
+      "max_drawdown": -0.289283
     },
     "p_value": 0.003322,
     "p_bonferroni": 0.046512,
     "rank": 1,
     "beats_median": 1,
-    "deflated_sharpe": 0.006959
+    "deflated_sharpe": 0.004015
   },
   {
     "id": "ml_logit",
@@ -593,49 +593,49 @@
       "l2": 0.1
     },
     "holdout": {
-      "days": 129,
-      "cagr": -0.10619,
-      "sharpe": -1.678498,
-      "sortino": -1.718669,
-      "max_drawdown": -0.069038,
-      "hit_rate_days": 0.418605,
-      "t_stat": -1.200924,
-      "t_pvalue": 0.231998,
-      "positive_months": 0.428571,
-      "positive_quarters": 0.333333,
+      "days": 128,
+      "cagr": -0.129114,
+      "sharpe": -2.089592,
+      "sortino": -2.124985,
+      "max_drawdown": -0.069415,
+      "hit_rate_days": 0.398438,
+      "t_stat": -1.489245,
+      "t_pvalue": 0.138902,
+      "positive_months": 0.142857,
+      "positive_quarters": 0.0,
       "n_quarters": 3,
       "rolling_6m_sharpe_positive": 0.0,
       "months": {
-        "2026-06-30 00:00:00": 0.008543,
-        "2026-07-31 00:00:00": -0.005529,
-        "2026-08-31 00:00:00": -0.015001,
-        "2026-09-30 00:00:00": -0.033164,
-        "2026-10-31 00:00:00": 0.008466,
-        "2026-11-30 00:00:00": -0.021066,
-        "2026-12-31 00:00:00": 0.001273
+        "2026-06-30 00:00:00": -0.000587,
+        "2026-07-31 00:00:00": -0.005353,
+        "2026-08-31 00:00:00": -0.014928,
+        "2026-09-30 00:00:00": -0.034098,
+        "2026-10-31 00:00:00": 0.008291,
+        "2026-11-30 00:00:00": -0.021043,
+        "2026-12-31 00:00:00": -0.001519
       },
       "quarters": {
-        "2026-06-30 00:00:00": 0.008543,
-        "2026-09-30 00:00:00": -0.052933,
-        "2026-12-31 00:00:00": -0.011522
+        "2026-06-30 00:00:00": -0.000587,
+        "2026-09-30 00:00:00": -0.053611,
+        "2026-12-31 00:00:00": -0.014426
       },
-      "n_trades": 6143,
-      "avg_trade": 0.000118,
-      "hit_rate_trades": 0.495849,
-      "turnover": 0.784072,
-      "invested_days": 123,
-      "hit_rate": 0.439024
+      "n_trades": 6156,
+      "avg_trade": -6.5e-05,
+      "hit_rate_trades": 0.495452,
+      "turnover": 0.780181,
+      "invested_days": 120,
+      "hit_rate": 0.425
     },
     "walk_forward": {
-      "sharpe": -5.499405,
-      "cagr": -0.17501,
-      "max_drawdown": -0.518429
+      "sharpe": -5.187681,
+      "cagr": -0.169921,
+      "max_drawdown": -0.532808
     },
     "p_value": 0.003322,
     "p_bonferroni": 0.046512,
     "rank": 1,
     "beats_median": 1,
-    "deflated_sharpe": 0.00114
+    "deflated_sharpe": 0.000531
   },
   {
     "id": "contributor_follow",
@@ -647,7 +647,7 @@
       "hit_rate": 0.55
     },
     "holdout": {
-      "days": 129,
+      "days": 128,
       "cagr": 0.0,
       "sharpe": null,
       "sortino": null,
@@ -681,9 +681,9 @@
       "hit_rate": null
     },
     "walk_forward": {
-      "sharpe": -0.309843,
-      "cagr": -0.010504,
-      "max_drawdown": -0.093851
+      "sharpe": -1.066448,
+      "cagr": -0.024093,
+      "max_drawdown": -0.093354
     },
     "p_value": null,
     "p_bonferroni": null,
@@ -699,49 +699,49 @@
     "reason": "Holdout Sharpe after 10 bps is not positive.",
     "params": {},
     "holdout": {
-      "days": 129,
-      "cagr": -0.421558,
-      "sharpe": -3.63501,
-      "sortino": -3.482566,
-      "max_drawdown": -0.246417,
-      "hit_rate_days": 0.310078,
-      "t_stat": -2.600759,
-      "t_pvalue": 0.010396,
+      "days": 128,
+      "cagr": -0.398095,
+      "sharpe": -3.378894,
+      "sortino": -3.237945,
+      "max_drawdown": -0.232241,
+      "hit_rate_days": 0.3125,
+      "t_stat": -2.408126,
+      "t_pvalue": 0.017472,
       "positive_months": 0.142857,
       "positive_quarters": 0.0,
       "n_quarters": 3,
       "rolling_6m_sharpe_positive": 0.0,
       "months": {
-        "2026-06-30 00:00:00": -0.037686,
+        "2026-06-30 00:00:00": -0.020238,
         "2026-07-31 00:00:00": -0.099462,
         "2026-08-31 00:00:00": -0.082067,
         "2026-09-30 00:00:00": 0.005211,
         "2026-10-31 00:00:00": -0.040269,
         "2026-11-30 00:00:00": -0.001964,
-        "2026-12-31 00:00:00": -0.013455
+        "2026-12-31 00:00:00": -0.009105
       },
       "quarters": {
-        "2026-06-30 00:00:00": -0.037686,
+        "2026-06-30 00:00:00": -0.020238,
         "2026-09-30 00:00:00": -0.169058,
-        "2026-12-31 00:00:00": -0.055042
+        "2026-12-31 00:00:00": -0.050875
       },
-      "n_trades": 1686,
-      "avg_trade": -0.000436,
-      "hit_rate_trades": 0.503559,
-      "turnover": 1.45222,
-      "invested_days": 123,
-      "hit_rate": 0.325203
+      "n_trades": 1698,
+      "avg_trade": -0.000188,
+      "hit_rate_trades": 0.504711,
+      "turnover": 1.441392,
+      "invested_days": 120,
+      "hit_rate": 0.333333
     },
     "walk_forward": {
-      "sharpe": -0.713848,
-      "cagr": -0.120595,
-      "max_drawdown": -0.454222
+      "sharpe": -0.759126,
+      "cagr": -0.129894,
+      "max_drawdown": -0.490976
     },
-    "p_value": 0.019934,
-    "p_bonferroni": 0.27907,
-    "rank": 6,
+    "p_value": 0.013289,
+    "p_bonferroni": 0.186047,
+    "rank": 4,
     "beats_median": 1,
-    "deflated_sharpe": 2e-06
+    "deflated_sharpe": 5e-06
   },
   {
     "id": "spy_buy_hold",
@@ -751,42 +751,42 @@
     "reason": "Baseline, not part of the swarm test.",
     "params": {},
     "holdout": {
-      "days": 129,
-      "cagr": 0.003191,
-      "sharpe": 0.096462,
-      "sortino": 0.091423,
+      "days": 128,
+      "cagr": -0.000316,
+      "sharpe": 0.072556,
+      "sortino": 0.06906,
       "max_drawdown": -0.111559,
-      "hit_rate_days": 0.511628,
-      "t_stat": 0.069016,
-      "t_pvalue": 0.945084,
+      "hit_rate_days": 0.507812,
+      "t_stat": 0.051711,
+      "t_pvalue": 0.95884,
       "positive_months": 0.714286,
       "positive_quarters": 0.666667,
       "n_quarters": 3,
-      "rolling_6m_sharpe_positive": 0.75,
+      "rolling_6m_sharpe_positive": 0.666667,
       "months": {
-        "2026-06-30 00:00:00": 0.01149,
+        "2026-06-30 00:00:00": 0.008242,
         "2026-07-31 00:00:00": 0.017701,
         "2026-08-31 00:00:00": 0.002393,
         "2026-09-30 00:00:00": 0.013173,
         "2026-10-31 00:00:00": -0.023164,
         "2026-11-30 00:00:00": -0.019635,
-        "2026-12-31 00:00:00": 0.000451
+        "2026-12-31 00:00:00": 0.001877
       },
       "quarters": {
-        "2026-06-30 00:00:00": 0.01149,
+        "2026-06-30 00:00:00": 0.008242,
         "2026-09-30 00:00:00": 0.033574,
-        "2026-12-31 00:00:00": -0.041913
+        "2026-12-31 00:00:00": -0.040547
       },
       "n_trades": 0,
       "avg_trade": null,
       "hit_rate_trades": null,
       "turnover": 0.0,
-      "invested_days": 129,
-      "hit_rate": 0.511628
+      "invested_days": 128,
+      "hit_rate": 0.507812
     },
     "walk_forward": {
-      "sharpe": 1.072049,
-      "cagr": 0.18286,
+      "sharpe": 1.189348,
+      "cagr": 0.204361,
       "max_drawdown": -0.197662
     },
     "p_value": null,
@@ -803,42 +803,42 @@
     "reason": "Baseline, not part of the swarm test.",
     "params": {},
     "holdout": {
-      "days": 129,
-      "cagr": 0.013458,
-      "sharpe": 0.169742,
-      "sortino": 0.159208,
+      "days": 128,
+      "cagr": -0.002634,
+      "sharpe": 0.03979,
+      "sortino": 0.036603,
       "max_drawdown": -0.06792,
-      "hit_rate_days": 0.48062,
-      "t_stat": 0.121446,
-      "t_pvalue": 0.903528,
+      "hit_rate_days": 0.484375,
+      "t_stat": 0.028358,
+      "t_pvalue": 0.977421,
       "positive_months": 0.571429,
       "positive_quarters": 0.333333,
       "n_quarters": 3,
-      "rolling_6m_sharpe_positive": 1.0,
+      "rolling_6m_sharpe_positive": 0.666667,
       "months": {
-        "2026-06-30 00:00:00": 0.015457,
+        "2026-06-30 00:00:00": 0.011,
         "2026-07-31 00:00:00": 0.020266,
         "2026-08-31 00:00:00": 0.004114,
         "2026-09-30 00:00:00": -0.028798,
         "2026-10-31 00:00:00": 0.045254,
         "2026-11-30 00:00:00": -0.003337,
-        "2026-12-31 00:00:00": -0.043391
+        "2026-12-31 00:00:00": -0.047004
       },
       "quarters": {
-        "2026-06-30 00:00:00": 0.015457,
+        "2026-06-30 00:00:00": 0.011,
         "2026-09-30 00:00:00": -0.00504,
-        "2026-12-31 00:00:00": -0.003437
+        "2026-12-31 00:00:00": -0.007201
       },
       "n_trades": 2517,
-      "avg_trade": 0.006303,
-      "hit_rate_trades": 0.689313,
-      "turnover": 0.0262,
-      "invested_days": 123,
-      "hit_rate": 0.504065
+      "avg_trade": 0.003613,
+      "hit_rate_trades": 0.642431,
+      "turnover": 0.034228,
+      "invested_days": 120,
+      "hit_rate": 0.516667
     },
     "walk_forward": {
-      "sharpe": 1.165164,
-      "cagr": 0.200217,
+      "sharpe": 1.264643,
+      "cagr": 0.216696,
       "max_drawdown": -0.186107
     },
     "p_value": null,
@@ -855,42 +855,42 @@
     "reason": "Baseline, not part of the swarm test.",
     "params": {},
     "holdout": {
-      "days": 129,
-      "cagr": -0.176386,
-      "sharpe": -1.132029,
-      "sortino": -1.140093,
+      "days": 128,
+      "cagr": -0.17506,
+      "sharpe": -1.121,
+      "sortino": -1.142374,
       "max_drawdown": -0.14455,
-      "hit_rate_days": 0.434109,
-      "t_stat": -0.809938,
-      "t_pvalue": 0.419479,
-      "positive_months": 0.0,
-      "positive_quarters": 0.0,
+      "hit_rate_days": 0.421875,
+      "t_stat": -0.798933,
+      "t_pvalue": 0.425821,
+      "positive_months": 0.142857,
+      "positive_quarters": 0.333333,
       "n_quarters": 3,
       "rolling_6m_sharpe_positive": 0.0,
       "months": {
-        "2026-06-30 00:00:00": -0.000127,
+        "2026-06-30 00:00:00": 0.001694,
         "2026-07-31 00:00:00": -0.012832,
         "2026-08-31 00:00:00": -0.029241,
         "2026-09-30 00:00:00": -0.013444,
         "2026-10-31 00:00:00": -0.015827,
         "2026-11-30 00:00:00": -0.016948,
-        "2026-12-31 00:00:00": -0.009987
+        "2026-12-31 00:00:00": -0.010217
       },
       "quarters": {
-        "2026-06-30 00:00:00": -0.000127,
+        "2026-06-30 00:00:00": 0.001694,
         "2026-09-30 00:00:00": -0.054581,
-        "2026-12-31 00:00:00": -0.042168
+        "2026-12-31 00:00:00": -0.042391
       },
       "n_trades": 1422,
       "avg_trade": null,
       "hit_rate_trades": null,
       "turnover": 0.0,
-      "invested_days": 129,
-      "hit_rate": 0.434109
+      "invested_days": 128,
+      "hit_rate": 0.421875
     },
     "walk_forward": {
-      "sharpe": 0.960646,
-      "cagr": 0.179831,
+      "sharpe": 1.116853,
+      "cagr": 0.213276,
       "max_drawdown": -0.235396
     },
     "p_value": null,
