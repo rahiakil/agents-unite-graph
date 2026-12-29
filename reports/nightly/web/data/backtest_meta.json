@@ -14,9 +14,9 @@
     "No sentiment strategy beat Buy and hold SPY on this holdout.",
     "Walk-forward Sharpe is positive for 1 of 14 strategies: Bullish decile, long only at 0.10.",
     "Attention after a quiet spell and Contributor track record had positions on fewer than 30 holdout days, so that sample cannot support an edge.",
-    "rahiakil-grokbot wrote 99.96% of the reports used here. Strategies that need many independent contributors have little to work with.",
-    "99.97% of ticker-days with a report contain exactly one report.",
-    "The placebo cloud has median holdout Sharpe -6.55 and its best seed is -2.19. A rank of 1 means the strategy lost less than those placebos. It is not, by itself, a positive edge.",
+    "rahiakil-grokbot wrote 99.97% of the reports used here. Strategies that need many independent contributors have little to work with.",
+    "99.98% of ticker-days with a report contain exactly one report.",
+    "The placebo cloud has median holdout Sharpe -6.39 and its best seed is -2.05. A rank of 1 means the strategy lost less than those placebos. It is not, by itself, a positive edge.",
     "The highest deflated Sharpe probability in the swarm is 0.022. Values near zero mean the Sharpe is not distinguishable from a trial-adjusted null."
   ],
   "caveats": [
@@ -28,7 +28,7 @@
     "The random null is 300 seeds. Each seed keeps the sentiment paths and assigns every path to a different ticker, then trades the long/short score decile after the same 10 bps cost. The reassignment is fixed for the sample, so the null has the same day-to-day persistence as the ledger. Bonferroni multiplies each strategy's null p-value by 14. Deflated Sharpe uses 25 parameter settings, which is every grid point that was estimated.",
     "The price calendar starts on 2021-06-17, and the first report is on 2022-01-03. Strategies stay in cash until a score exists. The holdout is after both dates."
   ],
-  "elapsed_seconds": 23.194481,
+  "elapsed_seconds": 17.643062,
   "n_strategies": 14,
   "n_random": 300,
   "verdicts": {
@@ -42,14 +42,14 @@
     "start": "2021-06-17",
     "end": "2026-12-29",
     "first_report": "2022-01-03",
-    "report_rows": 632455,
-    "ticker_days": 632250,
-    "single_share": 0.999736,
+    "report_rows": 627948,
+    "ticker_days": 627757,
+    "single_share": 0.999755,
     "sector_names": 528,
     "graph_names": 500,
     "n_contributors": 11,
     "top_contributor": "rahiakil-grokbot",
-    "top_share": 0.999638
+    "top_share": 0.999661
   },
   "timing": "Entry is the next session open after the signal close. Exit is the following session open. Opens are split-adjusted with that session's close-to-adjusted-close ratio. If the open is missing, the adjusted close is used."
 }
