@@ -8,14 +8,14 @@
     "A signal uses reports and prices known at that session's close. The position is bought at the next open and sold at the following open. The figures below charge 10 bps per side, including the entry and the final liquidation.",
     "The holdout is 2026-06-30 through 2026-12-31. Every parameter was chosen on earlier sessions only. The holdout was not used to design the rules or to pick a winner.",
     "Of 14 strategies, 0 meet the consistent-edge rule, 0 are weak or unstable, and 14 show no edge.",
-    "The highest holdout Sharpe after costs is Cluster mean reversion at -0.01. Buy and hold SPY over the same holdout days has Sharpe n/a.",
+    "The highest holdout Sharpe after costs is Cluster mean reversion at -0.00. Buy and hold SPY over the same holdout days has Sharpe -0.16.",
     "No strategy made consistently successful trades on the untouched holdout. A stretch that is positive but fails the Sharpe bar, the random-signal test, or the quarter test is not a consistent edge.",
-    "Among the baselines, Always bullish has the highest holdout Sharpe at -0.29 (t-stat -0.20).",
-    "Walk-forward Sharpe is positive for 1 of 14 strategies: Bullish decile, long only at 0.07.",
+    "Among the baselines, Buy and hold SPY has the highest holdout Sharpe at -0.16 (t-stat -0.11).",
+    "Walk-forward Sharpe is positive for 1 of 14 strategies: Bullish decile, long only at 0.10.",
     "Attention after a quiet spell and Contributor track record had positions on fewer than 30 holdout days, so that sample cannot support an edge.",
     "rahiakil-grokbot wrote 99.96% of the reports used here. Strategies that need many independent contributors have little to work with.",
     "99.97% of ticker-days with a report contain exactly one report.",
-    "The placebo cloud has median holdout Sharpe -5.76 and its best seed is -2.21. A rank of 1 means the strategy lost less than those placebos. It is not, by itself, a positive edge.",
+    "The placebo cloud has median holdout Sharpe -6.53 and its best seed is -2.43. A rank of 1 means the strategy lost less than those placebos. It is not, by itself, a positive edge.",
     "The highest deflated Sharpe probability in the swarm is 0.023. Values near zero mean the Sharpe is not distinguishable from a trial-adjusted null."
   ],
   "caveats": [
@@ -27,7 +27,7 @@
     "The random null is 300 seeds. Each seed keeps the sentiment paths and assigns every path to a different ticker, then trades the long/short score decile after the same 10 bps cost. The reassignment is fixed for the sample, so the null has the same day-to-day persistence as the ledger. Bonferroni multiplies each strategy's null p-value by 14. Deflated Sharpe uses 25 parameter settings, which is every grid point that was estimated.",
     "The price calendar starts on 2021-06-17, and the first report is on 2022-01-03. Strategies stay in cash until a score exists. The holdout is after both dates."
   ],
-  "elapsed_seconds": 20.685847,
+  "elapsed_seconds": 31.773857,
   "n_strategies": 14,
   "n_random": 300,
   "verdicts": {
@@ -41,14 +41,14 @@
     "start": "2021-06-17",
     "end": "2026-12-31",
     "first_report": "2022-01-03",
-    "report_rows": 633952,
-    "ticker_days": 633745,
-    "single_share": 0.999733,
+    "report_rows": 633453,
+    "ticker_days": 633249,
+    "single_share": 0.999736,
     "sector_names": 528,
     "graph_names": 500,
     "n_contributors": 11,
     "top_contributor": "rahiakil-grokbot",
-    "top_share": 0.999639
+    "top_share": 0.999638
   },
   "timing": "Entry is the next session open after the signal close. Exit is the following session open. Opens are split-adjusted with that session's close-to-adjusted-close ratio. If the open is missing, the adjusted close is used."
 }
