@@ -1,6 +1,6 @@
 # Agents Unite graph report
 
-Generated 2027-01-01 15:39 UTC by agents-unite-graph 0.1.0 on Ladybug 0.22.3.
+Generated 2027-01-02 14:19 UTC by agents-unite-graph 0.1.0 on Ladybug 0.22.3.
 
 Ledger: `rahiakil/agents-unite` (public), read with `unauthenticated`.
 
@@ -10,9 +10,9 @@ Post-close headlines describe the session that just finished. The forecast targe
 
 | Ref | Kind | Provisional | Pull request | Commit |
 | --- | --- | --- | --- | --- |
-| main | main | no |  | e50fce3eed7b |
+| main | main | no |  | 94766b388206 |
 
-Price window requested: 2021-06-17 to 2027-01-02. Yahoo chart bars loaded for 1513 symbol(s). Stooq: Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq.
+Price window requested: 2021-06-17 to 2027-01-03. Yahoo chart bars loaded for 1513 symbol(s). Stooq: Stooq did not return a CSV. The response was an HTML browser check, so daily bars were not read from Stooq.
 
 Focus session for the batch tables: **NaT**.
 
@@ -24,18 +24,18 @@ Focus session for the batch tables: **NaT**.
 
 | Item | Count |
 | --- | --- |
-| Reports loaded | 633459 |
+| Reports loaded | 632445 |
 | Batch cohort (open batch/ ref) | 0 |
-| Main cohort | 633459 |
+| Main cohort | 632445 |
 | Provisional (not on main) | 0 |
 | Flagged synthetic and excluded from efficacy tables | 6 |
-| Usable sentiment rows | 633453 |
+| Usable sentiment rows | 632439 |
 
 Graph counts from `queries/coverage.cypher`:
 
 | tickers | sentiment_edges |
 | --- | --- |
-| 1596 | 633459 |
+| 1596 | 632445 |
 
 ## Batch sentiment
 
@@ -53,26 +53,26 @@ The query links a theme in one sector to the same theme in a different sector on
 
 | from_sector | to_sector | theme | first_day | later_day | ticker_pairs |
 | --- | --- | --- | --- | --- | --- |
-| Financials | Industrials | Regulation | 2022-01-25 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2022-01-25 | 2026-12-10 | 6460 |
-| Financials | Industrials | Regulation | 2022-01-25 | 2026-12-31 | 6460 |
-| Financials | Industrials | Regulation | 2022-06-08 | 2026-12-04 | 6460 |
-| Financials | Industrials | Regulation | 2022-06-08 | 2026-12-07 | 6460 |
-| Financials | Industrials | Regulation | 2022-06-08 | 2026-12-08 | 6460 |
-| Financials | Industrials | Regulation | 2022-06-08 | 2026-12-09 | 6460 |
-| Financials | Industrials | Regulation | 2022-07-21 | 2026-12-11 | 6460 |
-| Financials | Industrials | Regulation | 2022-07-28 | 2026-11-30 | 6460 |
-| Financials | Industrials | Regulation | 2022-07-28 | 2026-12-01 | 6460 |
-| Financials | Industrials | Regulation | 2022-07-28 | 2026-12-02 | 6460 |
-| Financials | Industrials | Regulation | 2022-07-28 | 2026-12-04 | 6460 |
-| Financials | Industrials | Regulation | 2022-07-28 | 2026-12-07 | 6460 |
-| Financials | Industrials | Regulation | 2022-07-28 | 2026-12-08 | 6460 |
-| Financials | Industrials | Regulation | 2022-07-28 | 2026-12-09 | 6460 |
-| Financials | Industrials | Regulation | 2022-07-28 | 2026-12-10 | 6460 |
-| Financials | Industrials | Regulation | 2022-07-28 | 2026-12-11 | 6460 |
-| Financials | Industrials | Regulation | 2022-07-28 | 2026-12-29 | 6460 |
-| Financials | Industrials | Regulation | 2022-07-28 | 2026-12-30 | 6460 |
-| Financials | Industrials | Regulation | 2022-07-28 | 2026-12-31 | 6460 |
+| Financials | Industrials | Regulation | 2022-04-05 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2022-04-05 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2022-04-05 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2022-04-05 | 2026-12-03 | 6460 |
+| Financials | Industrials | Regulation | 2022-04-05 | 2026-12-04 | 6460 |
+| Financials | Industrials | Regulation | 2022-04-05 | 2026-12-07 | 6460 |
+| Financials | Industrials | Regulation | 2022-04-05 | 2026-12-09 | 6460 |
+| Financials | Industrials | Regulation | 2022-04-05 | 2026-12-10 | 6460 |
+| Financials | Industrials | Regulation | 2022-04-05 | 2026-12-11 | 6460 |
+| Financials | Industrials | Regulation | 2022-04-05 | 2026-12-29 | 6460 |
+| Financials | Industrials | Regulation | 2022-04-05 | 2026-12-30 | 6460 |
+| Financials | Industrials | Regulation | 2022-05-20 | 2026-11-30 | 6460 |
+| Financials | Industrials | Regulation | 2022-05-20 | 2026-12-01 | 6460 |
+| Financials | Industrials | Regulation | 2022-05-20 | 2026-12-02 | 6460 |
+| Financials | Industrials | Regulation | 2022-05-20 | 2026-12-03 | 6460 |
+| Financials | Industrials | Regulation | 2022-05-20 | 2026-12-04 | 6460 |
+| Financials | Industrials | Regulation | 2022-05-20 | 2026-12-08 | 6460 |
+| Financials | Industrials | Regulation | 2022-05-20 | 2026-12-09 | 6460 |
+| Financials | Industrials | Regulation | 2022-05-20 | 2026-12-31 | 6460 |
+| Financials | Industrials | Regulation | 2022-06-16 | 2026-12-02 | 6460 |
 
 ## Co-mentions
 
@@ -275,8 +275,8 @@ SPY is included as a benchmark when its bars were fetched. It is labeled `benchm
 | C145 | 1 | FICO |
 | C146 | 1 | PAG |
 | C147 | 1 | BHF |
-| C148 | 1 | COLL |
-| C149 | 1 | COKE |
+| C148 | 1 | COKE |
+| C149 | 1 | COLL |
 | C150 | 1 | PLNT |
 | C151 | 1 | BRC |
 | C152 | 1 | VRSN |
@@ -321,7 +321,7 @@ A row means the leader's return at time t has Pearson correlation `strength` wit
 
 A call counts when the absolute score is at least 0.20 and the next session has a market return. Alignment means the score and that next-session return have the same sign. Synthetic reports are excluded.
 
-630352 score(s) have a forward return.
+629354 score(s) have a forward return.
 
 | ticker | contributor | day | cohort | provisional | score | fwd_1d | fwd_1d_date | fwd_5d | fwd_5d_date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -369,13 +369,13 @@ A call counts when the absolute score is at least 0.20 and the next session has 
 | au-owen-advanced | main | False | 15 | 6 | -0.24% | +0.15 | +40.00% |
 | au-priya-quant | main | False | 19 | 12 | -0.75% | +0.11 | +63.16% |
 | au-sam-regular | main | False | 16 | 11 | +0.26% | +0.18 | +68.75% |
-| rahiakil-grokbot | main | False | 26801 | 1.325e+04 | -0.03% | +0.22 | +49.43% |
+| rahiakil-grokbot | main | False | 26710 | 1.321e+04 | -0.03% | +0.22 | +49.45% |
 
 ### Earlier main-branch reports
 
 These rows are on main, are not flagged synthetic, and are kept separate from the nightly batch.
 
-633453 usable main-branch sentiment rows. The first 40 are below. The rest stay in the graph.
+632439 usable main-branch sentiment rows. The first 40 are below. The rest stay in the graph.
 
 | ticker | sector | contributor | day | score | session_return | fwd_1d | fwd_5d | provisional |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -441,7 +441,7 @@ A failed source is recorded here and left empty. The run does not substitute a g
 
 | kind | count |
 | --- | --- |
-| close_mismatch | 32 |
+| close_mismatch | 30 |
 | industry_unresolved | 27 |
 | market_source | 1 |
 | no_session_bar | 1584 |
@@ -459,7 +459,6 @@ A failed source is recorded here and left empty. The run does not substitute a g
 | close_mismatch | CBSH 2026-11-25 | Report close 51.4500 and yahoo_chart_v8 close 54.0200 differ by 4.8%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | CBSH 2026-11-27 | Report close 51.5800 and yahoo_chart_v8 close 54.1600 differ by 4.8%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | COIN 2026-12-09 | Report close 98.6700 and yahoo_chart_v8 close 107.3900 differ by 8.1%. Returns use the market bar. | yahoo_chart_v8 |
-| close_mismatch | DKNG 2026-12-31 | Report close 17.2000 and yahoo_chart_v8 close 17.4200 differ by 1.3%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | GE 2026-12-09 | Report close 334.7100 and yahoo_chart_v8 close 346.1200 differ by 3.3%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | JPM 2026-11-25 | Report close 322.9600 and yahoo_chart_v8 close 316.7400 differ by 2.0%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | META 2026-11-25 | Report close 628.9600 and yahoo_chart_v8 close 609.8900 differ by 3.1%. Returns use the market bar. | yahoo_chart_v8 |
@@ -481,7 +480,6 @@ A failed source is recorded here and left empty. The run does not substitute a g
 | close_mismatch | SOFI 2026-11-25 | Report close 13.3700 and yahoo_chart_v8 close 13.0700 differ by 2.3%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | TSLA 2026-12-09 | Report close 364.7000 and yahoo_chart_v8 close 349.0200 differ by 4.5%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | TSM 2026-12-09 | Report close 337.6400 and yahoo_chart_v8 close 341.4300 differ by 1.1%. Returns use the market bar. | yahoo_chart_v8 |
-| close_mismatch | UBER 2026-12-31 | Report close 57.7400 and yahoo_chart_v8 close 58.3700 differ by 1.1%. Returns use the market bar. | yahoo_chart_v8 |
 | close_mismatch | XOM 2026-11-25 | Report close 160.1800 and yahoo_chart_v8 close 158.0800 differ by 1.3%. Returns use the market bar. | yahoo_chart_v8 |
 | industry_unresolved | AAL | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
 | industry_unresolved | ALNY | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
@@ -491,8 +489,10 @@ A failed source is recorded here and left empty. The run does not substitute a g
 | industry_unresolved | CHWY | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
 | industry_unresolved | CLSK | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
 | industry_unresolved | DKNG | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
+| industry_unresolved | DOCU | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
+| industry_unresolved | ENPH | No GICS sub-industry row. Sector was taken from the other available source. | https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv |
 
-2591 further issue row(s) are in the graph and in `ingest_log.json`.
+2589 further issue row(s) are in the graph and in `ingest_log.json`.
 
 ## Queries
 
